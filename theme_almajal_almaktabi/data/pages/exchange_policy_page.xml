@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="exchange_policy_view" name="Exchange and Return Policy">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'exchange-policy'"/>
+            <div id="wrap" class="oe_structure">
+
+                <!-- ===============================================
+                     Section 1: Hero Banner
+                     =============================================== -->
+                <section
+                    class="container">
+                    <div
+                        class="mt-3 rounded-2 bg-primary d-flex align-items-center justify-content-center w-100"
+                        style="height:164px!important;">
+                        <h1 class="h6 text-white fw-bold mb-0">Exchange and Return Policy</h1>
+                    </div>
+                </section>
+
+                <!-- Policy Content -->
+                <section class="py-4 py-lg-5">
+                    <div class="container">
+
+                        <p>
+                            Returns within 3 days and exchanges within 7 days of the original purchase date
+                            are available for most products, provided the original sales invoice is present.
+                        </p>
+
+                        <h5 class="fw-bold mt-4">Some exceptions apply:</h5>
+                        <p class="text-muted mb-2">Non-returnable items include:</p>
+                        <ul class="text-muted">
+                            <li class="mb-2">
+                                Any product that has deteriorated due to storage, transportation, or weather
+                                conditions, for example, but not limited to.
+                            </li>
+                            <li class="mb-2">
+                                Any product that has deteriorated due to a specific reason, such as opening the
+                                outer packaging, using it in violation of the manufacturer's instructions, or
+                                negligence and misuse, for example.
+                            </li>
+                            <li class="mb-2">
+                                Products that were specially ordered for a specific customer.
+                            </li>
+                        </ul>
+
+                        <h5 class="fw-bold mt-4">Refund Method:</h5>
+                        <ul class="text-muted">
+                            <li class="mb-2">
+                                Most refunds, where applicable, will be for the original purchase.
+                            </li>
+                            <li class="mb-2">
+                                For cash purchases, the purchase amount will be refunded in cash.
+                            </li>
+                            <li class="mb-2">
+                                The purchase amount will be refunded to the bank account if the purchase was
+                                made by bank transfer and to the same account from which the original purchase
+                                was made
+                            </li>
+                            <li class="mb-2">
+                                The credit card purchase amount will be refunded to the same credit card used
+                                for the original purchase. A 2.5% fee will be deducted from any credit card
+                                purchases in the event of a return.
+                            </li>
+                        </ul>
+
+                        <h5 class="fw-bold mt-4">Warranty Policies:</h5>
+                        <ul class="text-muted">
+                            <li class="mb-2">
+                                The warranty is provided by the agent.
+                            </li>
+                            <li class="mb-2">
+                                The warranty period is subject to the agent's policy. To obtain warranty
+                                services, the customer must visit the authorized maintenance center of the
+                                manufacturer or supplier directly.
+                            </li>
+                            <li class="mb-2">
+                                The warranty does not cover software, operating systems, accessories, or
+                                peripherals.
+                            </li>
+                            <li class="mb-2">
+                                The warranty does not cover (but is not limited to) breakage, scratches, liquid
+                                spills, misuse, or removal of warranty stickers from the product.
+                            </li>
+                        </ul>
+
+                    </div>
+                </section>
+
+            </div>
+        </t>
+    </template>
+
+    <!-- Register as a theme website page -->
+    <record id="page_exchange_policy" model="theme.website.page">
+        <field name="view_id" ref="exchange_policy_view"/>
+        <field name="is_published" eval="True"/>
+        <field name="url">/exchange-policy</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- =================================================================
+         A. BREADCRUMB: Replace home icon with "My Account" text
+         ================================================================= -->
+    <template id="payment_breadcrumb_custom"
+              inherit_id="payment.portal_breadcrumb"
+              name="AlMajal Payment Breadcrumb">
+        <xpath expr="//li[@id='o_payment_portal_home']/a/i" position="replace">
+            <span class="fw-semibold">My Account</span>
+        </xpath>
+    </template>
+
+    <!-- =================================================================
+         B. PAGE LAYOUT: Change title to "My Cards", widen column
+         ================================================================= -->
+    <template id="payment_methods_layout_custom"
+              inherit_id="payment.payment_methods"
+              name="AlMajal Payment Methods Layout">
+        <!-- Change page title -->
+        <xpath expr="//t[@t-set='page_title']" position="attributes">
+            <attribute name="t-value">'My Cards'</attribute>
+        </xpath>
+        <!-- Widen content column -->
+        <xpath expr="//div[hasclass('col-lg-7')]" position="attributes">
+            <attribute name="class">col-lg-10</attribute>
+        </xpath>
+    </template>
+
+    <!-- =================================================================
+         C. TOKEN DISPLAY: Visual credit card grid in validation mode,
+            original list preserved for checkout (payment mode)
+         ================================================================= -->
+    <template id="payment_form_cards_custom"
+              inherit_id="payment.form"
+              name="AlMajal Payment Token Cards">
+        <!-- Replace entire tokens section -->
+        <xpath expr="//div[@t-if='tokens_sudo']" position="replace">
+            <div t-if="tokens_sudo">
+
+                <!-- Heading -->
+                <h4 id="o_payment_tokens_heading" class="fs-6 small text-uppercase fw-bolder">
+                    <t t-if="mode == 'validation'">My Cards</t>
+                    <t t-else="">Your payment methods</t>
+                </h4>
+
+                <!-- ============================================
+                     VALIDATION MODE: Visual credit card grid
+                     ============================================ -->
+                <t t-if="mode == 'validation'">
+                    <div class="almajal-cards-section">
+                        <div class="row g-4 almajal-cards-grid">
+                            <t t-foreach="tokens_sudo" t-as="token_sudo">
+                                <t t-set="provider_sudo" t-value="token_sudo.provider_id"/>
+                                <t t-set="inline_form_xml_id"
+                                   t-value="provider_sudo.token_inline_form_view_id.xml_id"/>
+
+                                <!-- Format card number in groups of 4 -->
+                                <t t-set="raw_num" t-value="str(token_sudo.display_name or '')"/>
+                                <t t-set="digits_only" t-value="''.join(c for c in raw_num if c.isdigit())"/>
+                                <t t-set="formatted_num" t-value="' '.join([digits_only[i:i+4] for i in range(0, len(digits_only), 4)]) if digits_only else raw_num"/>
+
+                                <div class="col-12 col-md-6">
+                                    <div class="almajal-card-container bg-light">
+                                        <div name="o_payment_option"
+                                             class="almajal-card-wrapper d-flex flex-column">
+
+                                            <!-- Hidden radio (JS compatibility) -->
+                                            <input t-attf-id="o_payment_token_{{token_sudo.id}}"
+                                                   name="o_payment_radio"
+                                                   type="radio"
+                                                   class="d-none"
+                                                   data-payment-option-type="token"
+                                                   t-att-data-payment-option-id="token_sudo.id"
+                                                   t-att-data-provider-code="provider_sudo._get_code()"
+                                                   t-att-data-provider-id="provider_sudo.id"
+                                            />
+
+                                            <!-- ── Visual Credit Card ── -->
+                                            <div class="almajal-credit-card">
+                                                <img src="/theme_almajal_almaktabi/static/src/img/payment_card_bg.png"
+                                                     class="almajal-credit-card__bg"
+                                                     alt="" loading="lazy"/>
+                                                <div class="almajal-credit-card__content">
+                                                    <!-- Top: Provider + Contactless icon -->
+                                                    <div class="d-flex justify-content-between align-items-start">
+                                                        <span class="almajal-credit-card__provider"
+                                                              t-out="provider_sudo.name"/>
+                                                        <svg class="almajal-credit-card__nfc"
+                                                             width="28" height="28" viewBox="0 0 24 24"
+                                                             fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M2 8.82C3.52 7.4 5.56 6.5 7.8 6.5c2.24 0 4.28.9 5.8 2.32"
+                                                                  stroke="white" stroke-width="1.5"
+                                                                  stroke-linecap="round" stroke-linejoin="round"/>
+                                                            <path d="M4.1 11.09C5.09 10.2 6.39 9.66 7.8 9.66c1.41 0 2.71.54 3.7 1.43"
+                                                                  stroke="white" stroke-width="1.5"
+                                                                  stroke-linecap="round" stroke-linejoin="round"/>
+                                                            <path d="M6.2 13.36c.44-.36 1-.58 1.6-.58s1.16.22 1.6.58"
+                                                                  stroke="white" stroke-width="1.5"
+                                                                  stroke-linecap="round" stroke-linejoin="round"/>
+                                                            <circle cx="7.8" cy="15.5" r="0.75" fill="white"/>
+                                                        </svg>
+                                                    </div>
+
+                                                    <!-- Center: Masked card number (formatted 4-by-4) -->
+                                                    <div class="almajal-credit-card__number"
+                                                         t-out="formatted_num"/>
+
+                                                    <!-- Bottom: Holder name + Logo -->
+                                                    <div class="d-flex justify-content-between align-items-end">
+                                                        <div class="almajal-credit-card__holder">
+                                                            <span class="almajal-credit-card__label">Card Holder Name</span>
+                                                            <span class="almajal-credit-card__name"
+                                                                  t-out="token_sudo.partner_id.name"/>
+                                                        </div>
+                                                        <div class="almajal-credit-card__logo">
+                                                            <span t-field="token_sudo.payment_method_id.image_payment_form"
+                                                                  t-options="{'widget': 'image', 'alt-field': 'name'}"
+                                                                  class="d-block rounded overflow-hidden"/>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Inline form (JS compatibility) -->
+                                            <div t-if="inline_form_xml_id"
+                                                 name="o_payment_inline_form"
+                                                 class="position-relative d-none">
+                                                <t t-call="{{inline_form_xml_id}}"/>
+                                            </div>
+
+                                        </div>
+
+                                        <!-- Actions row: Set Default toggle (left) + Delete (right) -->
+                                        <div class="almajal-card-actions d-flex justify-content-between align-items-center mt-3 pt-2">
+                                            <label class="almajal-toggle d-flex align-items-center gap-2 mb-0">
+                                                <input type="checkbox"
+                                                       class="almajal-toggle__input"
+                                                       t-att-checked="'checked' if token_sudo_first else None"
+                                                       disabled="disabled"/>
+                                                <span class="almajal-toggle__track"/>
+                                                <span class="almajal-toggle__label">Set Default</span>
+                                            </label>
+                                            <button t-if="allow_token_deletion"
+                                                    name="o_payment_delete_token"
+                                                    class="btn btn-sm btn-link almajal-card-delete text-danger text-decoration-none"
+                                                    t-attf-data-linked-radio="o_payment_token_{{token_sudo.id}}">
+                                                <i class="fa fa-trash-o me-1"/> Delete
+                                            </button>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </t>
+
+                <!-- ============================================
+                     PAYMENT MODE (checkout): Original token list
+                     ============================================ -->
+                <t t-else="">
+                    <ul class="list-group">
+                        <t t-foreach="tokens_sudo" t-as="token_sudo">
+                            <li name="o_payment_option"
+                                t-att-class="'list-group-item d-flex flex-column gap-2 py-3'
+                                             + (' o_outline' if allow_token_selection else '')">
+                                <t t-call="payment.token_form">
+                                    <t t-set="is_selected"
+                                       t-value="token_sudo.id == selected_token_id"/>
+                                </t>
+                            </li>
+                        </t>
+                    </ul>
+                </t>
+
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

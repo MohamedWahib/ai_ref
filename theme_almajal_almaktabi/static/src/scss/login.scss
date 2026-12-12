@@ -1,0 +1,223 @@
+// =========================================================================
+// LOGIN PAGE - AlMajal AlMaktabi Custom Design
+// =========================================================================
+
+.oe_login_form,
+.oe_signup_form,
+.oe_reset_password_form {
+    max-width: unset;
+}
+
+// -------------------------------------------------------------------------
+// 1. Email Field & "Choose a user" Alignment
+// -------------------------------------------------------------------------
+.field-login {
+    label.form-label {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+
+        .o_user_switch_btn {
+            font-size: 0.85rem !important;
+            color: #084B88 !important;
+            text-decoration: none !important;
+            font-weight: 500 !important;
+
+            &:hover {
+                text-decoration: underline !important;
+            }
+        }
+    }
+}
+
+// -------------------------------------------------------------------------
+// 2. Password Field (Label, Reset Password & Eye Button Position Fix)
+// -------------------------------------------------------------------------
+.almajal_password_field {
+    .d-flex {
+        align-items: center !important;
+
+        label.form-label {
+            margin-bottom: 0 !important;
+        }
+
+        .btn-link {
+            padding: 0 !important;
+            text-decoration: none !important;
+            font-size: 0.85rem !important;
+            color: #084B88 !important;
+
+            &:hover {
+                text-decoration: underline !important;
+            }
+        }
+    }
+
+    .input-group {
+        position: relative !important;
+        display: flex !important;
+        width: 100% !important;
+
+        .almajal_input,
+        input[name="password"] {
+            width: 100% !important;
+            border-radius: 0.625rem !important;
+            border: 1px solid #ddd !important;
+            padding: 0.625rem 2.8rem 0.625rem 1rem !important;
+            font-size: 0.95rem;
+
+            &:focus {
+                border-color: #084B88 !important;
+                box-shadow: 0 0 0 0.2rem rgba(8, 75, 136, 0.15) !important;
+                outline: none;
+            }
+            &::-ms-reveal,
+            &::-ms-clear {
+                display: none !important;
+            }
+        }
+
+        .almajal_password_toggle,
+        .o_show_password {
+            position: absolute !important;
+            right: 12px !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            z-index: 5 !important;
+            background: transparent !important;
+            border: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            height: auto !important;
+            line-height: 1 !important;
+            box-shadow: none !important;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.6;
+
+            &:hover {
+                opacity: 1;
+                background: transparent !important;
+            }
+
+            &:focus {
+                box-shadow: none !important;
+            }
+        }
+    }
+}
+
+// -------------------------------------------------------------------------
+// 3. General Inputs Styling
+// -------------------------------------------------------------------------
+.almajal_input {
+    width: 100% !important;
+    border-radius: 0.625rem !important;
+    border: 1px solid #ddd !important;
+    padding: 0.625rem 1rem;
+    font-size: 0.95rem;
+
+    &::placeholder {
+        color: #aaa;
+    }
+
+    &:focus {
+        border-color: #084B88 !important;
+        box-shadow: 0 0 0 0.2rem rgba(8, 75, 136, 0.15) !important;
+        outline: none;
+    }
+}
+
+// -------------------------------------------------------------------------
+// 4. OAuth Buttons & OR Divider
+// -------------------------------------------------------------------------
+.almajal_oauth_providers {
+    .almajal_oauth_btn {
+        border-radius: 0.625rem;
+        border-color: #ddd;
+        color: #1A1A1A;
+        font-size: 0.9rem;
+        padding: 0.625rem 1rem;
+        transition: all 0.2s ease;
+
+        &:hover {
+            border-color: #084B88;
+            background-color: rgba(8, 75, 136, 0.04);
+            color: #084B88;
+        }
+
+        img {
+            flex-shrink: 0;
+        }
+
+        span {
+            display: none;
+        }
+    }
+}
+
+.almajal_or_divider {
+    hr {
+        border-color: #ddd;
+        opacity: 1;
+    }
+
+    span {
+        color: #999;
+        white-space: nowrap;
+    }
+}
+
+// -------------------------------------------------------------------------
+// 5. Remember Me, Forgot Password & Signup Links
+// -------------------------------------------------------------------------
+.almajal_remember_forgot {
+    .form-check-input {
+        border-radius: 0.25rem;
+        border-color: #ccc;
+
+        &:checked {
+            background-color: #084B88;
+            border-color: #084B88;
+        }
+    }
+
+    a {
+        color: #084B88 !important;
+
+        &:hover {
+            text-decoration: underline !important;
+        }
+    }
+}
+
+.almajal_signup_link {
+    a {
+        color: #084B88 !important;
+
+        &:hover {
+            text-decoration: underline !important;
+        }
+    }
+}
+
+// -------------------------------------------------------------------------
+// 6. Responsive
+// -------------------------------------------------------------------------
+@media (max-width: 575.98px) {
+    .almajal_login_card {
+        .card-body {
+            padding: 1.5rem;
+        }
+    }
+
+    .almajal_oauth_providers {
+        flex-direction: column;
+
+        .almajal_oauth_btn {
+            width: 100%;
+        }
+    }
+}

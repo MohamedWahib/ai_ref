@@ -1,0 +1,929 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_case_study
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-25 18:28+0000\n"
+"PO-Revision-Date: 2026-04-25 18:28+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_kanban
+msgid "<i class=\"fa fa-globe\"/> View"
+msgstr "<i class=\"fa fa-globe\"/> عرض"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "تنسيق استثناء النشاط"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__track
+msgid "Allow to specify for one page of the website to be trackable or not"
+msgstr "يسمح بتحديد ما إذا كانت صفحة معينة من الموقع قابلة للتتبع أم لا"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__arch_db
+msgid "Arch Blob"
+msgstr "محتوى البنية"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__arch_fs
+msgid "Arch Filename"
+msgstr "اسم ملف البنية"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__arch_base
+msgid "Base View Architecture"
+msgstr "بنية العرض الأساسية"
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+msgid "Brief description for the list card..."
+msgstr "وصف موجز لبطاقة القائمة..."
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__description
+msgid "Brief description shown on the case study card in the list page."
+msgstr "وصف موجز يظهر في بطاقة دراسة الحالة في صفحة القائمة."
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__can_publish
+msgid "Can Publish"
+msgstr "يمكن النشر"
+
+#. module: website_case_study
+#. odoo-python
+#: code:addons/website_case_study/models/website.py:0
+#: model:ir.actions.act_window,name:website_case_study.action_website_case_study
+#: model:ir.ui.menu,name:website_case_study.menu_website_case_study
+#: model:ir.ui.menu,name:website_case_study.menu_website_case_study_root
+#, python-format
+msgid "Case Studies"
+msgstr "دراسات الحالة"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_theme_website_case_study__copy_ids
+msgid "Case Studies using this template"
+msgstr "دراسات الحالة التي تستخدم هذا القالب"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_ir_ui_view__case_study_ids
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__case_study_ids
+#: model:ir.model.fields,field_description:website_case_study.field_website_controller_page__case_study_ids
+#: model:ir.model.fields,field_description:website_case_study.field_website_page__case_study_ids
+msgid "Case Studies using this view"
+msgstr "دراسات الحالة التي تستخدم هذا العرض"
+
+#. module: website_case_study
+#: model:ir.model,name:website_case_study.model_website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_case_study_highlight__case_study_id
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_kanban
+msgid "Case Study"
+msgstr "دراسة حالة"
+
+#. module: website_case_study
+#: model:ir.model,name:website_case_study.model_case_study_highlight
+msgid "Case Study Highlight"
+msgstr "إبراز دراسة الحالة"
+
+#. module: website_case_study
+#: model_terms:ir.actions.act_window,help:website_case_study.action_website_case_study
+msgid "Case studies will be displayed on your website."
+msgstr "ستُعرض دراسات الحالة على موقعك الإلكتروني."
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_theme_website_case_study__challenge
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__challenge
+#: model_terms:ir.ui.view,arch_db:website_case_study.case_study_detail_template
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+msgid "Challenge"
+msgstr "التحدي"
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.website_case_study_view_form_add
+msgid "Client / Company Name"
+msgstr "اسم العميل / الشركة"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_theme_website_case_study__logo
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__logo
+msgid "Client Logo"
+msgstr "شعار العميل"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__name
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+msgid "Client Name"
+msgstr "اسم العميل"
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__logo
+msgid "Client/company logo displayed in the hero section of the detail page."
+msgstr "شعار العميل/الشركة الذي يظهر في القسم الرئيسي من صفحة التفاصيل."
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__controller_page_ids
+msgid "Controller Page"
+msgstr "صفحة المتحكم"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__cover_properties
+msgid "Cover Properties"
+msgstr "خصائص الغلاف"
+
+#. module: website_case_study
+#: model_terms:ir.actions.act_window,help:website_case_study.action_website_case_study
+msgid "Create your first case study"
+msgstr "أنشئ أول دراسة حالة لك"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_case_study_highlight__create_uid
+#: model:ir.model.fields,field_description:website_case_study.field_theme_case_study_highlight__create_uid
+#: model:ir.model.fields,field_description:website_case_study.field_theme_website_case_study__create_uid
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_case_study_highlight__create_date
+#: model:ir.model.fields,field_description:website_case_study.field_theme_case_study_highlight__create_date
+#: model:ir.model.fields,field_description:website_case_study.field_theme_website_case_study__create_date
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+msgid "Describe the client and project context..."
+msgstr "صف العميل وسياق المشروع..."
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_case_study_highlight__description
+#: model:ir.model.fields,field_description:website_case_study.field_theme_case_study_highlight__description
+msgid "Description"
+msgstr "الوصف"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_case_study_highlight__display_name
+#: model:ir.model.fields,field_description:website_case_study.field_theme_case_study_highlight__display_name
+#: model:ir.model.fields,field_description:website_case_study.field_theme_website_case_study__display_name
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__sequence
+msgid "Display Order"
+msgstr "ترتيب العرض"
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__sequence
+msgid "Display order in the case study list page."
+msgstr "ترتيب العرض في صفحة قائمة دراسات الحالة."
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__xml_id
+msgid "External ID"
+msgstr "المعرّف الخارجي"
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+msgid "Extra Content"
+msgstr "محتوى إضافي"
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__highlight_ids
+msgid "Feature highlight cards displayed below the logo section."
+msgstr "بطاقات إبراز الميزات المعروضة أسفل قسم الشعار."
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__arch_fs
+msgid ""
+"File from where the view originates.\n"
+"                                                          Useful to (hard) reset broken views or to read arch from file in dev-xml mode."
+msgstr ""
+"الملف الذي ينبثق منه العرض.\n"
+"                                                          مفيد لإعادة تعيين العروض المعطلة بشكل كامل أو لقراءة البنية من الملف في وضع dev-xml."
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__first_page_id
+msgid "First page linked to this view"
+msgstr "أول صفحة مرتبطة بهذا العرض"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome مثل fa-tasks"
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_search
+msgid "Group By"
+msgstr "تجميع حسب"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__groups_id
+msgid "Groups"
+msgstr "المجموعات"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__has_message
+msgid "Has Message"
+msgstr "يوجد رسالة"
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_case_study_highlight__name
+msgid "Highlight label (e.g. Smarter, Faster, Reliable, Empowered)."
+msgstr "تسمية الإبراز (مثل: أذكى، أسرع، موثوق، ممكَّن)."
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__highlight_ids
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+msgid "Highlights"
+msgstr "النقاط البارزة"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_theme_case_study_highlight__copy_ids
+msgid "Highlights using this template"
+msgstr "النقاط البارزة التي تستخدم هذا القالب"
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__implementation
+msgid "How the solution was implemented."
+msgstr "كيف تم تنفيذ الحل."
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+msgid "How was the solution implemented?"
+msgstr "كيف تم تنفيذ الحل؟"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_case_study_highlight__id
+#: model:ir.model.fields,field_description:website_case_study.field_theme_case_study_highlight__id
+#: model:ir.model.fields,field_description:website_case_study.field_theme_website_case_study__id
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__xml_id
+msgid "ID of the view defined in xml file"
+msgstr "معرّف العرض المعرّف في ملف XML"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_case_study_highlight__icon
+#: model:ir.model.fields,field_description:website_case_study.field_theme_case_study_highlight__icon
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__activity_exception_icon
+msgid "Icon"
+msgstr "أيقونة"
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة للإشارة إلى نشاط استثنائي."
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا تم التحديد، فإن الرسائل الجديدة تحتاج إلى انتباهك."
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__message_has_error
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا تم التحديد، فإن بعض الرسائل بها خطأ في التسليم."
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__groups_id
+msgid ""
+"If this field is empty, the view applies to all users. Otherwise, the view "
+"applies to the users of those groups only."
+msgstr "إذا كان هذا الحقل فارغًا، فإن العرض ينطبق على جميع المستخدمين. وإلا، فإن العرض ينطبق على مستخدمي تلك المجموعات فقط."
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__active
+msgid ""
+"If this view is inherited,\n"
+"* if True, the view always extends its parent\n"
+"* if False, the view currently does not extend its parent but can be enabled\n"
+"         "
+msgstr ""
+"إذا كان هذا العرض موروثًا،\n"
+"* إذا كان صحيحًا، فإن العرض يوسّع دائمًا العرض الأصل\n"
+"* إذا كان خطأ، فإن العرض حاليًا لا يوسّع العرض الأصل ولكن يمكن تفعيله\n"
+"         "
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_theme_website_case_study__image_1920
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__image_1920
+msgid "Image"
+msgstr "الصورة"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_theme_website_case_study__image_1024
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__image_1024
+msgid "Image 1024"
+msgstr "صورة 1024"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_theme_website_case_study__image_128
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__image_128
+msgid "Image 128"
+msgstr "صورة 128"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_theme_website_case_study__image_256
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__image_256
+msgid "Image 256"
+msgstr "صورة 256"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_theme_website_case_study__image_512
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__image_512
+msgid "Image 512"
+msgstr "صورة 512"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_theme_website_case_study__implementation
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__implementation
+#: model_terms:ir.ui.view,arch_db:website_case_study.case_study_detail_template
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+msgid "Implementation"
+msgstr "التنفيذ"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__inherit_id
+msgid "Inherited View"
+msgstr "العرض الموروث"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_theme_website_case_study__is_published
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__is_published
+msgid "Is Published"
+msgstr "منشور"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__key
+msgid "Key"
+msgstr "المفتاح"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_case_study_highlight__write_uid
+#: model:ir.model.fields,field_description:website_case_study.field_theme_case_study_highlight__write_uid
+#: model:ir.model.fields,field_description:website_case_study.field_theme_website_case_study__write_uid
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_case_study_highlight__write_date
+#: model:ir.model.fields,field_description:website_case_study.field_theme_case_study_highlight__write_date
+#: model:ir.model.fields,field_description:website_case_study.field_theme_website_case_study__write_date
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+msgid "Meta Description"
+msgstr "وصف Meta"
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+msgid "Meta Keywords"
+msgstr "كلمات Meta المفتاحية"
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+msgid "Meta Title"
+msgstr "عنوان Meta"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__model
+msgid "Model"
+msgstr "النموذج"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__model_data_id
+msgid "Model Data"
+msgstr "بيانات النموذج"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__model_id
+msgid "Model of the view"
+msgstr "نموذج العرض"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__arch_updated
+msgid "Modified Architecture"
+msgstr "البنية المعدّلة"
+
+#. module: website_case_study
+#: model:ir.model,name:website_case_study.model_ir_module_module
+msgid "Module"
+msgstr "التطبيق "
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطي"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_theme_website_case_study__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__name
+msgid "Name of the client or company (e.g. Academy of Learning)"
+msgstr "اسم العميل أو الشركة (مثل: أكاديمية التعلم)"
+
+#. module: website_case_study
+#: model:ir.actions.act_window,name:website_case_study.website_case_study_action_add
+msgid "New Case Study"
+msgstr "دراسة حالة جديدة"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.case_study_list_template
+msgid "No case studies available yet."
+msgstr "لا توجد دراسات حالة متاحة بعد."
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_kanban
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_search
+msgid "Not Published"
+msgstr "غير منشور"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراء"
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+msgid "OG Image"
+msgstr "صورة OG"
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__mode
+msgid ""
+"Only applies if this view inherits from an other one (inherit_id is not False/Null).\n"
+"\n"
+"* if extension (default), if this view is requested the closest primary view\n"
+"is looked up (via inherit_id), then all views inheriting from it with this\n"
+"view's model are applied\n"
+"* if primary, the closest primary view is fully resolved (even if it uses a\n"
+"different model than this one), then this view's inheritance specs\n"
+"(<xpath/>) are applied, and the result is used as if it were this view's\n"
+"actual arch.\n"
+msgstr ""
+"ينطبق فقط إذا كان هذا العرض يرث من عرض آخر (inherit_id ليس False/Null).\n"
+"\n"
+"* في حالة الامتداد (الافتراضي)، إذا تم طلب هذا العرض، يتم البحث عن أقرب عرض\n"
+"أساسي (عبر inherit_id)، ثم تطبيق جميع العروض الموروثة منه مع نموذج\n"
+"هذا العرض\n"
+"* في حالة الأساسي، يتم حل أقرب عرض أساسي بالكامل (حتى لو كان يستخدم\n"
+"نموذجًا مختلفًا)، ثم يتم تطبيق مواصفات الوراثة لهذا العرض\n"
+"(<xpath/>)، وتُستخدم النتيجة كما لو كانت بنية هذا العرض الفعلية.\n"
+""
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+msgid "Optional extra content for the website page..."
+msgstr "محتوى إضافي اختياري لصفحة الموقع..."
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__results
+msgid "Outcomes and results achieved (supports checkmark items)."
+msgstr "المخرجات والنتائج المحققة (يدعم عناصر بعلامات الصح)."
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_theme_website_case_study__overview
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__overview
+#: model_terms:ir.ui.view,arch_db:website_case_study.case_study_detail_template
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__overview
+msgid "Overview section describing the client and context."
+msgstr "قسم نظرة عامة يصف العميل والسياق."
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__page_ids
+msgid "Page"
+msgstr "الصفحة"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__arch_prev
+msgid "Previous View Architecture"
+msgstr "بنية العرض السابقة"
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_kanban
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_search
+msgid "Published"
+msgstr "منشور"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__website_id
+msgid "Restrict publishing to this website."
+msgstr "تقييد النشر على هذا الموقع."
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_theme_website_case_study__results
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__results
+#: model_terms:ir.ui.view,arch_db:website_case_study.case_study_detail_template
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+msgid "Results"
+msgstr "النتائج"
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+msgid "SEO"
+msgstr "تهيئة محركات البحث"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__is_seo_optimized
+msgid "SEO optimized"
+msgstr "مُحسَّن لمحركات البحث"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل النصية"
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_case_study_highlight__icon
+msgid "SVG or PNG icon displayed in the highlight circle."
+msgstr "أيقونة SVG أو PNG تُعرض في دائرة الإبراز."
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_search
+msgid "Search Case Studies"
+msgstr "البحث في دراسات الحالة"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__seo_name
+msgid "Seo name"
+msgstr "اسم SEO"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_case_study_highlight__sequence
+#: model:ir.model.fields,field_description:website_case_study.field_theme_case_study_highlight__sequence
+#: model:ir.model.fields,field_description:website_case_study.field_theme_website_case_study__sequence
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__priority
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_theme_website_case_study__description
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__description
+msgid "Short Description"
+msgstr "وصف موجز"
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_case_study_highlight__description
+msgid "Short description text under the highlight title."
+msgstr "نص وصف موجز أسفل عنوان الإبراز."
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+msgid "Short description..."
+msgstr "وصف موجز..."
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__customize_show
+msgid "Show As Optional Inherit"
+msgstr "عرض كوراثة اختيارية"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_theme_website_case_study__solution
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__solution
+#: model_terms:ir.ui.view,arch_db:website_case_study.case_study_detail_template
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+msgid "Solution"
+msgstr "الحل"
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة استنادًا إلى الأنشطة\n"
+"متأخر: تجاوز تاريخ الاستحقاق\n"
+"اليوم: تاريخ النشاط هو اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__website_url
+msgid "The full URL to access the document through the website."
+msgstr "الرابط الكامل للوصول إلى المستند من خلال الموقع."
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__challenge
+msgid "The problem or challenge the client faced."
+msgstr "المشكلة أو التحدي الذي واجهه العميل."
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__solution
+msgid "The solution provided (supports bullet lists)."
+msgstr "الحل المقدم (يدعم القوائم النقطية)."
+
+#. module: website_case_study
+#: model:ir.model,name:website_case_study.model_theme_website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_theme_case_study_highlight__case_study_id
+msgid "Theme Case Study"
+msgstr "دراسة حالة الثيم"
+
+#. module: website_case_study
+#: model:ir.model,name:website_case_study.model_theme_case_study_highlight
+msgid "Theme Case Study Highlight"
+msgstr "إبراز دراسة حالة الثيم"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_case_study_highlight__theme_template_id
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__theme_template_id
+msgid "Theme Template"
+msgstr "قالب الثيم"
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__arch_base
+msgid "This field is the same as `arch` field without translations"
+msgstr "هذا الحقل مماثل لحقل `arch` بدون ترجمات"
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__arch
+msgid ""
+"This field should be used when accessing view arch. It will use translation.\n"
+"                               Note that it will read `arch_db` or `arch_fs` if in dev-xml mode."
+msgstr ""
+"يجب استخدام هذا الحقل عند الوصول إلى بنية العرض. سيستخدم الترجمة.\n"
+"                               لاحظ أنه سيقرأ `arch_db` أو `arch_fs` إذا كان في وضع dev-xml."
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__arch_db
+msgid "This field stores the view arch."
+msgstr "يخزن هذا الحقل بنية العرض."
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__arch_prev
+msgid ""
+"This field will save the current `arch_db` before writing on it.\n"
+"                                                                         Useful to (soft) reset a broken view."
+msgstr ""
+"يحفظ هذا الحقل قيمة `arch_db` الحالية قبل الكتابة عليها.\n"
+"                                                                         مفيد لإعادة تعيين عرض معطل بشكل ناعم."
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_case_study_highlight__name
+#: model:ir.model.fields,field_description:website_case_study.field_theme_case_study_highlight__name
+msgid "Title"
+msgstr "العنوان"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__track
+msgid "Track"
+msgstr "تتبع"
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع نشاط الاستثناء على السجل."
+
+#. module: website_case_study
+#: model:ir.model,name:website_case_study.model_ir_ui_view
+#: model:ir.model.fields,field_description:website_case_study.field_theme_website_case_study__view_id
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__view_id
+msgid "View"
+msgstr "أداة العرض"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__arch
+msgid "View Architecture"
+msgstr "بنية العرض"
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.case_study_list_template
+msgid "View Case Study"
+msgstr "عرض دراسة الحالة"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__type
+msgid "View Type"
+msgstr "نوع العرض"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__mode
+msgid "View inheritance mode"
+msgstr "وضع وراثة العرض"
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_kanban
+msgid "View on Website"
+msgstr "عرض على الموقع"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__inherit_children_ids
+msgid "Views which inherit from this one"
+msgstr "العروض التي ترث من هذا العرض"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__visibility
+msgid "Visibility"
+msgstr "الظهور"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__visibility_password
+msgid "Visibility Password"
+msgstr "كلمة مرور الظهور"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__visibility_password_display
+msgid "Visibility Password Display"
+msgstr "عرض كلمة مرور الظهور"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__website_published
+msgid "Visible on current website"
+msgstr "مرئي على الموقع الحالي"
+
+#. module: website_case_study
+#: model:ir.model,name:website_case_study.model_website
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__website_id
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__first_page_id
+msgid "Website Page"
+msgstr "صفحة الموقع"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__website_url
+msgid "Website URL"
+msgstr "رابط الموقع"
+
+#. module: website_case_study
+#: model:ir.model.fields,help:website_case_study.field_website_case_study__website_message_ids
+msgid "Website communication history"
+msgstr "سجل اتصالات الموقع"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__website_meta_description
+msgid "Website meta description"
+msgstr "وصف Meta للموقع"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__website_meta_keywords
+msgid "Website meta keywords"
+msgstr "كلمات Meta المفتاحية للموقع"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__website_meta_title
+msgid "Website meta title"
+msgstr "عنوان Meta للموقع"
+
+#. module: website_case_study
+#: model:ir.model.fields,field_description:website_case_study.field_website_case_study__website_meta_og_img
+msgid "Website opengraph image"
+msgstr "صورة Open Graph للموقع"
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+msgid "What outcomes were achieved?"
+msgstr "ما النتائج التي تحققت؟"
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+msgid "What problem did the client face?"
+msgstr "ما المشكلة التي واجهها العميل؟"
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+msgid "What solution was provided? (use bullet points)"
+msgstr "ما الحل الذي قدمته؟ (استخدم النقاط)"
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+msgid "e.g. Academy of Learning"
+msgstr "مثل: أكاديمية التعلم"
+
+#. module: website_case_study
+#: model_terms:ir.ui.view,arch_db:website_case_study.view_website_case_study_form
+msgid "e.g. Smarter"
+msgstr "مثل: أذكى"

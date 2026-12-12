@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Portal Home: Add Addresses card -->
+    <template id="portal_my_home_addresses" name="Show Addresses" customize_show="True" inherit_id="portal.portal_my_home" priority="40">
+        <xpath expr="//div[@id='portal_common_category']/t[@t-call='portal.portal_docs_entry'][1]" position="replace">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/product_brand/static/src/img/addresses.svg'"/>
+                <t t-set="title">Addresses</t>
+                <t t-set="text">Manage your billing and shipping addresses</t>
+                <t t-set="url" t-value="'/my/addresses'"/>
+                <t t-set="placeholder_count" t-value="'address_count'"/>
+                <t t-set="show_count" t-value="True"/>
+                <t t-set="config_card" t-value="True"/>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Portal Breadcrumbs: Add Address crumb -->
+    <!-- <template id="portal_breadcrumbs_addresses" name="Portal: Addresses Breadcrumb" inherit_id="portal.portal_breadcrumbs" priority="40">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'addresses'" class="breadcrumb-item active">
+                Address
+            </li>
+        </xpath>
+    </template> -->
+
+    <!-- Portal Addresses Page -->
+    <!-- <template id="portal_my_addresses" name="My Addresses">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4" style="max-width: 860px;">
+
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0 fw-bold">Delivery address</h5>
+                            <a href="/shop/address?partner_id=-1&amp;mode=shipping&amp;callback=/my/addresses" class="btn btn-sm d-flex align-items-center gap-1" style="border: 1.5px solid #084B88; color: #084B88; border-radius: 6px; font-size: 0.85rem;">
+                                <span class="fw-bold">+</span>
+                                <span>Add Address</span>
+                            </a>
+                        </div>
+
+                        <div class="border rounded d-flex justify-content-between align-items-center px-3 py-3 mb-2">
+                            <span class="fw-medium" t-out="partner.city or partner.name"/>
+                            <div class="d-flex align-items-center gap-3">
+                                <t t-if="not has_primary_delivery">
+                                    <span class="badge rounded-pill px-3 py-1" style="border: 1.5px solid #084B88; color: #084B88; background: transparent; font-weight: 500;">
+                                        Default
+                                    </span>
+                                </t>
+                                <t t-else="">
+                                    <form t-attf-action="/my/addresses/set-main/#{partner.id}" method="post" class="d-inline">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <button type="submit" class="btn btn-link p-0 text-decoration-none" style="font-size: 0.78rem; color: #084B88;" title="Set main address as default delivery">
+                                            Set as Default
+                                        </button>
+                                    </form>
+                                </t>
+                                <a t-attf-href="/shop/address?mode=shipping&amp;partner_id=#{partner.id}&amp;callback=/my/addresses" class="text-muted" title="Edit">
+                                    <i class="fa fa-pencil"/>
+                                </a>
+                            </div>
+                        </div>
+
+                        <t t-foreach="child_delivery" t-as="addr">
+                            <div class="border rounded d-flex justify-content-between align-items-center px-3 py-3 mb-2">
+                                <span class="fw-medium" t-out="addr.city or addr.name"/>
+                                <div class="d-flex align-items-center gap-2">
+                                    <t t-if="addr.is_primary_delivery">
+                                        <span class="badge rounded-pill px-3 py-1" style="border: 1.5px solid #084B88; color: #084B88; background: transparent; font-weight: 500;">
+                                            Default
+                                        </span>
+                                    </t>
+                                    <t t-else="">
+                                        <form t-attf-action="/my/addresses/set-main/#{addr.id}" method="post" class="d-inline">
+                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                            <button type="submit" class="btn btn-link p-0 text-decoration-none" style="font-size: 0.78rem; color: #084B88;" title="Set this as your default delivery address">
+                                                Set as Default
+                                            </button>
+                                        </form>
+                                    </t>
+                                    <a t-attf-href="/shop/address?mode=shipping&amp;partner_id=#{addr.id}&amp;callback=/my/addresses" class="text-muted" title="Edit">
+                                        <i class="fa fa-pencil"/>
+                                    </a>
+                                    <form t-attf-action="/my/addresses/delete/#{addr.id}" method="post" class="d-inline">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <button type="button" class="btn btn-link p-0 text-muted o-delete-address-btn" title="Remove this address" data-msg="Remove this delivery address?">
+                                            <i class="fa fa-trash-o"/>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0 fw-bold">Billing address</h5>
+                            <a href="/shop/address?partner_id=-1&amp;mode=billing&amp;callback=/my/addresses%3Fshow_billing%3D1" class="btn btn-sm d-flex align-items-center gap-1" style="border: 1.5px solid #084B88; color: #084B88; border-radius: 6px; font-size: 0.85rem;">
+                                <span class="fw-bold">+</span>
+                                <span>Add Billing Address</span>
+                            </a>
+                        </div>
+                        <t t-if="not invoice_addresses">
+                            <a href="/shop/address?partner_id=-1&amp;mode=billing&amp;callback=/my/addresses%3Fshow_billing%3D1" class="text-decoration-none d-flex align-items-center gap-3 mb-0">
+                                <div class="form-check form-switch mb-0">
+                                    <input class="form-check-input" type="checkbox" checked="1" style="width:3em; height:1.5em; pointer-events:none;"/>
+                                </div>
+                                <span class="text-muted small">Same as delivery address</span>
+                            </a>
+                        </t>
+
+                        <t t-elif="use_delivery_as_billing">
+                            <form action="/my/addresses/use-delivery-billing" method="post" class="mb-0">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <button type="submit" class="btn p-0 d-flex align-items-center gap-3 text-decoration-none border-0 bg-transparent">
+                                    <div class="form-check form-switch mb-0">
+                                        <input class="form-check-input" type="checkbox" checked="1" style="width:3em; height:1.5em; pointer-events:none;"/>
+                                    </div>
+                                    <span class="text-muted small">Same as delivery address</span>
+                                </button>
+                            </form>
+                        </t>
+
+                        <t t-else="">
+                            <form action="/my/addresses/use-delivery-billing" method="post" class="mb-3">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <button type="submit" class="btn p-0 d-flex align-items-center gap-3 text-decoration-none border-0 bg-transparent">
+                                    <div class="form-check form-switch mb-0">
+                                        <input class="form-check-input" type="checkbox" style="width:3em; height:1.5em; pointer-events:none;"/>
+                                    </div>
+                                    <span class="text-muted small">Same as delivery address</span>
+                                </button>
+                            </form>
+                            <t t-foreach="invoice_addresses" t-as="addr">
+                                <div class="border rounded d-flex justify-content-between align-items-center px-3 py-3 mb-2">
+                                    <span class="fw-medium" t-out="addr.city or addr.name"/>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <a t-attf-href="/shop/address?mode=billing&amp;partner_id=#{addr.id}&amp;callback=/my/addresses" class="text-muted" title="Edit">
+                                            <i class="fa fa-pencil"/>
+                                        </a>
+
+                                        <form t-attf-action="/my/addresses/delete/#{addr.id}" method="post" class="d-inline">
+                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                            <button type="button" class="btn btn-link p-0 text-muted o-delete-address-btn" title="Remove billing address" data-msg="Remove this billing address?">
+                                                <i class="fa fa-trash-o"/>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </t>
+                        </t>
+                    </div>
+                </div>
+
+                <div id="deleteAddressModal" class="modal fade" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+                        <div class="modal-content border-0 shadow-lg rounded-3">
+                            <div class="modal-body p-4 text-center">
+                                <div class="mb-3">
+                                    <i class="fa fa-trash-o fa-3x" style="color: #dc3545;"/>
+                                </div>
+                                <h5 class="fw-bold mb-2">Remove Address</h5>
+                                <p class="text-muted small mb-4" id="deleteAddressMsg">
+                                    Are you sure you want to remove this address?
+                                </p>
+                                <div class="d-flex gap-2 justify-content-center">
+                                    <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+                                    <button type="button" class="btn btn-danger px-4" id="deleteAddressConfirm">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </t>
+    </template> -->
+
+    <template id="portal_address_set_default_link" inherit_id="website_sale.address" priority="40">
+        <xpath expr="//form[hasclass('address_autoformat')]" position="after">
+            <t t-if="mode == ('edit', 'shipping')">
+                <div class="mt-2 alert alert-info py-2 d-flex align-items-center gap-2">
+                    <i class="fa fa-star text-warning"/>
+                    <form t-attf-action="/my/addresses/set-main/#{partner_id}" method="post" class="d-inline">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <button type="submit" class="btn btn-link p-0 text-decoration-none fw-medium" style="color: #084B88; font-size: 0.875rem;">
+                      ★ Set as default delivery address
+                        </button>
+                    </form>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+
+</odoo>

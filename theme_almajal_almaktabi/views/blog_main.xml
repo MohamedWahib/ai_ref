@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!--searchBar-->
+        <template id="replace_search_with_text" inherit_id="website_blog.blogs_nav" active="True" priority="30">
+            <!-- Replace the entire search  -->
+            <xpath expr="//t[@t-call='website.website_search_box_input']" position="replace">
+                <nav t-attf-class=" navbar-expand-lg navbar-light pb-0 px-0 #{additionnal_classes}">
+                    <div class=" o_colored_level d-block o_snippet_mobile_invisible" data-invisible="1">
+                        <form method="get" data-snippet="s_searchbar_input" class="o_searchbar_form o_wait_lazy_js s_searchbar_input" action="/blog">
+                            <div role="search" class="input-group rounded-3  bg-white px-3" style="border: 1px solid var(--Light-Gray, #7E8B85);
+">
+                                <!-- INPUT with icon as placeholder -->
+                                <input type="search" name="search" class="search-query form-control oe_search_box border-0 shadow-none bg-transparent position-relative" placeholder="Search articles ...." style="background: url('/theme_almajal_almaktabi/static/src/img/product/search.svg') no-repeat 10px center;
+              padding-left: 35px;
+              background-size: 1em;" data-search-type="blogs" data-limit="5" data-display-description="true" data-display-detail="true" data-order-by="name asc" />
+
+                                <!-- button removed as requested -->
+
+                            </div>
+
+                            <input name="order" type="hidden" class="o_search_order_by oe_unremovable" value="name asc" />
+                        </form>
+                    </div>
+                </nav>
+
+            </xpath>
+            <xpath expr="//span[hasclass('nav-link','disabled')]" position="replace" />
+            <xpath expr="//a[contains(@t-attf-class,'nav-link')]" position="replace">
+                <a href="/blog" t-attf-class="nav-link border rounded-3 px-3 mx-1 bg-white #{(not blog) and 'active' or ''}">All Articles</a>
+            </xpath>
+            <xpath expr="//li[@t-foreach='blogs']/a[@t-attf-class]" position="attributes">
+                <attribute name="t-attf-class">
+                    nav-link rounded-3 border mx-2 bg-white
+                    #{(blog and nav_blog.id == blog.id) and 'active' or ''}
+                </attribute>
+            </xpath>
+        </template>
+        <template id="header_event_blog" inherit_id="website_blog.blog_post_short" active="True" priority="30">
+            <xpath expr="//div[@id='o_wblog_blog_top']" position="replace">
+                <div id="o_wblog_blog_top">
+                    <section class="container mt-3 rounded-2 bg-primary d-flex align-items-center justify-content-center" style="max-width:1280px; height:164px!important;">
+                        <h1 class="h6 text-white fw-bold mb-0">Blog</h1>
+                    </section>
+                </div>
+            </xpath>
+        </template>
+        <template id="inherit_blog_nav_order" inherit_id="website_blog.blogs_nav">
+
+            <!-- 1. إضافة bg-100 للـ nav (استبدال القيمة لضمان عدم حدوث أخطاء في t-attf-class) -->
+            <xpath expr="//nav" position="attributes">
+                <attribute name="t-attf-class">navbar navbar-expand-lg navbar-light pt-4 pb-0 px-0 bg-100 #{additionnal_classes}</attribute>
+            </xpath>
+
+            <!-- 2. تصحيح مسار الـ XPath باستخدام contains لتجنب فشل المطابقة التامة -->
+            <xpath expr="//ul[hasclass('navbar-nav') and hasclass('d-lg-flex')]" position="attributes">
+                <!-- إضافة order-last فقط (بدون الحرف 'l' الزائد أو تكرار d-lg-flex) -->
+                <attribute name="class" add="order-last" separator=" "/>
+            </xpath>
+
+        </template>
+        <template id="post_cover_image_remove_author" inherit_id="website_blog.post_cover_image">
+            <xpath expr="//t[@t-call='website_blog.post_author']" position="replace" />
+        </template>
+        <template id="blog_post_article_add_classes" inherit_id="website_blog.posts_loop">
+
+            <xpath expr="//article[contains(@t-attf-class, 'o_wblog_post')]" position="attributes">
+                <attribute name="t-attf-class">
+                    o_wblog_post position-relative bg-white rounded-2
+                    #{'card h-100' if opt_blog_cards_design else ''}
+                </attribute>
+            </xpath>
+
+        </template>
+        <template id="post_cover_image_remove_link" inherit_id="website_blog.post_cover_image">
+            <!-- Remove link from cover image -->
+            <xpath expr="//a[@t-attf-href]" position="replace">
+                <div t-attf-class="text-decoration-none d-block #{classes or 'mb-2'}" t-att-style="not blog_post.website_published and 'opacity:0.6;'">
+                    <t t-call="website.record_cover">
+                        <t t-set="_record" t-value="blog_post"/>
+                        <t t-set="additionnal_classes" t-value="'o_list_cover o_not_editable ' + (not opt_blog_cards_design and ' rounded overflow-hidden shadow mb-3' or '')"/>
+                    </t>
+                </div>
+                <time t-field="blog_post.post_date" class="px-3 text-muted small" t-options="{'widget': 'datetime', 'date_only': 'true', 'format': 'MMM d, y'}"/>
+            </xpath>
+        </template>
+        <template id="post_info_replace" inherit_id="website_blog.post_info">
+            <xpath expr="//div[hasclass('d-flex')]" position="replace" />
+        </template>
+        <template id="blog_post_read_more_inherit" inherit_id="website_blog.post_teaser">
+            <xpath expr="." position="replace">
+                <t t-cache="blog_post,str(active_tag_ids)">
+                    <div t-if="opt_blog_list_view" t-field="blog_post.teaser" class="mt-2 o_wblog_read_text" />
+                    <div t-else="" t-field="blog_post.teaser" t-attf-class="mt-2 px-3 #{opt_blog_readable and 'o_wblog_normalize_font'}" />
+                    <p class="mt-2">
+                        <a t-att-href="blog_post.website_url" class="text-primary px-3 fw-semibold text-decoration-none">
+                            Read more
+                        </a>
+                    </p>
+                </t>
+            </xpath>
+        </template>
+        <template id="post_heading_remove_link" inherit_id="website_blog.post_heading">
+            <xpath expr="//a[contains(@t-attf-class,'o_blog_post_title')]" position="replace">
+                <div class="o_blog_post_title my-0 h5 px-3" t-field="blog_post.name" />
+            </xpath>
+        </template>
+    </data>
+</odoo>

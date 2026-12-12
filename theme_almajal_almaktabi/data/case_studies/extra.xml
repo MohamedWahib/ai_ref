@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="theme_view_extra_description" model="theme.ir.ui.view">
+            <field name="name">Extra Description</field>
+            <field name="key">website_case_study.extra_description</field>
+            <field name="type">qweb</field>
+            <field name="arch" type="xml"><div/></field>
+        </record>
+
+        <record id="theme_cs_extra" model="theme.website.case.study">
+            <field name="name">Extra</field>
+            <field name="view_id" ref="theme_view_extra_description"/>
+            <field name="logo" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/case_study_logos/Rectangle 127-3.png"/>
+            <field name="sequence">40</field>
+            <field name="is_published" eval="True"/>
+            <field name="description">Extra – Office Supplies &amp; Maintenance Partnership: Extra Strengthens Operations with Comprehensive Office Supplies and Annual Maintenance by AlMajal AlMaktabi.</field>
+            <field name="overview"><![CDATA[
+                <p>eXtra (United Electronics Company), founded in 2003 in Saudi Arabia, is one of the kingdom's premier electronics and home appliances retailers, offering a broad range of consumer technology products and retail after-sales services.</p>
+            ]]></field>
+            <field name="challenge"><![CDATA[
+                <p>While eXtra is best known for its leadership in consumer electronics retail, the company also continues to invest in strengthening its internal operations. As part of its ongoing commitment to operational excellence, eXtra needed to enhance administrative efficiency by ensuring consistent access to reliable office equipment and support services. The company sought a trusted technology partner capable of providing integrated office solutions that align with its scale, standards, and performance expectations.</p>
+            ]]></field>
+            <field name="solution"><![CDATA[
+                <ul>
+                    <li>Supplied genuine and high-yield ink cartridges and a variety of office printers and devices to ensure continuity in document processing.</li>
+                    <li>Established annual maintenance contracts to cover equipment servicing, preventive maintenance, and prompt repairs.</li>
+                    <li>Supplied high-quality office devices and essential equipment to support daily workflows.</li>
+                    <li>Integrated the supplied devices into eXtra's internal systems for streamlined operations and ensured compatibility with existing infrastructure.</li>
+                </ul>
+            ]]></field>
+            <field name="implementation"><![CDATA[
+                <p>The project was implemented smoothly in alignment with eXtra's operational objectives. AlMajal AlMaktabi ensured proper setup and integration of all office solutions, delivering a reliable and efficient technological environment that supports daily business operations.</p>
+            ]]></field>
+            <field name="results"><![CDATA[
+                <ul>
+                    <li>Improved cost efficiency through planned maintenance, avoiding emergency repairs and prolonging equipment lifespan.</li>
+                    <li>Strengthened reliability of office systems and long-term operational stability.</li>
+                    <li>Delivered reliable and enhanced printing and office technology solutions.</li>
+                </ul>
+            ]]></field>
+        </record>
+
+        <record id="theme_hl_extra_1" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_extra"/>
+            <field name="name">Consistent</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Reuse.svg"/>
+            <field name="description">Reliable supply of its office equipment at every outlet</field>
+            <field name="sequence">1</field>
+        </record>
+        <record id="theme_hl_extra_2" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_extra"/>
+            <field name="name">Reliable</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Magic wand.svg"/>
+            <field name="description">Annual maintenance keeping systems running smoothly</field>
+            <field name="sequence">2</field>
+        </record>
+        <record id="theme_hl_extra_3" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_extra"/>
+            <field name="name">Efficient</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Statistics.svg"/>
+            <field name="description">Operational excellence through streamlined delivery operations</field>
+            <field name="sequence">3</field>
+        </record>
+
+    </data>
+</odoo>

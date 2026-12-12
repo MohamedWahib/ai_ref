@@ -1,0 +1,2006 @@
+// ===================================================================
+// Theme: AlMajal AlMaktabi - Minimal Custom Styles
+// ===================================================================
+// Most styling is done via Bootstrap classes in templates.
+// This file only contains styles that Bootstrap cannot handle:
+// - Layout positioning
+// - Custom components (hero banner, category cards)
+// - Hover effects
+// ===================================================================
+
+// =========================================================================
+// RTL: Cairo as default font when language direction is RTL
+// Excludes icon fonts (Font Awesome, Bootstrap Icons, Odoo Icons, Material)
+// so glyph rendering is not corrupted.
+// =========================================================================
+.o_rtl {
+  font-family: 'Cairo', sans-serif !important;
+
+  *:not(i):not([class*="fa-"]):not([class*="bi-"]):not([class*="oi-"]):not(.fa):not(.fas):not(.far):not(.fab):not(.fal):not(.bi):not(.oi):not(.material-icons):not(.material-symbols-outlined) {
+    font-family: 'Cairo', sans-serif !important;
+  }
+}
+
+// =========================================================================
+// HEADER: Promo Bar - Yellow background
+// =========================================================================
+.ff-Montserrat {
+  font-family: 'Montserrat', sans-serif;
+}
+
+// =========================================================================
+// HEADER: Middle Section Max Height (Logo + Search + Icons)
+// =========================================================================
+
+#wrapwrap header {
+  .o_header_sales_two_top {
+    background-color: var(--o-color-2);
+    color: var(--o-color-1);
+
+    .o_grid_header_3_cols {
+      grid-template-columns: auto;
+    }
+
+    * {
+      color: var(--o-color-1);
+    }
+  }
+}
+
+#wrapwrap header#top {
+  position: sticky !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1030;
+  background-color: #fff;
+  transition: none !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+#wrapwrap {
+  padding-top: 0 !important;
+}
+
+main,
+#wrap {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+#wrapwrap header .navbar-brand img,
+#wrapwrap header .o_navbar_logo img {
+  width: auto !important;
+  height: 80px !important;
+  max-height: 80px !important;
+  object-fit: contain !important;
+}
+
+#wrapwrap header#top {
+
+  .o_main_nav > div > .container {
+    max-height: 80px !important;
+  }
+
+
+  .o_searchbar_form,
+  form[action*="/shop"] {
+    height: 38px;
+    width: 100%;
+    max-width: 420px;
+    margin: 12px 0;
+
+    @media (max-width: 991.98px) {
+      margin: 10px 0;
+    }
+
+    .input-group {
+      height: 38px;
+      flex-wrap: nowrap;
+    }
+
+    .oe_search_button,
+    button[type="submit"] {
+      height: 38px;
+      width: 42px;
+      padding: 0 !important;
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(33, 37, 41, 0.15) !important;
+      border-right: 0 !important;
+      border-radius: 10px 0 0 10px !important;
+      background-color: #fff !important;
+
+      @media (max-width: 991.98px) {
+        border-radius: 6px 0 0 6px !important;
+      }
+
+      i,
+      svg {
+        font-size: 14px;
+        color: #808080;
+      }
+    }
+
+    .oe_search_box,
+    input[type="search"] {
+      height: 38px;
+      padding: 0 12px;
+      font-size: 14px;
+      border: 1px solid rgba(33, 37, 41, 0.15);
+      border-left: 0;
+      border-radius: 0 10px 10px 0 !important;
+      background-color: #fff !important;
+      box-shadow: none;
+
+      @media (max-width: 991.98px) {
+        border-radius: 0 6px 6px 0 !important;
+      }
+
+      &:focus {
+        border-color: rgba(33, 37, 41, 0.25);
+        box-shadow: none;
+      }
+
+      &::placeholder {
+        color: #b0b0b0;
+      }
+    }
+  }
+}
+
+// =========================================================================
+// HEADER: Language Switcher - Simple Fix
+// =========================================================================
+#wrapwrap header#top {
+
+  .o_header_language_selector,
+  .js_language_selector {
+
+    .dropdown-toggle,
+    > .btn,
+    > a[role="button"] {
+      background-color: transparent !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    .dropdown-menu {
+      background-color: #fff !important;
+      border: 1px solid rgba(33, 37, 41, 0.15);
+      border-radius: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      padding: 6px 0;
+
+      .dropdown-item {
+        background-color: transparent;
+        color: #555;
+        padding: 8px 16px;
+        font-size: 13px;
+
+        &:hover {
+          background-color: #f8f9fa;
+          color: var(--o-color-1, #084B88);
+        }
+
+        &.active,
+        &.selected {
+          background-color: var(--o-color-1, #084B88);
+          color: #fff;
+        }
+      }
+    }
+  }
+}
+
+#wrapwrap header#top .navbar-nav,
+#wrapwrap header#top .o_searchbar_form {
+
+  .o_wsale_my_wish > a,
+  .o_wsale_my_cart > a,
+  .dropdown.o_no_autohide_item > a,
+  .oe_search_button {
+    color: #808080 !important;
+
+    svg,
+    svg path,
+    i {
+      color: #808080 !important;
+      fill: #808080 !important;
+    }
+  }
+}
+
+// =========================================================================
+// HEADER: Full-Width Navigation Bar Positioning
+// =========================================================================
+
+#wrapwrap header#top #top_menu {
+
+  .nav-item > .nav-link {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 0.75rem 0.6rem;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s ease;
+
+    &:hover,
+    &.active {
+      color: var(--o-color-2);
+    }
+  }
+
+  .dropdown-menu .dropdown-item {
+    font-size: 14px;
+  }
+}
+
+// =========================================================================
+// HEADER: Search Bar Styling
+// =========================================================================
+
+#wrapwrap header#top .o_searchbar_form,
+#wrapwrap header#top form[action*="/shop"] {
+
+  .form-control,
+  input[type="search"] {
+    min-width: 280px;
+
+    &:focus {
+      box-shadow: none;
+    }
+  }
+
+  .oe_search_button {
+    border-right-color: transparent !important;
+  }
+
+}
+
+// =========================================================================
+// HEADER: Icon Circles (Cart, Wishlist, User) — unified sizes + hover
+// الفكرة: الـ <a> نفسه يبقى الدايرة → الـ hover يغطي الأيقونة بالظبط
+// =========================================================================
+
+#wrapwrap header#top nav.navbar {
+
+  // الـ <a> هو الدايرة نفسها (مش div جواه)
+  .o_wsale_my_cart > a,
+  .o_wsale_my_wish > a,
+  .dropdown.o_no_autohide_item > a {
+    width: 40px;
+    height: 40px;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50% !important;
+    background-color: var(--o-color-3);
+    position: relative;
+    transition: background-color 0.2s ease;
+
+    // الـ hover = نفس حجم الدايرة بالظبط
+    &:hover,
+    &:focus,
+    &.show,
+    &[aria-expanded="true"] {
+      background-color: #d7dce2;
+      color: #808080 !important;
+    }
+
+    // الـ div الداخلي يبقى شفاف بس (مش دايرة تانية)
+    > div {
+      width: auto !important;
+      height: auto !important;
+      background: transparent !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    // توحيد حجم كل الأيقونات (cart + heart + user)
+    svg,
+    i.fa {
+      width: 22px;
+      height: 22px;
+      font-size: 22px;
+    }
+  }
+
+  // الـ badges (أرقام السلة والـ wishlist)
+  .badge,
+  .my_cart_quantity,
+  .my_wish_quantity {
+    position: absolute;
+    right: -7px !important;
+    top: -7px !important;
+    inset-inline-end: -7px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    line-height: 1 !important;
+    font-size: 0.65rem;
+    font-weight: 600;
+    border-radius: 999px;
+    box-sizing: border-box;
+    z-index: 1;
+  }
+
+  // ---------------------------------------------------------------
+  // Mobile: دايرات أصغر بنفس النسب لكل الأيقونات
+  // ---------------------------------------------------------------
+  @media (max-width: 991.98px) {
+
+    .o_wsale_my_cart > a,
+    .o_wsale_my_wish > a,
+    .dropdown.o_no_autohide_item > a {
+      width: 36px;
+      height: 36px;
+    }
+
+    .o_wsale_my_cart svg,
+    .o_wsale_my_wish svg,
+    .dropdown.o_no_autohide_item svg {
+      width: 20px !important;
+      height: 20px !important;
+    }
+
+    .badge,
+    .my_cart_quantity,
+    .my_wish_quantity {
+      min-width: 20px;
+      height: 20px;
+      font-size: 0.6rem;
+      top: -4px !important;
+      right: -4px !important;
+      inset-inline-end: -4px !important;
+    }
+  }
+}
+
+
+// =========================================================================
+// HEADER: Bottom Nav (sub menu) — اللون الأزرق والأبيض للمنيو بس
+// =========================================================================
+
+#wrapwrap header#top #o_main_nav > div.border-top {
+  background-color: var(--o-color-1, #084B88) !important;
+
+  .nav-link,
+  .dropdown-toggle {
+    color: #fff !important;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: var(--o-color-2, #f5b50a) !important;
+  }
+
+  @media (max-width: 991.98px) {
+    .dropdown-menu {
+      background-color: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+
+      .dropdown-item {
+        color: rgba(255, 255, 255, 0.85) !important;
+
+        &:hover,
+        &.active {
+          background: rgba(255, 255, 255, 0.1) !important;
+          color: #fff !important;
+        }
+      }
+    }
+  }
+}
+
+// Language switcher: رمادي غامق على الخلفية البيضاء (مش أبيض)
+#wrapwrap header#top {
+
+  .o_header_language_selector,
+  .js_language_selector {
+
+    .dropdown-toggle,
+    > .btn,
+    > a[role="button"] {
+      color: #808080 !important;
+
+      &:hover {
+        color: var(--o-color-1, #084B88) !important;
+      }
+    }
+  }
+}
+
+// =========================================================================
+// HEADER: Mobile Responsive
+// =========================================================================
+
+@media (max-width: 991.98px) {
+  #wrapwrap header#top nav.navbar {
+    padding-bottom: 0;
+  }
+
+  #wrapwrap header#top #top_menu {
+    width: 100%;
+    margin-left: 0;
+    flex-direction: column;
+
+    .nav-link {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  }
+}
+
+// =========================================================================
+// HEADER: Mobile hamburger — مسافة + نفس ستايل الدايرات
+// =========================================================================
+
+@media (max-width: 991.98px) {
+  #wrapwrap header#top {
+
+    .navbar-toggler,
+    .o_navbar_toggler {
+      margin-inline-start: 0.75rem;
+
+      width: 36px;
+      height: 36px;
+      padding: 0 !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0 !important;
+      border-radius: 50% !important;
+      background-color: var(--o-color-3);
+      box-shadow: none !important;
+      transition: background-color 0.2s ease;
+
+      &:hover,
+      &:focus {
+        background-color: #d7dce2;
+        box-shadow: none !important;
+      }
+
+      .navbar-toggler-icon,
+      i,
+      svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+  }
+}
+
+.s_hero_banner {
+  position: relative;
+  width: 100%;
+  padding: 24px 0 32px;
+  background: transparent;
+  z-index: 1;
+
+  .heroSwiper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1920 / 640;
+    max-height: 450px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: transparent;
+    box-shadow: none;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  .swiper-wrapper {
+    width: 100%;
+    height: 100%;
+  }
+
+  .swiper-slide {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: inherit;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+  }
+
+  .hero-slide-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+
+  .hero-slide-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: inherit;
+    transition: transform 0.7s cubic-bezier(0.2, 0.65, 0.3, 1);
+  }
+
+  .swiper-slide:hover .hero-slide-image {
+    transform: scale(1.015) translateZ(0);
+  }
+
+  // Navigation Buttons
+  .swiper-button-prev,
+  .swiper-button-next {
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    box-shadow: none;
+    color: var(--o-color-1, #084B88);
+    transition: transform 0.2s ease, color 0.2s ease;
+
+    &::after {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    &:hover {
+      background: transparent;
+      color: var(--o-color-1, #084B88);
+      box-shadow: none;
+      transform: scale(1.08);
+    }
+  }
+
+  .swiper-button-prev {
+    left: 18px;
+  }
+
+  .swiper-button-next {
+    right: 18px;
+  }
+
+  // Pagination
+  .swiper-pagination {
+    bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .swiper-pagination-bullet {
+    width: 8px;
+    height: 8px;
+    margin: 0 !important;
+    opacity: 0.8;
+    background: transparent;
+    border: 1px solid var(--o-color-1, #084B88);
+    border-radius: 20px;
+    box-shadow: none;
+    transition: width 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .swiper-pagination-bullet-active {
+    width: 26px;
+    opacity: 1;
+    transform: none;
+    background: transparent;
+    border: 2px solid var(--o-color-1, #084B88);
+  }
+
+  .swiper-pagination,
+  .swiper-button-prev,
+  .swiper-button-next {
+    z-index: 3;
+  }
+
+  // ---------------------------------------------------------
+  // Tablet
+  // ---------------------------------------------------------
+  @media (max-width: 991.98px) {
+    padding: 18px 0 28px;
+
+    .heroSwiper {
+      max-height: 380px;
+      border-radius: 14px;
+    }
+
+    .swiper-button-prev,
+    .swiper-button-next {
+      width: 38px;
+      height: 38px;
+      margin-top: -19px;
+
+      &::after {
+        font-size: 13px;
+      }
+    }
+
+    .swiper-button-prev {
+      left: 12px;
+    }
+
+    .swiper-button-next {
+      right: 12px;
+    }
+
+    .swiper-pagination {
+      bottom: 12px;
+    }
+  }
+
+  // ---------------------------------------------------------
+  // Mobile
+  // ---------------------------------------------------------
+  @media (max-width: 575.98px) {
+    padding: 10px 0 22px;
+
+    .heroSwiper {
+      max-height: 300px;
+      border-radius: 10px;
+      box-shadow: none;
+    }
+
+    .swiper-button-prev,
+    .swiper-button-next {
+      width: 30px;
+      height: 30px;
+      margin-top: -15px;
+
+      &::after {
+        font-size: 10px;
+      }
+    }
+
+    .swiper-button-prev {
+      left: 7px;
+    }
+
+    .swiper-button-next {
+      right: 7px;
+    }
+
+    .swiper-pagination {
+      bottom: 8px;
+      gap: 4px;
+    }
+
+    .swiper-pagination-bullet {
+      width: 6px;
+      height: 6px;
+    }
+
+    .swiper-pagination-bullet-active {
+      width: 18px;
+    }
+  }
+}
+
+// =========================================================================
+// OFFERS / DEALS SECTION
+// =========================================================================
+
+.s_offers_section {
+
+  // تجميع الكارت كـ Flex العمودي ليملأ الارتفاع المتاح
+  .offers-item {
+    background-color: #ffffff !important;
+    color: inherit;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important; // إجبار الكارت على ملء الارتفاع بالكامل
+
+    &:hover {
+      background-color: #f5f5f5 !important;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    img {
+      object-fit: cover;
+    }
+  }
+
+
+  .offers-item-text {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    min-height: 0;
+
+    .offers-item-title {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: #212529;
+      margin-bottom: 0.25rem;
+      line-height: 1.2;
+    }
+
+    .offers-item-desc {
+      font-size: 0.75rem;
+      color: #6c757d;
+      line-height: 1.3;
+      margin-top: auto;
+    }
+  }
+
+  .offers-card--left {
+    background-color: var(--o-color-3, #F9F9F9);
+  }
+
+  .offers-item-img-wrap {
+    background-color: var(--o-color-3, #F9F9F9);
+    overflow: hidden;
+  }
+
+  .offers-banner {
+    overflow: hidden;
+    border-radius: 0.75rem;
+
+    img {
+      object-fit: cover;
+    }
+  }
+
+  @media (max-width: 991.98px) {
+    .offers-card {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// =========================================================================
+// SHOP BY CATEGORY SECTION
+// =========================================================================
+
+.s_shop_by_category {
+  padding: 2rem 0;
+
+  .section-title {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    color: var(--o-color-5, #1A1A1A);
+  }
+
+  .category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    min-width: 180px;
+
+    &:hover {
+      transform: translateY(-3px);
+
+      .category-img-wrap {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      }
+    }
+  }
+
+  .category-img-wrap {
+    width: 100%;
+    height: 180px;
+    background-color: #f0f0f0;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 0.75rem;
+    transition: box-shadow 0.25s ease;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  .category-name {
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-align: center;
+    color: var(--o-color-5, #1A1A1A);
+  }
+
+  @media (max-width: 767.98px) {
+    .category-card {
+      min-width: 140px;
+    }
+
+    .category-img-wrap {
+      height: 150px;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    padding: 1.5rem 0;
+
+    .category-card {
+      min-width: calc(50% - 0.75rem);
+    }
+
+    .category-img-wrap {
+      height: 140px;
+    }
+
+    .category-name {
+      font-size: 0.8rem;
+    }
+  }
+}
+
+// =========================================================================
+// SHOP PAGE FILTERS & SIDEBAR
+// =========================================================================
+
+.o_wsale_products_main_row {
+
+  // Sidebar filters
+  .o_wsale_products_searchbar_form {
+    margin-bottom: 1.5rem;
+  }
+
+  // Category sidebar links
+  .nav-pills .nav-link {
+    color: var(--o-color-5, #1A1A1A);
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem;
+
+    &:hover {
+      background-color: var(--o-color-3, #F9F9F9);
+    }
+
+    &.active {
+      background-color: var(--o-color-1, #084B88);
+      color: var(--o-color-4, #FFFFFF);
+    }
+  }
+}
+
+// =========================================================================
+// LINK HOVER EFFECTS (Footer already uses Bootstrap classes)
+// =========================================================================
+
+footer a.text-white-50:hover {
+  color: var(--o-color-2);
+}
+
+footer .btn-outline-light:hover {
+  background-color: var(--o-color-2);
+  border-color: var(--o-color-2);
+  color: var(--o-color-5);
+}
+
+// =========================================================================
+// SCROLL TO TOP BUTTON
+// =========================================================================
+
+#o_scroll_top {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.fa.rounded-circle,
+.fa.rounded-empty-circle,
+.fa.rounded,
+.fa.rounded-0,
+.fa.rounded-leaf,
+.fa.img-thumbnail,
+.fa.shadow {
+  width: 2rem;
+  height: 2rem;
+}
+
+// =========================================================================
+// PROMO BANNERS SECTION
+// =========================================================================
+.s_promo_banners {
+  .promo-banner {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    min-height: 250px;
+    padding: 2rem;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    .promo-banner-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      z-index: 0;
+      border-radius: inherit;
+      transition: transform 0.4s ease;
+    }
+
+    &:hover .promo-banner-img {
+      transform: scale(1.03);
+    }
+
+    h4,
+    div {
+      position: relative;
+      z-index: 1;
+    }
+
+    h4 {
+      max-width: 50%;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .btn {
+      pointer-events: none;
+    }
+  }
+
+  // Shop sidebar — collapsible filter section heading.
+  .o_almajal_filter_heading {
+    cursor: default;
+    user-select: text;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    margin: 0;
+  }
+
+  .o_almajal_filter_toggle {
+    flex-shrink: 0;
+    cursor: pointer;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    line-height: 0;
+    color: #212121;
+    transition: transform 0.2s ease, color 0.15s ease;
+
+    svg {
+      display: block;
+    }
+
+    &:hover,
+    &:focus {
+      color: var(--bs-primary, #0d6efd);
+      box-shadow: none;
+      outline: none;
+    }
+  }
+
+  .o_sortby_dropdown.dropdown_sorty_by {
+    display: inline-flex !important;
+    align-items: center;
+    background: #fff;
+    border: 2px solid #e5e7eb !important;
+    border-radius: 999px !important;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+
+    > .dropdown-toggle.btn {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      padding: 0.6rem 1.2rem !important;
+      color: #111827;
+      font-weight: 500;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      small {
+        color: #6b7280 !important;
+        font-size: 0.875rem;
+        margin: 0;
+        padding: 0;
+      }
+
+      &::after {
+        content: "";
+        width: 0.55rem;
+        height: 0.55rem;
+        border: 0;
+        border-right: 1.5px solid currentColor;
+        border-bottom: 1.5px solid currentColor;
+        transform: rotate(45deg);
+        margin-left: 0.4rem;
+        margin-top: -0.25rem;
+        transition: transform 0.2s ease, margin 0.2s ease;
+        vertical-align: middle;
+      }
+    }
+
+    &.show > .dropdown-toggle.btn::after {
+      transform: rotate(225deg);
+      margin-top: 0.15rem;
+    }
+
+    &:hover {
+      border-color: #d1d5db;
+    }
+  }
+
+  .o_almajal_results_count {
+    font-size: 1.25rem;
+    line-height: 1.2;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    @media (max-width: 991.98px) {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 575.98px) {
+      font-size: 0.85rem;
+    }
+  }
+
+  .products_header {
+    min-width: 0;
+
+    > .o_almajal_results_count {
+      flex: 1 1 auto;
+    }
+  }
+
+
+  // RTL positioning for promo banners
+  /*rtl:begin:ignore*/
+  .promo-banner--laptop:dir(rtl),
+  .promo-banner--headphones:dir(rtl) {
+    align-items: flex-end !important;
+  }
+
+  .promo-banner--laptop:dir(rtl) .btn,
+  .promo-banner--headphones:dir(rtl) .btn {
+    margin-right: 157px;
+  }
+
+  /*rtl:end:ignore*/
+
+  @media (max-width: 767.98px) {
+    .promo-banner {
+      min-height: 200px;
+      padding: 1.5rem;
+
+      h4 {
+        max-width: 60%;
+        font-size: 1.1rem;
+      }
+    }
+  }
+}
+
+// =========================================================================
+// SHOP BY BRAND SECTION
+// =========================================================================
+
+.s_shop_by_brand {
+  padding: 2.5rem 0;
+
+  .section-title {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    color: var(--o-color-5, #1A1A1A);
+  }
+
+  .brand-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .brand-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+    width: 120px;
+    background-color: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: var(--o-color-1, #084B88);
+      box-shadow: 0 2px 8px rgba(8, 75, 136, 0.12);
+      transform: translateY(-2px);
+    }
+  }
+
+  .brand-logo {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  @media (max-width: 575.98px) {
+    padding: 1.5rem 0;
+
+    .brand-grid {
+      gap: 0.5rem;
+    }
+
+    .brand-card {
+      width: 100px;
+      height: 48px;
+      padding: 0.375rem;
+    }
+  }
+}
+
+// =========================================================================
+// BLOG DETAIL: Section Anchor Offset (compensate for sticky navbar)
+// =========================================================================
+
+.o_blog_section {
+  scroll-margin-top: 100px;
+}
+
+// BLOG DETAIL: Table of Contents Sidebar
+// =========================================================================
+
+.o_blog_toc {
+  width: 220px;
+  min-width: 220px;
+
+  .o_blog_toc_inner {
+    position: static;
+  }
+
+  .o_blog_toc_heading {
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    color: #6c757d;
+  }
+
+  #o_blog_toc_list {
+    border-left: 2px solid #e9ecef;
+
+    .o_blog_toc_item {
+      margin-bottom: 0.25rem;
+    }
+
+    .o_blog_toc_link {
+      display: block;
+      padding: 0.3rem 0 0.3rem 1rem;
+      font-size: 0.85rem;
+      color: #6c757d;
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      margin-left: -2px;
+      transition: all 0.2s ease;
+      line-height: 1.4;
+
+      &:hover {
+        color: var(--o-color-1, #084B88);
+      }
+
+      &.active {
+        color: var(--o-color-1, #084B88);
+        border-left-color: var(--o-color-1, #084B88);
+        font-weight: 600;
+      }
+    }
+  }
+
+  .o_blog_share_links {
+    flex-wrap: wrap;
+  }
+
+  .o_blog_share_link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    font-size: 0.8rem;
+    border-radius: 50%;
+    background-color: var(--o-color-1, #084B88);
+    color: #fff;
+    text-decoration: none;
+    transition: all 0.2s ease;
+
+    .o_blog_x_icon {
+      width: 12px;
+      height: 12px;
+    }
+
+    &:hover {
+      background-color: #fff;
+      color: var(--o-color-1, #084B88);
+      border: 1px solid var(--o-color-1, #084B88);
+
+      .o_blog_x_icon {
+        fill: var(--o-color-1, #084B88);
+      }
+    }
+  }
+}
+
+// =========================================================================
+// BLOG DETAIL: Mobile/Tablet Section Tabs
+// =========================================================================
+
+.o_blog_mobile_tabs {
+  margin-bottom: 1rem;
+
+  .o_blog_mobile_tabs_scroll {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.25rem;
+
+    &::-webkit-scrollbar {
+      height: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 3px;
+    }
+  }
+
+  .o_blog_mobile_tab {
+    flex-shrink: 0;
+    padding: 0.5rem 1.25rem;
+    border: 1px solid #dee2e6;
+    border-radius: 2rem;
+    background: #fff;
+    color: #495057;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+
+    &.active {
+      background-color: var(--o-color-1, #084B88);
+      border-color: var(--o-color-1, #084B88);
+      color: #fff;
+    }
+
+    &:not(.active):hover {
+      border-color: var(--o-color-1, #084B88);
+      color: var(--o-color-1, #084B88);
+    }
+  }
+}
+
+// =========================================================================
+// BLOG DETAIL: Copy Link Popup
+// =========================================================================
+
+.o_blog_copy_popup_overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.o_blog_copy_popup {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem 2.5rem;
+  text-align: center;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+
+  .o_blog_copy_popup_icon {
+    font-size: 3rem;
+    color: var(--o-color-1, #084B88);
+    margin-bottom: 0.5rem;
+  }
+
+  .o_blog_copy_popup_title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 0.75rem;
+  }
+
+  .o_blog_copy_popup_url {
+    font-size: 0.8rem;
+    color: #6c757d;
+    word-break: break-all;
+    background: #f8f9fa;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+  }
+}
+
+// =========================================================================
+// BLOG DETAIL: Layout with TOC + Blue Section Headers
+// =========================================================================
+
+.o_almajal_blog_layout {
+
+  // Main content area - blue header bars on h4
+  .o_almajal_blog_content {
+    .o_wblog_post_content_field {
+      h4 {
+        background-color: var(--o-color-1, #084B88);
+        color: #fff;
+        padding: 0.75rem 1.25rem;
+        margin: 2rem 0 1.25rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 0;
+        line-height: 1.5;
+
+        &:first-child {
+          margin-top: 0;
+        }
+      }
+
+      // Sub-headings inside list items stay normal
+      li h5 {
+        background: none;
+        color: inherit;
+        padding: 0;
+        margin: 0 0 0.25rem;
+        font-size: 1rem;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+// =========================================================================
+// BLOG DETAIL: Post Content Area
+// =========================================================================
+
+.o_almajal_blog_single_top {
+
+  // Remove max-width from regular cover classes
+  .o_wblog_regular_cover_container,
+  .o_wblog_read_with_sidebar {
+    max-width: none !important;
+  }
+
+  .o_almajal_blog_author_avatar {
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
+  }
+
+  // Cover image wrapper - makes the record_cover look like a rounded img card
+  .o_almajal_blog_cover_wrap {
+    position: relative;
+
+    .o_record_cover_container {
+      position: relative !important;
+      min-height: 400px;
+      max-height: 520px;
+      height: 50vh;
+    }
+
+    .o_record_cover_image {
+      border-radius: 0.75rem;
+      background-size: cover;
+      background-position: center;
+    }
+
+    // Hide the dark filter overlay for a clean look
+    .o_record_cover_filter {
+      opacity: 0 !important;
+    }
+  }
+}
+
+// BLOG SIDEBAR: Redesigned modern sidebar
+// =========================================================================
+
+#o_wblog_post_sidebar {
+
+  // General sidebar block links
+  .o_wblog_sidebar_block a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: none;
+      color: var(--o-color-1, #084B88);
+    }
+  }
+
+  // Author card
+  .o_almajal_sidebar_author {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+
+    .o_almajal_sidebar_avatar,
+    .o_wblog_author_avatar_date,
+    .o_wblog_author_avatar {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border: 2px solid #dee2e6;
+      border-radius: 0.5rem;
+      overflow: hidden;
+
+      img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 0.5rem;
+      }
+    }
+  }
+
+  // Sidebar block heading
+  .o_almajal_sidebar_heading {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #212529;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #dee2e6;
+  }
+
+  // Social share buttons
+  .o_almajal_social_btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--o-color-1, #084B88);
+    color: #fff;
+    text-decoration: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    font-size: 0.9rem;
+
+    &:hover {
+      opacity: 0.85;
+      transform: translateY(-2px);
+      color: #fff;
+    }
+  }
+
+  // Tag pills
+  .o_almajal_tag_pill {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border-radius: 20px;
+    border: 1px solid var(--o-color-1, #084B88);
+    color: var(--o-color-1, #084B88);
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: var(--o-color-1, #084B88);
+      color: #fff;
+    }
+  }
+
+  // Blog list links
+  .o_almajal_blog_link {
+    color: #495057;
+    font-weight: 500;
+    transition: color 0.2s ease;
+
+    .fa {
+      color: var(--o-color-1, #084B88);
+      transition: transform 0.2s ease;
+    }
+
+    &:hover {
+      color: var(--o-color-1, #084B88);
+
+      .fa {
+        transform: translateX(3px);
+      }
+    }
+  }
+}
+
+// =========================================================================
+// Blog: Read more link uses primary color
+// =========================================================================
+.o_wblog_post_main a.text-primary,
+.o_wblog_posts_loop a.text-primary,
+.o_blog_post_teaser a.text-primary,
+#wrap .o_wblog_post_page_cover ~ * a.text-primary,
+#wrap a.text-primary {
+  color: var(--almajal-primary, #084B88) !important;
+
+  &:hover,
+  &:focus,
+  &:visited {
+    color: var(--almajal-primary, #084B88) !important;
+  }
+}
+
+// =========================================================================
+// Blog: Search bar size 335 x 38
+// =========================================================================
+form[action="/blog"].o_searchbar_form,
+#wrap form[action="/blog"].o_searchbar_form {
+  width: 335px !important;
+  max-width: 335px !important;
+  height: 38px !important;
+
+  .input-group {
+    height: 38px !important;
+    width: 335px !important;
+    max-width: 335px !important;
+    padding: 0 12px !important;
+  }
+
+  .oe_search_box {
+    height: 36px !important;
+    width: 100% !important;
+    padding: 6px 12px 6px 32px !important;
+    background-position: 8px center !important;
+  }
+}
+
+
+// =========================================================================
+// CATEGORY SIDEBAR: Scoped entirely inside #o_wsale_categories (Unified)
+// =========================================================================
+
+.wsale_products_categories_list {
+
+  --nav-link-color: #000000 !important;
+  --link-color: #000000 !important;
+
+  a,
+  .nav-link,
+  .accordion-button {
+    color: #000000;
+    text-decoration: none !important;
+  }
+
+  .nav-item > a {
+    display: inline-block;
+    transition: transform 0.15s ease, color 0.15s ease;
+
+    &:hover,
+    &.active,
+    &[aria-current="page"] {
+      color: var(--almajal-primary, #084B88) !important;
+      font-weight: 700 !important;
+      transform: translateX(3px);
+    }
+  }
+
+  .o_categories_recursive_button.accordion-button {
+    display: flex !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    width: auto !important;
+    flex-grow: 1 !important;
+
+    &::after {
+      display: none !important;
+    }
+  }
+
+  .category-toggle-icon {
+    margin-left: auto !important;
+    flex-shrink: 0;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-size: 14px;
+    color: #000;
+    transition: all 0.2s ease;
+  }
+
+  .category-toggle-icon-plus {
+    display: inline-flex !important;
+  }
+
+  .category-toggle-icon-minus {
+    display: none !important;
+  }
+
+  .o_categories_recursive_button:not(.collapsed),
+  .o_categories_recursive_button:hover {
+    color: var(--almajal-primary, #084B88) !important;
+    font-weight: 700 !important;
+
+    .category-toggle-icon {
+      background-color: var(--almajal-primary, #084B88);
+      color: #fff;
+    }
+  }
+
+  .o_categories_recursive_button:not(.collapsed) {
+    .category-toggle-icon-plus {
+      display: none !important;
+    }
+
+    .category-toggle-icon-minus {
+      display: inline-flex !important;
+    }
+  }
+}
+
+// =========================================================================
+// SHOP TOOLBAR: Smart Wrapping for Products Header
+// =========================================================================
+
+.products_header {
+  flex-wrap: wrap !important;
+
+  .o_almajal_results_count {
+    flex: 1 1 100%;
+
+    @media (min-width: 768px) {
+      flex: 0 1 auto;
+    }
+
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  > .o_sortby_dropdown,
+  > .o_pricelist_dropdown,
+  > button[data-bs-target='#o_wsale_offcanvas'] {
+    flex: 0 0 auto;
+  }
+
+  @media (max-width: 575.98px) {
+    gap: 0.5rem;
+
+    .o_almajal_results_count {
+      font-size: 0.9rem;
+    }
+  }
+}
+
+// =========================================================================
+// SHOP PAGE: Search Bar in Products Header (RTL-aware - Fixed Order)
+// =========================================================================
+
+#o_wsale_products_header .o_wsale_products_header_search_form_container {
+  max-width: 420px;
+  width: 100%;
+
+  form.o_searchbar_form,
+  form[action*="/shop"] {
+    height: 42px !important;
+    width: 100%;
+    margin: 0;
+
+    .input-group {
+      height: 42px;
+      flex-wrap: nowrap;
+    }
+
+    .oe_search_button,
+    button[type="submit"] {
+      height: 42px !important;
+      width: 48px !important;
+      padding: 0 !important;
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #e5e7eb !important;
+      border-inline-end: 0 !important;
+      border-start-start-radius: 8px !important;
+      border-end-start-radius: 8px !important;
+      border-start-end-radius: 0 !important;
+      border-end-end-radius: 0 !important;
+      background-color: #fff !important;
+      color: #6b7280;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background-color: var(--almajal-primary, #084B88) !important;
+        border-color: var(--almajal-primary, #084B88) !important;
+        color: #fff !important;
+      }
+
+      i,
+      svg {
+        font-size: 16px;
+      }
+    }
+
+    .oe_search_box,
+    input[type="search"],
+    input.form-control {
+      height: 42px !important;
+      padding: 0 16px !important;
+      font-size: 14px;
+      border: 1px solid #e5e7eb !important;
+      border-inline-start: 0 !important;
+      border-start-start-radius: 0 !important;
+      border-end-start-radius: 0 !important;
+      border-start-end-radius: 8px !important;
+      border-end-end-radius: 8px !important;
+      background-color: #fff !important;
+      box-shadow: none !important;
+
+      &:focus {
+        border-color: var(--almajal-primary, #084B88) !important;
+        box-shadow: 0 0 0 2px rgba(8, 75, 136, 0.1) !important;
+      }
+
+      &::placeholder {
+        color: #9ca3af;
+      }
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    max-width: 100%;
+    flex: 1 1 100%;
+  }
+}
+
+// =========================================================================
+// FILTERS BUTTON: Simple Border (No Hover, No Complications)
+// =========================================================================
+
+button[data-bs-target='#o_wsale_offcanvas'] {
+  background-color: transparent !important;
+  color: #000000 !important;
+  border: 1px solid #00000059 !important;
+  font-weight: 700 !important;
+
+  i {
+    @media (max-width: 767.98px) {
+      margin-right: 0 !important;
+      margin-left: 0 !important;
+    }
+  }
+}
+
+// =========================================================================
+// Footer: Social media — filled primary circles with white icons
+// =========================================================================
+#wrapwrap footer .s_social_media {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 !important;
+  }
+
+  > a > i.fa {
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    text-align: center;
+    background-color: var(--almajal-primary, #084B88) !important;
+    color: #fff !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: #06375f !important;
+      color: #fff !important;
+    }
+  }
+
+  .o_almajal_social_link .o_almajal_social_icon {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--almajal-primary, #084B88) !important;
+    border: 0;
+    box-shadow: none !important;
+    transition: background-color 0.2s ease;
+
+    svg {
+      width: 14px;
+      height: 14px;
+
+      path[fill]:not([fill="none"]) {
+        fill: #fff;
+      }
+
+      path[stroke]:not([stroke="none"]) {
+        stroke: #fff;
+      }
+    }
+
+    &:hover {
+      background-color: #06375f !important;
+    }
+  }
+}
+
+// =========================================================================
+// Footer: Column typography
+// Headings (e.g. "Shopping Categories") fw-500, link lists fw-400.
+// Overrides Bootstrap's .fw-bold (700 !important) on the column titles.
+// =========================================================================
+#wrapwrap #footer {
+  h6 {
+    font-weight: 500 !important;
+  }
+
+  ul.list-unstyled a {
+    font-weight: 400 !important;
+  }
+}
+
+// =========================================================================
+// Footer: Help & Support items — title 17, muted 14
+// =========================================================================
+#wrapwrap footer .o_almajal_help_item {
+  display: flex;
+  min-width: 0;
+
+  > span.rounded-circle {
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .fw-bold {
+    font-size: 17px;
+    line-height: 1.2;
+  }
+
+  > div {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .text-muted {
+    line-height: 1.3;
+    font-size: clamp(11px, 1.2vw, 14px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+    max-width: 100%;
+  }
+}
+
+// =========================================================================
+// Footer: Newsletter subscribe
+//   Desktop (>=992px): input 265x44 + button 105x44 (fixed widths).
+//   Tablet / mobile  : full-width input, button hugs its content; keeps
+//                      the row from overflowing the footer container and
+//                      forcing horizontal scroll on phones.
+// =========================================================================
+#wrapwrap footer .s_newsletter_subscribe_form {
+  // Always allow the form itself to shrink to its parent so it never
+  // forces the page to scroll horizontally.
+  max-width: 100%;
+  flex-wrap: wrap;
+  min-width: 0;
+
+  .js_subscribe_value {
+    height: 44px !important;
+    padding: 8px 12px !important;
+    min-width: 0;
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .js_subscribe_btn,
+  .js_subscribed_btn {
+    height: 44px !important;
+    padding: 0 1rem !important;
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  // Desktop only: lock to the design widths.
+  @media (min-width: 992px) {
+    flex-wrap: nowrap;
+
+    .js_subscribe_value {
+      width: 265px !important;
+      max-width: 265px !important;
+      flex: 0 0 265px;
+    }
+
+    .js_subscribe_btn,
+    .js_subscribed_btn {
+      width: 105px !important;
+      max-width: 105px !important;
+      flex: 0 0 105px;
+      padding: 0 !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   AlMajal AlMaktabi - Keep product button label visible a bit longer
+   Safe override for Odoo 19 container query
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  .oe_product_cart .o_wsale_product_btn .o_wsale_product_btn_primary {
+    // --o-wsale-card-btn-submit-label-display: inline !important;
+    --o-wsale-card-btn-submit-aspect-ratio: auto !important;
+    --o-wsale-card-btn-submit-padding-x: 0.8em !important;
+    --o-wsale-card-btn-submit-flex-grow: 1 !important;
+    --o-wsale-card-btn-submit-margin: 0 !important;
+  }
+}

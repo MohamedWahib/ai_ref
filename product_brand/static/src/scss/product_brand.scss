@@ -1,0 +1,262 @@
+.o_brand_bar {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  padding: 8px 12px;
+
+  .o_brand_bar_scroll {
+    overflow-x: auto;
+    scrollbar-width: thin;
+
+    &::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 2px;
+    }
+  }
+
+  .o_brand_bar_item img {
+    height: 48px;
+    width: 130px;
+    color: #666;
+    transition: color 0.2s;
+
+    &:hover,
+    &.active {
+      color: #084B88;
+    }
+
+    &.active .o_brand_bar_img {
+      border-color: #084B88 !important;
+      box-shadow: 0 0 0 2px rgba(8, 75, 136, 0.2);
+    }
+  }
+
+  .o_brand_bar_img {
+    width: 48px;
+    height: 48px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    img {
+      max-width: 48px;
+      max-height: 48px;
+      object-fit: contain;
+    }
+  }
+}
+
+// =========================================================================
+// SHOP BANNER SWIPER - Full CSS (Fallback + Enhancement)
+// =========================================================================
+
+.o_almajal_shop_banner.shopBannerSwiper {
+  // Container
+  position: relative !important;
+  width: 100% !important;
+  max-width: 1200px !important;
+  margin: 0 auto 24px !important;
+  aspect-ratio: 3 / 1 !important;
+  overflow: hidden !important;
+  border-radius: 16px !important;
+  background: #f5f5f5 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06) !important;
+
+  // ✅ Swiper wrapper - MUST be flex
+  .swiper-wrapper {
+    display: flex !important;
+    position: relative !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 1 !important;
+    transition-property: transform !important;
+    box-sizing: content-box !important;
+  }
+
+  // ✅ Slides - MUST be 100% width
+  .swiper-slide {
+    flex-shrink: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    transition-property: transform !important;
+
+    img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      object-position: center !important;
+      display: block !important;
+      border-radius: inherit !important;
+      transition: transform 0.5s ease !important;
+    }
+  }
+
+  .swiper-button-prev,
+  .swiper-button-next {
+    position: absolute !important;
+    top: 50% !important;
+    width: 44px !important;
+    height: 44px !important;
+    margin-top: -22px !important;
+    z-index: 10 !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+    border-radius: 50% !important;
+    color: #084B88 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+    transition: all 0.2s ease !important;
+
+    &::after {
+      font-family: swiper-icons, sans-serif !important;
+      font-size: 16px !important;
+      font-weight: 700 !important;
+      text-transform: none !important;
+      letter-spacing: 0 !important;
+      line-height: 1 !important;
+    }
+
+    &:hover {
+      background: #fff !important;
+      transform: scale(1.08) !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+    }
+  }
+
+  .swiper-button-prev {
+    left: 16px !important;
+    right: auto !important;
+
+    &::after {
+      content: 'prev' !important;
+    }
+  }
+
+  .swiper-button-next {
+    right: 16px !important;
+    left: auto !important;
+
+    &::after {
+      content: 'next' !important;
+    }
+  }
+
+  // ✅ Pagination
+  .swiper-pagination {
+    position: absolute !important;
+    bottom: 16px !important;
+    left: 0 !important;
+    width: 100% !important;
+    text-align: center !important;
+    z-index: 10 !important;
+    transition: 300ms opacity !important;
+
+    .swiper-pagination-bullet {
+      width: 10px !important;
+      height: 10px !important;
+      display: inline-block !important;
+      border-radius: 50% !important;
+      background: rgba(255, 255, 255, 0.6) !important;
+      opacity: 1 !important;
+      margin: 0 4px !important;
+      cursor: pointer !important;
+      transition: all 0.3s ease !important;
+
+      &.swiper-pagination-bullet-active {
+        width: 28px !important;
+        border-radius: 5px !important;
+        background: #fff !important;
+      }
+    }
+  }
+}
+
+// ✅ Responsive
+@media (max-width: 991.98px) {
+  .o_almajal_shop_banner.shopBannerSwiper {
+    aspect-ratio: 2.8 / 1 !important;
+    border-radius: 12px !important;
+    margin-bottom: 20px !important;
+
+    .swiper-button-prev,
+    .swiper-button-next {
+      width: 38px !important;
+      height: 38px !important;
+      margin-top: -19px !important;
+
+      &::after {
+        font-size: 13px !important;
+      }
+    }
+
+    .swiper-button-prev { left: 12px !important; }
+    .swiper-button-next { right: 12px !important; }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .o_almajal_shop_banner.shopBannerSwiper {
+    aspect-ratio: 2 / 1 !important;
+    border-radius: 10px !important;
+    margin-bottom: 16px !important;
+
+    .swiper-button-prev,
+    .swiper-button-next {
+      width: 30px !important;
+      height: 30px !important;
+      margin-top: -15px !important;
+
+      &::after {
+        font-size: 10px !important;
+      }
+    }
+
+    .swiper-button-prev { left: 7px !important; }
+    .swiper-button-next { right: 7px !important; }
+
+    .swiper-pagination {
+      bottom: 8px !important;
+
+      .swiper-pagination-bullet {
+        width: 6px !important;
+        height: 6px !important;
+
+        &.swiper-pagination-bullet-active {
+          width: 18px !important;
+        }
+      }
+    }
+  }
+}
+
+// ✅ Single banner fallback (لو مش swiper)
+.o_almajal_shop_banner:not(.shopBannerSwiper) {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 24px;
+  aspect-ratio: 3 / 1;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #f5f5f5;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border-radius: inherit;
+    transition: transform 0.35s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.015);
+  }
+}

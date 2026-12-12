@@ -1,0 +1,37 @@
+{
+    'name': 'Product Brand',
+    'version': '19.0.1.0.0',
+    'summary': 'Add brand management to products with shop filtering',
+    'category': 'Website/eCommerce',
+    'author': 'Mohamed Wahib',
+    'support': 'mwhyb133@gmail.com',
+    'license': 'LGPL-3',
+    'depends': [
+        'website_sale',
+    ],
+    'pre_init_hook': 'pre_init_hook',
+    'pre_migrate': 'pre_migrate',
+    'post_migrate': 'post_migrate',
+    'data': [
+        'security/ir.model.access.csv',
+        'views/product_brand_views.xml',
+        'views/product_template_views.xml',
+        'views/templates.xml',
+        'views/portal_templates.xml',
+        'views/product_public_category_views.xml',
+        'views/res_config_settings_view.xml',
+        'data/product_brand_data.xml',
+    ],
+    'assets': {
+        'web.assets_frontend': [
+            'product_brand/static/src/scss/product_brand.scss',
+            'product_brand/static/src/js/portal_addresses.js',
+            'product_brand/static/src/scss/swiper/swiper-bundle.min.css',
+            'product_brand/static/src/js/swiper/swiper-bundle.min.js',
+            'product_brand/static/src/js/swiper/shop_banner_swiper.js',
+        ],
+    },
+    'installable': True,
+    'auto_install': False,
+    'application': False,
+}

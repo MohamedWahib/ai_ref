@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_blog_post_form_inherit_sections" model="ir.ui.view">
+        <field name="name">blog.post.form.inherit.sections</field>
+        <field name="model">blog.post</field>
+        <field name="inherit_id" ref="website_blog.view_blog_post_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="dynamic_sections" string="Dynamic Sections">
+                    <p class="text-muted">
+                        Add sections below. Each section appears as a clickable item in the Table of Contents sidebar.
+                        If no sections are added, the TOC is auto-generated from headings in the blog content.
+                    </p>
+                    <field name="section_ids">
+                        <list>
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                        </list>
+                        <form>
+                            <group>
+                                <field name="sequence"/>
+                                <field name="name"/>
+                            </group>
+                            <separator string="Section Content"/>
+                            <field name="content" widget="html"/>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

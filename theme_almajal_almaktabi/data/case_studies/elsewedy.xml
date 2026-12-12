@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="theme_view_elsewedy_description" model="theme.ir.ui.view">
+            <field name="name">Elsewedy Electric Description</field>
+            <field name="key">website_case_study.elsewedy_description</field>
+            <field name="type">qweb</field>
+            <field name="arch" type="xml"><div/></field>
+        </record>
+
+        <record id="theme_cs_elsewedy" model="theme.website.case.study">
+            <field name="name">Elsewedy Electric</field>
+            <field name="view_id" ref="theme_view_elsewedy_description"/>
+            <field name="logo" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/case_study_logos/Rectangle 126.png"/>
+            <field name="sequence">70</field>
+            <field name="is_published" eval="True"/>
+            <field name="description">Powering Productivity: Elsewedy Electric Partners with AlMajal AlMaktabi for Office Equipment Supply.</field>
+            <field name="overview"><![CDATA[
+                <p>Elsewedy Electric is a renowned multinational provider of electrical solutions, manufacturing, and infrastructure services with a strong presence in Saudi Arabia. Known for its expansive portfolio in cables, energy, and electrical equipment, Elsewedy Electric combines long heritage with modern innovation.</p>
+            ]]></field>
+            <field name="challenge"><![CDATA[
+                <p>As Elsewedy Electric continued expanding its operations across multiple sectors, the company identified an opportunity to enhance the efficiency of its administrative and support departments. To sustain the same level of excellence seen in its industrial performance, Elsewedy sought to standardize and modernize its office infrastructure, ensuring consistent access to reliable devices, high-quality consumables, and streamlined supply management across its branches.</p>
+            ]]></field>
+            <field name="solution"><![CDATA[
+                <ul>
+                    <li>Delivered a comprehensive range of office equipment and technology solutions designed to enhance workplace efficiency and support administrative operations.</li>
+                    <li>Ensured that all provided solutions met corporate standards and aligned with Elsewedy Electric's commitment to operational excellence.</li>
+                    <li>Implemented integrated solutions that contribute to a reliable and productive office environment across departments.</li>
+                </ul>
+            ]]></field>
+            <field name="implementation"><![CDATA[
+                <p>The project was implemented efficiently in collaboration with Elsewedy Electric's management. AlMajal AlMaktabi ensured proper setup and integration of all office solutions, delivering a unified and reliable environment that supports the company's administrative performance and long-term objectives.</p>
+            ]]></field>
+            <field name="results"><![CDATA[
+                <ul>
+                    <li>Enhanced operational efficiency through reliable and integrated office technology solutions.</li>
+                    <li>Supported a more organized and productive administrative environment.</li>
+                    <li>Contributed to sustainable performance and improved overall workplace effectiveness.</li>
+                </ul>
+            ]]></field>
+        </record>
+
+        <record id="theme_hl_elsewedy_1" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_elsewedy"/>
+            <field name="name">Empowered</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Energetic.svg"/>
+            <field name="description">Strengthened administrative operations with reliable office technology</field>
+            <field name="sequence">1</field>
+        </record>
+        <record id="theme_hl_elsewedy_2" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_elsewedy"/>
+            <field name="name">Sustainable</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Solar energy.svg"/>
+            <field name="description">Long-lasting solutions through modern, high-performance devices</field>
+            <field name="sequence">2</field>
+        </record>
+        <record id="theme_hl_elsewedy_3" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_elsewedy"/>
+            <field name="name">Streamlined</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Arrow.svg"/>
+            <field name="description">Unified and quality technology providing operational continuity</field>
+            <field name="sequence">3</field>
+        </record>
+        <record id="theme_hl_elsewedy_4" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_elsewedy"/>
+            <field name="name">Trusted</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Trust.svg"/>
+            <field name="description">A dependable foundation built on consistency and quality</field>
+            <field name="sequence">4</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_website_case_study_public,website.case.study.public,model_website_case_study,,1,0,0,0
+access_website_case_study_user,website.case.study.user,model_website_case_study,base.group_user,1,1,1,1
+access_case_study_highlight_public,case.study.highlight.public,model_case_study_highlight,,1,0,0,0
+access_case_study_highlight_user,case.study.highlight.user,model_case_study_highlight,base.group_user,1,1,1,1
+access_theme_website_case_study_public,theme.website.case.study.public,model_theme_website_case_study,,1,0,0,0
+access_theme_website_case_study_portal,theme.website.case.study.portal,model_theme_website_case_study,base.group_portal,1,0,0,0
+access_theme_website_case_study_user,theme.website.case.study.user,model_theme_website_case_study,base.group_user,1,1,1,1
+access_theme_case_study_highlight_public,theme.case.study.highlight.public,model_theme_case_study_highlight,,1,0,0,0
+access_theme_case_study_highlight_user,theme.case.study.highlight.user,model_theme_case_study_highlight,base.group_user,1,1,1,1

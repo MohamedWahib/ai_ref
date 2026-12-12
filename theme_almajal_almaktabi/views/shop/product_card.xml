@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ================================================================
+         GLOBAL PRODUCT CARD - AlMajal AlMaktabi Design
+         ================================================================
+         This template provides styling hooks for the standard website_sale
+         product card. The main styling is handled in theme.scss to be
+         GLOBAL across all websites.
+
+         Note: The SCSS styling targets existing Odoo classes, so minimal
+         XML modifications are needed. This file enables optional features.
+         ================================================================ -->
+
+    <!-- Enable Add to Cart button on product cards -->
+    <!-- <record id="website_sale.products_add_to_cart" model="ir.ui.view">
+        <field name="active" eval="True"/>
+    </record> -->
+
+</odoo>

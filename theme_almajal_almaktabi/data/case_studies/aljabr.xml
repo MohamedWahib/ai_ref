@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="theme_view_aljabr_description" model="theme.ir.ui.view">
+            <field name="name">Al-Jabr Description</field>
+            <field name="key">website_case_study.aljabr_description</field>
+            <field name="type">qweb</field>
+            <field name="arch" type="xml"><div/></field>
+        </record>
+
+        <record id="theme_cs_aljabr" model="theme.website.case.study">
+            <field name="name">Al-Jabr</field>
+            <field name="view_id" ref="theme_view_aljabr_description"/>
+            <field name="logo" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/case_study_logos/Rectangle 127-4.png"/>
+            <field name="sequence">50</field>
+            <field name="is_published" eval="True"/>
+            <field name="description">Al-Jabr Rent A Car Office Supplies: Al-Jabr Rent A Car Upgrades Its Administrative Efficiency with Office Supplies by AlMajal AlMaktabi.</field>
+            <field name="overview"><![CDATA[
+                <p>Al-Jabr Rent A Car Company, founded in 1982 in Saudi Arabia, is one of the kingdom's largest recruiting and most trusted car rental providers. Recognized for its large branch network, strong customer satisfaction, and comprehensive services including daily rentals, long-term leasing, and corporate fleet management.</p>
+            ]]></field>
+            <field name="challenge"><![CDATA[
+                <p>While excelling in vehicle rental operations, Al-Jabr's administrative and back-office functions were held back by outdated office technology and periodic issues with printing supply shortages. The company needed a reliable partner to provide quality office solutions, ensure steady supply of consumables, and implement service agreements to prevent disruptions in daily administrative tasks.</p>
+            ]]></field>
+            <field name="solution"><![CDATA[
+                <ul>
+                    <li>Provided a comprehensive range of office equipment and supplies to enhance administrative efficiency and supply stability.</li>
+                    <li>Delivered reliable technology solutions designed to improve workflow, collaboration, and overall productivity.</li>
+                    <li>Ensured seamless integration of all products within the company's existing office environment for consistent performance and long-term reliability.</li>
+                </ul>
+            ]]></field>
+            <field name="implementation"><![CDATA[
+                <p>The project was implemented efficiently in coordination with Al-Jabr's management. AlMajal AlMaktabi ensured proper setup and integration of all office solutions, delivering a reliable and productive work environment that supports the company's administrative operations.</p>
+            ]]></field>
+            <field name="results"><![CDATA[
+                <ul>
+                    <li>Enhanced workplace efficiency through integrated office technology and reliable equipment.</li>
+                    <li>Supported a more organized and productive administrative environment.</li>
+                    <li>Contributed to long-term operational stability and improved overall performance.</li>
+                </ul>
+            ]]></field>
+        </record>
+
+        <record id="theme_hl_aljabr_1" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_aljabr"/>
+            <field name="name">Consistent</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Reuse.svg"/>
+            <field name="description">Steady supply of office devices and consumables</field>
+            <field name="sequence">1</field>
+        </record>
+        <record id="theme_hl_aljabr_2" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_aljabr"/>
+            <field name="name">Reliable</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Check.svg"/>
+            <field name="description">Equipment that performs day after day</field>
+            <field name="sequence">2</field>
+        </record>
+        <record id="theme_hl_aljabr_3" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_aljabr"/>
+            <field name="name">Efficient</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Statistics.svg"/>
+            <field name="description">Improved back-office productivity and performance</field>
+            <field name="sequence">3</field>
+        </record>
+
+    </data>
+</odoo>

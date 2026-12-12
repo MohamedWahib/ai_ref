@@ -1,0 +1,391 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* product_brand
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-25 18:28+0000\n"
+"PO-Revision-Date: 2026-04-25 18:28+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.brand_sidebar_filter
+msgid "<b>Brands</b>"
+msgstr "<b>العلامات التجارية</b>"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.portal_my_addresses
+msgid ""
+"<span class=\"badge rounded-pill px-3 py-1\" style=\"border: 1.5px solid #084B88; color: #084B88; background: transparent; font-weight: 500;\">\n"
+"                                            Default\n"
+"                                        </span>"
+msgstr ""
+"<span class=\"badge rounded-pill px-3 py-1\" style=\"border: 1.5px solid #084B88; color: #084B88; background: transparent; font-weight: 500;\">\n"
+"                                            افتراضي\n"
+"                                        </span>"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.portal_my_addresses
+msgid ""
+"<span class=\"badge rounded-pill px-3 py-1\" style=\"border: 1.5px solid #084B88; color: #084B88; background: transparent; font-weight: 500;\">\n"
+"                                        Default\n"
+"                                    </span>"
+msgstr ""
+"<span class=\"badge rounded-pill px-3 py-1\" style=\"border: 1.5px solid #084B88; color: #084B88; background: transparent; font-weight: 500;\">\n"
+"                                        افتراضي\n"
+"                                    </span>"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.portal_my_addresses
+msgid ""
+"<span class=\"fw-bold\">+</span>\n"
+"                                <span>Add Address</span>"
+msgstr ""
+"<span class=\"fw-bold\">+</span>\n"
+"                                <span>إضافة عنوان</span>"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.portal_my_addresses
+msgid ""
+"<span class=\"fw-bold\">+</span>\n"
+"                                <span>Add Billing Address</span>"
+msgstr ""
+"<span class=\"fw-bold\">+</span>\n"
+"                                <span>إضافة عنوان فوترة</span>"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.portal_my_addresses
+msgid "<span class=\"text-muted small\">Same as delivery address</span>"
+msgstr "<span class=\"text-muted small\">نفس عنوان التوصيل</span>"
+
+#. module: product_brand
+#: model:product.brand,name:product_brand.brand_asus
+msgid "ASUS"
+msgstr "ASUS"
+
+#. module: product_brand
+#: model:product.brand,name:product_brand.brand_absen
+msgid "Absen"
+msgstr "Absen"
+
+#. module: product_brand
+#: model:product.brand,name:product_brand.brand_acer
+msgid "Acer"
+msgstr "Acer"
+
+#. module: product_brand
+#: model:ir.model.fields,field_description:product_brand.field_product_brand__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.portal_breadcrumbs_addresses
+msgid "Address"
+msgstr "العنوان"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.portal_my_home_addresses
+msgid "Addresses"
+msgstr "العناوين"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.portal_my_addresses
+msgid "Are you sure you want to remove this address?"
+msgstr "هل أنت متأكد من إزالة هذا العنوان؟"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.portal_my_addresses
+msgid "Billing address"
+msgstr "عنوان الفوترة"
+
+#. module: product_brand
+#: model:ir.model.fields,field_description:product_brand.field_product_product__brand_id
+#: model:ir.model.fields,field_description:product_brand.field_product_template__brand_id
+msgid "Brand"
+msgstr "العلامة التجارية"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.product_brand_view_form
+msgid "Brand Name"
+msgstr "اسم العلامة التجارية"
+
+#. module: product_brand
+#: model:ir.actions.act_window,name:product_brand.product_brand_action
+#: model:ir.ui.menu,name:product_brand.menu_product_brand
+msgid "Brands"
+msgstr "العلامات التجارية"
+
+#. module: product_brand
+#: model:product.brand,name:product_brand.brand_brother
+msgid "Brother"
+msgstr "Brother"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.portal_my_addresses
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: product_brand
+#: model:product.brand,name:product_brand.brand_canon
+msgid "Canon"
+msgstr "Canon"
+
+#. module: product_brand
+#: model:ir.model,name:product_brand.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: product_brand
+#: model:ir.model.fields,field_description:product_brand.field_product_brand__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: product_brand
+#: model:ir.model.fields,field_description:product_brand.field_product_brand__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: product_brand
+#: model:product.brand,name:product_brand.brand_dahua
+msgid "Dahua"
+msgstr "Dahua"
+
+#. module: product_brand
+#: model:ir.model.fields,field_description:product_brand.field_res_partner__is_primary_delivery
+#: model:ir.model.fields,field_description:product_brand.field_res_users__is_primary_delivery
+msgid "Default Delivery Address"
+msgstr "عنوان التوصيل الافتراضي"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.portal_my_addresses
+msgid "Delivery address"
+msgstr "عنوان التوصيل"
+
+#. module: product_brand
+#: model:product.brand,name:product_brand.brand_dell
+msgid "Dell"
+msgstr "Dell"
+
+#. module: product_brand
+#: model:ir.model.fields,field_description:product_brand.field_product_brand__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.portal_my_addresses
+msgid "Edit"
+msgstr "تعديل"
+
+#. module: product_brand
+#: model:product.brand,name:product_brand.brand_epson
+msgid "Epson"
+msgstr "Epson"
+
+#. module: product_brand
+#: model:product.brand,name:product_brand.brand_hp
+msgid "HP"
+msgstr "HP"
+
+#. module: product_brand
+#: model:product.brand,name:product_brand.brand_hikvision
+msgid "Hikvision"
+msgstr "Hikvision"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.brand_bar
+msgid "Home"
+msgstr "الرئيسية"
+
+#. module: product_brand
+#: model:ir.model.fields,field_description:product_brand.field_product_brand__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: product_brand
+#: model:ir.model.fields,field_description:product_brand.field_product_brand__image
+msgid "Image"
+msgstr "الصورة"
+
+#. module: product_brand
+#: model:product.brand,name:product_brand.brand_kodak
+msgid "Kodak"
+msgstr "Kodak"
+
+#. module: product_brand
+#: model:product.brand,name:product_brand.brand_lg
+msgid "LG"
+msgstr "LG"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.brand_bar
+msgid "Laptop"
+msgstr "حاسوب محمول"
+
+#. module: product_brand
+#: model:ir.model.fields,field_description:product_brand.field_product_brand__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: product_brand
+#: model:ir.model.fields,field_description:product_brand.field_product_brand__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: product_brand
+#: model:product.brand,name:product_brand.brand_lenovo
+msgid "Lenovo"
+msgstr "Lenovo"
+
+#. module: product_brand
+#: model:product.brand,name:product_brand.brand_logitech
+msgid "Logitech"
+msgstr "Logitech"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.portal_my_home_addresses
+msgid "Manage your billing and shipping addresses"
+msgstr "إدارة عناوين الفوترة والشحن الخاصة بك"
+
+#. module: product_brand
+#: model:product.brand,name:product_brand.brand_microsoft
+msgid "Microsoft"
+msgstr "Microsoft"
+
+#. module: product_brand
+#: model:ir.model.fields,field_description:product_brand.field_product_brand__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: product_brand
+#: model:product.brand,name:product_brand.brand_poly
+msgid "Poly"
+msgstr "Poly"
+
+#. module: product_brand
+#: model:product.brand,name:product_brand.brand_premium_line
+msgid "Premium Line"
+msgstr "Premium Line"
+
+#. module: product_brand
+#: model:ir.model,name:product_brand.model_product_template
+msgid "Product"
+msgstr "المنتج"
+
+#. module: product_brand
+#: model:ir.model,name:product_brand.model_product_brand
+msgid "Product Brand"
+msgstr "العلامة التجارية للمنتج"
+
+#. module: product_brand
+#: model:ir.model.fields,field_description:product_brand.field_product_brand__product_count
+msgid "Product Count"
+msgstr "عدد المنتجات"
+
+#. module: product_brand
+#: model:ir.model.fields,field_description:product_brand.field_product_brand__product_ids
+msgid "Products"
+msgstr "المنتجات"
+
+#. module: product_brand
+#: model:ir.model.fields,field_description:product_brand.field_product_brand__website_published
+msgid "Published on Website"
+msgstr "منشور على الموقع"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.portal_my_addresses
+msgid "Remove"
+msgstr "إزالة"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.portal_my_addresses
+msgid "Remove Address"
+msgstr "إزالة العنوان"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.portal_my_addresses
+msgid "Remove billing address"
+msgstr "إزالة عنوان الفوترة"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.portal_my_addresses
+msgid "Remove this address"
+msgstr "إزالة هذا العنوان"
+
+#. module: product_brand
+#: model:product.brand,name:product_brand.brand_samsung
+msgid "Samsung"
+msgstr "Samsung"
+
+#. module: product_brand
+#: model:ir.model.fields,field_description:product_brand.field_product_brand__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.portal_my_addresses
+msgid "Set as Default"
+msgstr "تعيين كافتراضي"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.portal_my_addresses
+msgid "Set main address as default delivery"
+msgstr "تعيين العنوان الرئيسي كعنوان توصيل افتراضي"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.portal_my_addresses
+msgid "Set this as your default delivery address"
+msgstr "تعيين هذا كعنوان التوصيل الافتراضي"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.brand_bar
+msgid "Shop"
+msgstr "المتجر"
+
+#. module: product_brand
+#: model:product.brand,name:product_brand.brand_specktron
+msgid "Specktron"
+msgstr "Specktron"
+
+#. module: product_brand
+#: model:product.brand,name:product_brand.brand_tp_link
+msgid "TP-Link"
+msgstr "TP-Link"
+
+#. module: product_brand
+#: model:product.brand,name:product_brand.brand_toshiba
+msgid "Toshiba"
+msgstr "Toshiba"
+
+#. module: product_brand
+#: model:ir.model.fields,field_description:product_brand.field_res_partner__use_delivery_as_billing
+#: model:ir.model.fields,field_description:product_brand.field_res_users__use_delivery_as_billing
+msgid "Use Delivery as Billing"
+msgstr "استخدام عنوان التوصيل كعنوان فوترة"
+
+#. module: product_brand
+#: model:product.brand,name:product_brand.brand_xerox
+msgid "Xerox"
+msgstr "Xerox"
+
+#. module: product_brand
+#: model:product.brand,name:product_brand.brand_yealink
+msgid "Yealink"
+msgstr "Yealink"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.brand_bar
+msgid "breadcrumb"
+msgstr "فتات الخبز"
+
+#. module: product_brand
+#: model_terms:ir.ui.view,arch_db:product_brand.portal_address_set_default_link
+msgid "★ Set as default delivery address"
+msgstr "★ تعيين كعنوان التوصيل الافتراضي"

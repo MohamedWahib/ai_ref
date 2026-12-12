@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_blog_post_section_public,blog.post.section.public,model_blog_post_section,,1,0,0,0
+access_blog_post_section_editor,blog.post.section.editor,model_blog_post_section,website.group_website_designer,1,1,1,1
+access_home_slider_editor,home.slider.editor,model_home_slider,,1,1,1,1

@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ===================================================================
+         Theme: AlMajal AlMaktabi - Custom Footer
+         Light background design matching Figma node-id=3001-10207
+         =================================================================== -->
+    <!-- Style the footer wrapper with light background -->
+    <template id="footer_style" inherit_id="website.layout" name="AlMajal Footer Style" active="True" priority="50">
+        <xpath expr="//footer[@id='bottom']" position="attributes">
+            <attribute name="class" add="bg-light" separator=" "/>
+        </xpath>
+    </template>
+    <!-- Override footer content -->
+    <template id="custom_footer" inherit_id="website.layout" name="AlMajal AlMaktabi Footer" active="True"
+              priority="51">
+        <xpath expr="//div[@id='footer']" position="replace">
+            <div id="footer" t-ignore="true" t-if="not no_footer" class="bg-white text-dark">
+                <div class="container py-5">
+                    <div class="row gy-4">
+                        <!-- Column 1: Logo + QR Code + Powered by + Copyright -->
+                        <div class="col-xl-2 col-md-4 col-sm-6 col-12 text-center text-lg-start">
+                            <!-- Logo -->
+                            <div class="d-flex align-items-center flex-column gap-2 mb-4">
+                                <img src="/theme_almajal_almaktabi/static/src/img/logo.png" alt="AlMajal AlMaktabi"
+                                     class="img-fluid"/>
+                                <!-- QR Code -->
+                                <img src="/theme_almajal_almaktabi/static/src/img/QRcode.webp" alt="QR Code"
+                                     class="img-fluid" style=""/>
+                            </div>
+                        </div>
+                        <!-- Column 2: Shopping Categories -->
+                        <div class="col-xl-2 col-md-4 col-sm-6">
+                            <h6 class="fw-bold text-dark mb-2 pb-2 position-relative">
+                                Shopping Categories
+                            </h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-2">
+                                    <a href="/shop" class="text-muted text-decoration-none">Laptops</a>
+                                </li>
+                                <li class="mb-2">
+                                    <a href="/shop" class="text-muted text-decoration-none">Desktops &amp; PC Gaming</a>
+                                </li>
+                                <li class="mb-2">
+                                    <a href="/shop" class="text-muted text-decoration-none">Monitors &amp; Screens</a>
+                                </li>
+                                <li class="mb-2">
+                                    <a href="/shop" class="text-muted text-decoration-none">Interactive Screens</a>
+                                </li>
+                                <li class="mb-2">
+                                    <a href="/shop" class="text-muted text-decoration-none">Printers &amp; Imaging</a>
+                                </li>
+                                <li class="mb-2">
+                                    <a href="/shop" class="text-muted text-decoration-none">Supplies &amp; Toners</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <!-- Column 3: About Company -->
+                        <div class="col-xl-2 col-md-4 col-sm-6">
+                            <h6 class="fw-bold text-dark mb-2 pb-2 position-relative">
+                                About Company
+                            </h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-2">
+                                    <a href="/about-us" class="text-muted text-decoration-none">About Us</a>
+                                </li>
+                                <li class="mb-2">
+                                    <a href="/almajal-group" class="text-muted text-decoration-none">Almajal Group</a>
+                                </li>
+                                <li class="mb-2">
+                                    <a href="/case-study" class="text-muted text-decoration-none">Case Study</a>
+                                </li>
+                                <li class="mb-2">
+                                    <a href="/blog" class="text-muted text-decoration-none">Blog</a>
+                                </li>
+                                <li class="mb-2">
+                                    <a href="/privacy-policy" class="text-muted text-decoration-none">Privacy Policy</a>
+                                </li>
+                                <li class="mb-2">
+                                    <a href="/exchange-policy" class="text-muted text-decoration-none">Exchange and
+                                        Return Policy
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-xl-6 col-md-12">
+                            <div class="row">
+                                <!-- Column 4: Help & Support -->
+                                <div class="col-md-5 col-sm-12">
+                                    <h6 class="fw-bold text-dark mb-2 pb-2 position-relative">
+                                        Help &amp; Support
+                                    </h6>
+                                    <ul class="list-unstyled">
+                                        <li class="mb-3 d-flex gap-2 align-items-start o_almajal_help_item">
+                                            <span class="bg-primary rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+                                                  style="width: 24px; height: 24px;">
+                                                <svg width="14" height="14" viewBox="0 0 12 12" fill="none"
+                                                     xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M3.75 3.84403C3.75 3.84403 3.78375 3.07059 4.53609 2.45043C4.98281 2.08223 5.5193 1.97559 6 1.96903C6.43898 1.96363 6.83133 2.03793 7.06594 2.15231C7.46695 2.34871 8.25 2.82684 8.25 3.84403C8.25 4.91442 7.56609 5.39957 6.78867 5.93418C6.01125 6.46879 5.8125 6.99309 5.8125 7.59403"
+                                                          stroke="white" stroke-width="1.25" stroke-miterlimit="10"
+                                                          stroke-linecap="round"/>
+                                                    <path d="M5.8125 10.125C6.22671 10.125 6.5625 9.78921 6.5625 9.375C6.5625 8.96079 6.22671 8.625 5.8125 8.625C5.39829 8.625 5.0625 8.96079 5.0625 9.375C5.0625 9.78921 5.39829 10.125 5.8125 10.125Z"
+                                                          fill="white"/>
+                                                </svg>
+                                            </span>
+                                            <div>
+                                                <span class="fw-bold d-block">Help Center</span>
+                                                <a href="mailto:Info@almaktabi.almajal.sa"
+                                                   class="text-muted text-decoration-none">Info@almaktabi.almajal.sa
+                                                </a>
+                                            </div>
+                                        </li>
+                                        <li class="mb-3 d-flex gap-2 align-items-start o_almajal_help_item">
+                                            <span class="bg-primary rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+                                                  style="width: 24px; height: 24px;">
+                                                <svg width="14" height="14" viewBox="0 0 12 12" fill="none"
+                                                     xmlns="http://www.w3.org/2000/svg">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                                          d="M2.91967 4.92783C3.81521 6.87694 5.40604 8.42159 7.38067 9.25933L7.38667 9.26184L7.76867 9.43184C8.00462 9.53706 8.2696 9.55786 8.51908 9.49076C8.76856 9.42365 8.98735 9.27273 9.13867 9.06334L9.77567 8.18184C9.7944 8.15587 9.80245 8.12372 9.79817 8.092C9.79389 8.06028 9.77761 8.03141 9.75267 8.01134L8.64067 7.11383C8.62755 7.10325 8.61242 7.09543 8.5962 7.09084C8.57997 7.08626 8.56299 7.085 8.54627 7.08715C8.52954 7.0893 8.51343 7.09481 8.49889 7.10335C8.48435 7.11189 8.47169 7.12328 8.46167 7.13684L8.02867 7.72084C7.97766 7.78974 7.90458 7.83908 7.82161 7.86064C7.73863 7.8822 7.65077 7.87468 7.57267 7.83933C6.09354 7.16862 4.90839 5.98347 4.23767 4.50433C4.20233 4.42623 4.19481 4.33838 4.21637 4.2554C4.23793 4.17243 4.28727 4.09935 4.35617 4.04834L4.93967 3.61484C4.95323 3.60481 4.96462 3.59215 4.97316 3.57762C4.9817 3.56308 4.98721 3.54696 4.98936 3.53024C4.99151 3.51352 4.99025 3.49654 4.98566 3.48031C4.98108 3.46409 4.97326 3.44896 4.96267 3.43584L4.06567 2.32383C4.0456 2.2989 4.01673 2.28262 3.98501 2.27834C3.95329 2.27406 3.92113 2.28211 3.89517 2.30084L3.00867 2.94083C2.79787 3.09289 2.64622 3.31324 2.5795 3.56445C2.51278 3.81566 2.5351 4.08222 2.64267 4.31883L2.91967 4.92783ZM7.08467 9.94833C4.93933 9.03718 3.21113 7.35836 2.23817 5.24033L2.23717 5.23934L1.96017 4.62933C1.78088 4.23505 1.74363 3.79086 1.85473 3.37222C1.96584 2.95358 2.21846 2.58632 2.56967 2.33284L3.45617 1.69284C3.63774 1.5618 3.86263 1.50535 4.08455 1.53511C4.30648 1.56488 4.50855 1.67859 4.64917 1.85284L5.54667 2.96534C5.62074 3.05712 5.67548 3.16293 5.70762 3.27641C5.73975 3.38989 5.74861 3.5087 5.73367 3.62569C5.71872 3.74268 5.68028 3.85545 5.62065 3.9572C5.56102 4.05896 5.48143 4.14762 5.38667 4.21783L5.05167 4.46584C5.61828 5.56385 6.51266 6.45823 7.61067 7.02484L7.85917 6.68984C7.92939 6.59515 8.01802 6.51563 8.11973 6.45604C8.22145 6.39646 8.33415 6.35804 8.45108 6.3431C8.56802 6.32815 8.68676 6.33699 8.80019 6.36908C8.91362 6.40117 9.0194 6.45585 9.11117 6.52984L10.2237 7.42733C10.3981 7.56797 10.5119 7.77014 10.5416 7.99218C10.5714 8.21423 10.5149 8.43923 10.3837 8.62084L9.74667 9.50284C9.49452 9.8518 9.12996 10.1034 8.71423 10.2153C8.2985 10.3272 7.85692 10.2926 7.46367 10.1173L7.08467 9.94833Z"
+                                                          fill="white"/>
+                                                </svg>
+                                            </span>
+                                            <div>
+                                                <span class="fw-bold d-block">Phone</span>
+                                                <a href="tel:+966138864030" class="text-muted text-decoration-none"
+                                                   dir="ltr"
+                                                   style="unicode-bidi: embed; direction: ltr; display: inline-block; text-align: left;">
+                                                    +966 - 013 886 4030
+                                                </a>
+                                            </div>
+                                        </li>
+                                        <li class="mb-3 d-flex gap-2 align-items-start o_almajal_help_item">
+                                            <span class="bg-primary rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+                                                  style="width: 24px; height: 24px;">
+                                                <svg width="14" height="14" viewBox="0 0 12 12" fill="none"
+                                                     xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M9.5 2H2.5C2.10218 2 1.72064 2.15804 1.43934 2.43934C1.15804 2.72064 1 3.10218 1 3.5V8.5C1 8.89782 1.15804 9.27936 1.43934 9.56066C1.72064 9.84196 2.10218 10 2.5 10H9.5C9.89782 10 10.2794 9.84196 10.5607 9.56066C10.842 9.27936 11 8.89782 11 8.5V3.5C11 3.10218 10.842 2.72064 10.5607 2.43934C10.2794 2.15804 9.89782 2 9.5 2ZM9.165 3L6 5.375L2.835 3H9.165ZM9.5 9H2.5C2.36739 9 2.24021 8.94732 2.14645 8.85355C2.05268 8.75979 2 8.63261 2 8.5V3.625L5.7 6.4C5.78655 6.46491 5.89181 6.5 6 6.5C6.10819 6.5 6.21345 6.46491 6.3 6.4L10 3.625V8.5C10 8.63261 9.94732 8.75979 9.85355 8.85355C9.75979 8.94732 9.63261 9 9.5 9Z"
+                                                          fill="white"/>
+                                                </svg>
+                                            </span>
+                                            <div>
+                                                <span class="fw-bold d-block">Email Support</span>
+                                                <a href="mailto:Support@almaktabi.almajal.sa"
+                                                   class="text-muted text-decoration-none">Support@almaktabi.almajal.sa
+                                                </a>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <!-- Column 5: Newsletter -->
+                                <section
+                                        class="col-md-7 col-sm-12 s_newsletter_block o_footer_newsletter s_newsletter_list o_colored_level"
+                                        data-list-id="1" data-snippet="s_newsletter_block" data-name="Newsletter Block">
+                                    <h6 class="fw-bold text-dark mb-2 pb-2 position-relative o_footer_title">
+                                        Don't miss out!
+                                    </h6>
+                                    <p class="small text-muted mb-2 o_footer_description">
+                                        Subscribe to our newsletter for exclusive offers, latest product updates, and
+                                        tech news delivered to your inbox.
+                                    </p>
+                                    <div class="s_newsletter_subscribe_form s_newsletter_list js_subscribe mb-4"
+                                         data-vxml="001" data-list-id="1">
+                                        <div class="js_subscribe_wrap">
+                                            <div class="o_footer_newsletter_form d-flex flex-column flex-sm-row align-items-sm-center gap-3 mb-0">
+                                                <input type="email" name="email"
+                                                       class="js_subscribe_value form-control border border-black flex-grow-1"
+                                                       placeholder="Email Address"/>
+                                                <a role="button" href="#"
+                                                   class="btn btn-primary js_subscribe_btn flex-shrink-0">
+                                                    Subscribe
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="js_subscribed_wrap d-none">
+                                            <div class="o_footer_newsletter_form d-flex flex-column flex-sm-row align-items-sm-center gap-3 mb-0">
+                                                <input type="email" name="email"
+                                                       class="js_subscribe_value form-control text-white flex-grow-1"
+                                                       placeholder="Email Address" readonly="readonly"/>
+                                                <button type="button" class="btn btn-success flex-shrink-0"
+                                                        disabled="disabled">
+                                                    <i class="bi bi-check-circle-fill me-2"></i>
+                                                    Thanks
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Follow Us + Social Icons -->
+                                    <div class="mt-4">
+                                        <h6 class="fw-bold text-dark mb-2 pb-2 position-relative">Follow Us</h6>
+                                        <div class="s_social_media text-start o_not_editable"
+                                             data-snippet="s_social_media" data-name="Social Media">
+                                            <a href="https://www.facebook.com/almajalalmaktabi0/"
+                                               class="s_social_media_facebook o_almajal_social_link" target="_blank"
+                                               aria-label="Facebook">
+                                                <span class="o_almajal_social_icon shadow-sm bg-o-color-1 rounded-circle">
+                                                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                                         xmlns="http://www.w3.org/2000/svg">
+                                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                                              d="M5.244 1.894C5.73622 1.4017 6.40384 1.12508 7.1 1.125H8.45C8.54946 1.125 8.64484 1.16451 8.71517 1.23483C8.78549 1.30516 8.825 1.40054 8.825 1.5V3.3C8.825 3.39946 8.78549 3.49484 8.71517 3.56517C8.64484 3.63549 8.54946 3.675 8.45 3.675H7.1C7.09015 3.675 7.0804 3.67694 7.0713 3.68071C7.0622 3.68448 7.05393 3.69 7.04697 3.69697C7.04 3.70393 7.03448 3.7122 7.03071 3.7213C7.02694 3.7304 7.025 3.74015 7.025 3.75V4.725H8.45C8.50701 4.72497 8.56328 4.73794 8.61452 4.76292C8.66577 4.78789 8.71064 4.82423 8.74574 4.86916C8.78083 4.91409 8.80522 4.96642 8.81705 5.02219C8.82888 5.07796 8.82783 5.13569 8.814 5.191L8.364 6.991C8.3437 7.07216 8.29684 7.1442 8.23089 7.19566C8.16493 7.24712 8.08366 7.27505 8 7.275H7.025V10.5C7.025 10.5995 6.98549 10.6948 6.91516 10.7652C6.84484 10.8355 6.74946 10.875 6.65 10.875H4.85C4.75054 10.875 4.65516 10.8355 4.58484 10.7652C4.51451 10.6948 4.475 10.5995 4.475 10.5V7.275H3.5C3.40054 7.275 3.30516 7.23549 3.23483 7.16516C3.16451 7.09484 3.125 6.99946 3.125 6.9V5.1C3.125 5.05075 3.1347 5.00199 3.15355 4.95649C3.17239 4.911 3.20001 4.86966 3.23483 4.83484C3.26966 4.80001 3.311 4.77239 3.35649 4.75355C3.40199 4.7347 3.45075 4.725 3.5 4.725H4.475V3.75C4.47508 3.05384 4.7517 2.38622 5.244 1.894ZM7.1 1.875C6.60272 1.875 6.12581 2.07254 5.77417 2.42417C5.42254 2.77581 5.225 3.25272 5.225 3.75V5.1C5.225 5.19946 5.18549 5.29484 5.11517 5.36517C5.04484 5.43549 4.94946 5.475 4.85 5.475H3.875V6.525H4.85C4.94946 6.525 5.04484 6.56451 5.11517 6.63483C5.18549 6.70516 5.225 6.80054 5.225 6.9V10.125H6.275V6.9C6.275 6.80054 6.31451 6.70516 6.38483 6.63483C6.45516 6.56451 6.55054 6.525 6.65 6.525H7.707L7.9695 5.475H6.65C6.55054 5.475 6.45516 5.43549 6.38483 5.36517C6.31451 5.29484 6.275 5.19946 6.275 5.1V3.75C6.275 3.5312 6.36192 3.32135 6.51664 3.16664C6.67135 3.01192 6.8812 2.925 7.1 2.925H8.075V1.875H7.1Z"
+                                                              fill="white"/>
+                                                    </svg>
+                                                </span>
+                                            </a>
+                                            <a href="https://www.instagram.com/almaktabi_co/"
+                                               class="s_social_media_instagram o_almajal_social_link" target="_blank"
+                                               aria-label="Instagram">
+                                                <span class="o_almajal_social_icon shadow-sm bg-o-color-1 rounded-circle">
+                                                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                                         xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M3.9 1H8.1C9.7 1 11 2.3 11 3.9V8.1C11 8.86913 10.6945 9.60675 10.1506 10.1506C9.60675 10.6945 8.86913 11 8.1 11H3.9C2.3 11 1 9.7 1 8.1V3.9C1 3.13087 1.30553 2.39325 1.84939 1.84939C2.39325 1.30553 3.13087 1 3.9 1ZM3.8 2C3.32261 2 2.86477 2.18964 2.52721 2.52721C2.18964 2.86477 2 3.32261 2 3.8V8.2C2 9.195 2.805 10 3.8 10H8.2C8.67739 10 9.13523 9.81036 9.47279 9.47279C9.81036 9.13523 10 8.67739 10 8.2V3.8C10 2.805 9.195 2 8.2 2H3.8ZM8.625 2.75C8.79076 2.75 8.94973 2.81585 9.06694 2.93306C9.18415 3.05027 9.25 3.20924 9.25 3.375C9.25 3.54076 9.18415 3.69973 9.06694 3.81694C8.94973 3.93415 8.79076 4 8.625 4C8.45924 4 8.30027 3.93415 8.18306 3.81694C8.06585 3.69973 8 3.54076 8 3.375C8 3.20924 8.06585 3.05027 8.18306 2.93306C8.30027 2.81585 8.45924 2.75 8.625 2.75ZM6 3.5C6.66304 3.5 7.29893 3.76339 7.76777 4.23223C8.23661 4.70107 8.5 5.33696 8.5 6C8.5 6.66304 8.23661 7.29893 7.76777 7.76777C7.29893 8.23661 6.66304 8.5 6 8.5C5.33696 8.5 4.70107 8.23661 4.23223 7.76777C3.76339 7.29893 3.5 6.66304 3.5 6C3.5 5.33696 3.76339 4.70107 4.23223 4.23223C4.70107 3.76339 5.33696 3.5 6 3.5ZM6 4.5C5.60218 4.5 5.22064 4.65804 4.93934 4.93934C4.65804 5.22064 4.5 5.60218 4.5 6C4.5 6.39782 4.65804 6.77936 4.93934 7.06066C5.22064 7.34196 5.60218 7.5 6 7.5C6.39782 7.5 6.77936 7.34196 7.06066 7.06066C7.34196 6.77936 7.5 6.39782 7.5 6C7.5 5.60218 7.34196 5.22064 7.06066 4.93934C6.77936 4.65804 6.39782 4.5 6 4.5Z"
+                                                              fill="white"/>
+                                                    </svg>
+                                                </span>
+                                            </a>
+                                            <a href="https://www.linkedin.com/company/almajal-almaktabi-trading-company/"
+                                               class="s_social_media_linkedin o_almajal_social_link" target="_blank"
+                                               aria-label="LinkedIn">
+                                                <span class="o_almajal_social_icon shadow-sm bg-o-color-1 rounded-circle">
+                                                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                                         xmlns="http://www.w3.org/2000/svg">
+                                                        <g clip-path="url(#clip0_3698_15660)">
+                                                            <path d="M3.06349 1.51373C3.06581 1.81012 2.95139 2.09551 2.74496 2.3082C2.53852 2.52089 2.25667 2.64378 1.96035 2.65031C1.66464 2.63956 1.38437 2.51562 1.17746 2.30408C0.970556 2.09255 0.852834 1.8096 0.848633 1.51373C0.861412 1.2254 0.98341 0.952718 1.18987 0.751033C1.39633 0.549348 1.67179 0.433764 1.96035 0.427734C2.24805 0.433879 2.52254 0.549753 2.72761 0.751639C2.93268 0.953526 3.05284 1.22616 3.06349 1.51373ZM0.967776 4.66973C0.967776 4.01659 1.38349 4.11859 1.96035 4.11859C2.5372 4.11859 2.94435 4.01659 2.94435 4.66973V11.0332C2.94435 11.6949 2.52863 11.5594 1.96035 11.5594C1.39206 11.5594 0.967776 11.6949 0.967776 11.0332V4.66973ZM4.65863 4.67059C4.65863 4.30545 4.79406 4.16916 5.00578 4.12716C5.21749 4.08516 5.94863 4.12716 6.20235 4.12716C6.45692 4.12716 6.55892 4.54288 6.55035 4.85659C6.76835 4.56473 7.05742 4.33353 7.39005 4.18499C7.72268 4.03646 8.0878 3.97553 8.45063 4.00802C8.80699 3.98626 9.16393 4.0397 9.49829 4.16487C9.83265 4.29004 10.1369 4.48414 10.3914 4.73456C10.6459 4.98498 10.8448 5.28612 10.9753 5.61844C11.1058 5.95075 11.165 6.30679 11.1489 6.66345V11.0074C11.1489 11.6692 10.7418 11.5337 10.1641 11.5337C9.58635 11.5337 9.18006 11.6692 9.18006 11.0074V7.61402C9.195 7.4394 9.17219 7.2636 9.11317 7.09858C9.05415 6.93355 8.96031 6.78316 8.83802 6.65761C8.71573 6.53207 8.56785 6.43431 8.40443 6.37098C8.24101 6.30766 8.06587 6.28024 7.89092 6.29059C7.71664 6.286 7.54338 6.31851 7.38262 6.38596C7.22186 6.45342 7.07727 6.55428 6.95845 6.68185C6.83963 6.80943 6.74928 6.9608 6.69341 7.12595C6.63753 7.29109 6.6174 7.46622 6.63435 7.63973V11.0332C6.63435 11.6949 6.21863 11.5594 5.64178 11.5594C5.06492 11.5594 4.65778 11.6949 4.65778 11.0332L4.65863 4.67059Z"
+                                                                  stroke="white" stroke-linecap="round"
+                                                                  stroke-linejoin="round"/>
+                                                        </g>
+                                                        <defs>
+                                                            <clipPath id="clip0_3698_15660">
+                                                                <rect width="12" height="12" fill="white"/>
+                                                            </clipPath>
+                                                        </defs>
+                                                    </svg>
+                                                </span>
+                                            </a>
+                                            <a href="https://www.snapchat.com/add/almajalalmaktbi"
+                                               class="o_almajal_social_link" target="_blank" aria-label="Snapchat">
+                                                <span class="o_almajal_social_icon shadow-sm bg-o-color-1 rounded-circle">
+                                                    <svg width="12" height="12" viewBox="0 0 10 11" fill="none"
+                                                         xmlns="http://www.w3.org/2000/svg">
+                                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                                              d="M4.99784 0.833984C4.20219 0.833984 3.43912 1.15005 2.87652 1.71266C2.31391 2.27527 1.99784 3.03833 1.99784 3.83398V4.77148L1.54784 4.43398C1.49531 4.39459 1.43553 4.36592 1.37193 4.34963C1.30832 4.33333 1.24213 4.32972 1.17712 4.33901C1.11212 4.3483 1.04959 4.37029 0.993089 4.40375C0.936589 4.4372 0.887232 4.48146 0.847835 4.53398C0.808439 4.58651 0.779774 4.64629 0.763479 4.70989C0.747183 4.7735 0.743575 4.83969 0.752861 4.9047C0.762147 4.9697 0.784144 5.03223 0.817598 5.08873C0.851052 5.14523 0.895307 5.19459 0.947835 5.23398L1.88084 5.93398C1.65884 6.51798 1.11734 7.12898 0.240835 7.65548C0.183344 7.69077 0.133505 7.73722 0.0942602 7.79208C0.0550154 7.84695 0.0271603 7.90912 0.0123395 7.97493C-0.00248132 8.04074 -0.00396754 8.10885 0.00796857 8.17524C0.0199047 8.24163 0.0450212 8.30496 0.0818354 8.36148C0.640835 9.19998 1.52784 9.83398 2.49784 9.83398C2.83634 9.83398 3.09934 10.049 3.35984 10.2385C3.72584 10.504 4.20934 10.834 4.99784 10.834C5.78634 10.834 6.26934 10.5045 6.63534 10.2385C6.89634 10.0485 7.15934 9.83398 7.49784 9.83398C8.46784 9.83398 9.35484 9.19998 9.91384 8.36148C9.95065 8.30496 9.97577 8.24163 9.9877 8.17524C9.99964 8.10885 9.99815 8.04074 9.98333 7.97493C9.96851 7.90912 9.94065 7.84695 9.90141 7.79208C9.86217 7.73722 9.81233 7.69077 9.75484 7.65548C8.87833 7.12898 8.33683 6.51798 8.11483 5.93398L9.04784 5.23398C9.15392 5.15442 9.22406 5.03597 9.24281 4.9047C9.26156 4.77342 9.2274 4.64007 9.14783 4.53398C9.06827 4.4279 8.94982 4.35776 8.81855 4.33901C8.68727 4.32026 8.55392 4.35442 8.44783 4.43398L7.99784 4.77148V3.83398C7.99784 3.03833 7.68177 2.27527 7.11916 1.71266C6.55655 1.15005 5.79349 0.833984 4.99784 0.833984ZM2.99784 3.83398C2.99784 3.30355 3.20855 2.79484 3.58362 2.41977C3.95869 2.0447 4.4674 1.83398 4.99784 1.83398C5.52827 1.83398 6.03698 2.0447 6.41205 2.41977C6.78712 2.79484 6.99784 3.30355 6.99784 3.83398V5.33398C6.99784 6.43298 7.70784 7.43848 8.76684 8.20148C8.37384 8.61198 7.91034 8.83398 7.49784 8.83398C6.80884 8.83398 6.36584 9.19798 6.04784 9.42948C5.72584 9.66348 5.45934 9.83398 4.99784 9.83398C4.53634 9.83398 4.26934 9.66348 3.94784 9.42948C3.63034 9.19798 3.18734 8.83398 2.49784 8.83398C2.08484 8.83398 1.62184 8.61198 1.22884 8.20148C2.28784 7.43848 2.99784 6.43348 2.99784 5.33398V3.83398Z"
+                                                              fill="white"/>
+                                                    </svg>
+                                                </span>
+                                            </a>
+                                            <a href="/website/social/tiktok"
+                                               class="s_social_media_tiktok o_almajal_social_link" target="_blank"
+                                               aria-label="TikTok">
+                                                <span class="o_almajal_social_icon shadow-sm bg-o-color-1 rounded-circle">
+                                                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                                         xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M8 0.75H6.25V8C6.25 8.75 5.5 9.5 4.75 9.5C4 9.5 3.25 9.25 3.25 8C3.25 7 4.1995 6.3305 5 6.5V4.75C1.94 4.75 1.5 7.25 1.5 8C1.5 8.75 1.9885 11.25 4.75 11.25C7.011 11.25 8 9.5 8 8.25V4.25C8.573 4.759 9.461 4.9285 10.5 5V3.25C8.9915 3.25 8 1.923 8 0.75Z"
+                                                              stroke="white" stroke-linejoin="round"/>
+                                                    </svg>
+                                                </span>
+                                            </a>
+                                            <a href="/website/social/twitter"
+                                               class="s_social_media_twitter o_almajal_social_link" target="_blank"
+                                               aria-label="Twitter">
+                                                <span class="o_almajal_social_icon shadow-sm bg-o-color-1 rounded-circle">
+                                                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                                         xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M9.244 1.125H10.872L7.314 5.196L11.5 10.732H8.222L5.654 7.371L2.717 10.732H1.088L4.894 6.378L0.879 1.125H4.241L6.561 4.197L9.244 1.125ZM8.673 9.758H9.575L3.748 2.048H2.78L8.673 9.758Z"
+                                                              fill="white"/>
+                                                    </svg>
+                                                </span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Payment Methods Row -->
+                    <div class="mt-4 pt-3 border-top">
+                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                            <div class="text-center text-md-start">
+                                <!-- Powered by + MAROOF -->
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="small text-muted">Powered by</span>
+                                    <span>AlMajal Group</span>
+                                    <img src="/theme_almajal_almaktabi/static/src/img/payment_method/almagal-groub-logo.png"
+                                         alt="Almajal Group" style="max-height: 20px;"/>
+                                </div>
+                                <!-- Copyright -->
+                                <p class="small text-muted mb-0">
+                                    © 2026 AlMajal AlMaktabi. All Rights Reserved.
+                                </p>
+                            </div>
+                            <div class="d-flex gap-2 justify-content-center justify-content-md-end align-items-center flex-wrap">
+                                <img src="/theme_almajal_almaktabi/static/src/img/payment_method/PayPal.svg"
+                                     alt="PayPal" style="height: 24px;"/>
+                                <img src="/theme_almajal_almaktabi/static/src/img/payment_method/GooglePay.svg"
+                                     alt="Google Pay" style="height: 24px;"/>
+                                <img src="/theme_almajal_almaktabi/static/src/img/payment_method/ApplePay.svg"
+                                     alt="Apple Pay" style="height: 24px;"/>
+                                <img src="/theme_almajal_almaktabi/static/src/img/payment_method/Visa.svg" alt="VISA"
+                                     style="height: 24px;"/>
+                                <img src="/theme_almajal_almaktabi/static/src/img/payment_method/Mastercard.svg"
+                                     alt="Mastercard" style="height: 24px;"/>
+                                <img src="/theme_almajal_almaktabi/static/src/img/payment_method/tamara.svg"
+                                     alt="Tamara" style="height: 24px;"/>
+                                <img src="/theme_almajal_almaktabi/static/src/img/payment_method/tame.svg" alt="Tame"
+                                     style="height: 24px;"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+    <!-- Hide the default copyright section since we integrated it into the footer -->
+    <template id="footer_copyright_custom" inherit_id="website.layout" name="AlMajal Footer Copyright" active="True"
+              priority="99">
+        <xpath expr="//div[hasclass('o_footer_copyright')]" position="replace">
+            <div class="o_footer_copyright d-none"/>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- =================================================================
+         LIST PAGE — Image design: 3-column card grid
+         Route: /case-study
+         ================================================================= -->
+    <template id="case_study_list_template" name="Case Studies">
+        <t t-call="website.layout">
+            <div id="wrap">
+                <div class="container py-5">
+                    <div class="row g-4">
+                        <t t-foreach="case_studies" t-as="cs">
+                            <div class="col-lg-4 col-md-6">
+                                <div class="card cs-card h-100 border rounded-3 shadow-sm">
+                                    <!-- Image design: logo centered on light background -->
+                                    <div class="cs-card-logo d-flex align-items-center justify-content-center p-4 border-0 bg-white"
+                                         style="min-height: 180px;">
+                                        <t t-if="cs.logo">
+                                            <img t-att-src="image_data_uri(cs.logo)"
+                                                 t-att-alt="cs.name"
+                                                 class="img-fluid"
+                                                 style="max-height: 100px; object-fit: contain;" />
+                                        </t>
+                                        <t t-elif="cs.image_1920">
+                                            <img t-att-src="image_data_uri(cs.image_1920)"
+                                                 t-att-alt="cs.name"
+                                                 class="img-fluid"
+                                                 style="max-height: 100px; object-fit: contain;" />
+                                        </t>
+                                        <t t-else="">
+                                            <div class="text-muted">
+                                                <i class="fa fa-briefcase fa-3x" />
+                                            </div>
+                                        </t>
+                                    </div>
+                                    <div class="card-body text-center d-flex flex-column">
+                                        <!-- Image design: bold company name -->
+                                        <h5 class="card-title fw-bold mb-2">
+                                            <t t-esc="cs.name" />
+                                        </h5>
+                                        <!-- Image design: description text -->
+                                        <p class="card-text text-muted small flex-grow-1">
+                                            <t t-esc="cs.description" />
+                                        </p>
+                                        <!-- Image design: outlined "View Case Study" button -->
+                                        <a t-att-href="'/case-study/%s' % slug(cs)"
+                                           class="btn btn-outline-primary mt-auto w-100">
+                                            View Case Study
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+
+                    <!-- Empty state -->
+                    <t t-if="not case_studies">
+                        <div class="text-center py-5">
+                            <h3 class="text-muted">No case studies available yet.</h3>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- =================================================================
+         DETAIL PAGE — Image design: structured sections
+         Route: /case-study/<slug>
+         ================================================================= -->
+    <template id="case_study_detail_template" name="Case Study Detail">
+        <t t-call="website.layout">
+            <div id="wrap">
+                <div class="container cs-detail-container py-4">
+
+                    <!-- Page title -->
+                    <h1 class="text-center fw-bold mb-4">
+                        <t t-esc="case_study.name" />
+                    </h1>
+
+                    <!-- Hero logo section -->
+                    <div class="s_ag_hero_logo_wrapper bg-white mx-auto text-center py-3 rounded-3">
+                        <t t-if="case_study.logo">
+                            <div class="mx-auto">
+                                <img t-att-src="image_data_uri(case_study.logo)"
+                                     t-att-alt="case_study.name"
+                                     class="img-fluid" />
+                            </div>
+                        </t>
+                    </div>
+                    <!-- Highlights row — solid filled icon circles -->
+                    <t t-if="case_study.highlight_ids">
+                        <div class="bg-white my-4 cs-highlights-section rounded-3 p-4 ">
+                            <div class="row g-4">
+                                <t t-foreach="case_study.highlight_ids" t-as="hl">
+                                    <div class="col-lg col-md-6 text-center">
+                                        <div class="cs-highlight-card rounded-3 p-3">
+                                            <div class="cs-highlight-icon mx-auto mb-3">
+                                                <t t-if="hl.icon">
+                                                    <img t-att-src="image_data_uri(hl.icon)" alt="" class="cs-highlight-img" />
+                                                </t>
+                                            </div>
+                                            <h6 class="fw-bold mb-2">
+                                                <t t-esc="hl.name" />
+                                            </h6>
+                                            <p class="text-muted small mb-0">
+                                                <t t-esc="hl.description" />
+                                            </p>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- Overview section -->
+                    <t t-if="case_study.overview">
+                        <div class="cs-section bg-white px-4 rounded-3 my-4">
+                            <h4 class="cs-section-title cs-title-overview">Overview</h4>
+                            <div t-field="case_study.overview" />
+                        </div>
+                    </t>
+
+                    <!-- Challenge section -->
+                    <t t-if="case_study.challenge">
+                        <div class="cs-section bg-white px-4 rounded-3 my-4">
+                            <h4 class="cs-section-title cs-title-accent">Challenge</h4>
+                            <div t-field="case_study.challenge" />
+                        </div>
+                    </t>
+
+                    <!-- Solution section -->
+                    <t t-if="case_study.solution">
+                        <div class="cs-section bg-white px-4 rounded-3 my-4">
+                            <h4 class="cs-section-title cs-title-solution">Solution</h4>
+                            <div t-field="case_study.solution" />
+                        </div>
+                    </t>
+
+                    <!-- Implementation section -->
+                    <t t-if="case_study.implementation">
+                        <div class="cs-section bg-white px-4 rounded-3 my-4">
+                            <h4 class="cs-section-title cs-title-implementation">Implementation</h4>
+                            <div t-field="case_study.implementation" />
+                        </div>
+                    </t>
+
+                    <!-- Results section -->
+                    <t t-if="case_study.results">
+                        <div class="cs-section cs-section-last bg-white px-4 rounded-3 my-4">
+                            <h4 class="cs-section-title cs-title-results">Results</h4>
+                            <div class="cs-results" t-field="case_study.results" />
+                        </div>
+                    </t>
+
+                    <!-- Optional extra content area -->
+                    <div id="wrap_extra" class="oe_structure" />
+
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

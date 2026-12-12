@@ -1,0 +1,41 @@
+@charset "UTF-8";
+
+.o_wsale_product_sub:has(.o_almajal_category_contact) .product_price,
+.o_wsale_product_sub:has(.o_almajal_category_contact) .o_wish_price {
+  display: none !important;
+}
+.o_wsale_product_sub:has(.o_almajal_category_contact) .o_wsale_product_action_row:not(:has(.o_almajal_category_contact)) {
+  display: none !important;
+}
+
+tr:has(.o_almajal_category_contact) .product_price,
+td:has(.o_almajal_category_contact) .product_price {
+  display: none !important;
+}
+
+.o_wsale_product_sub:has(.o_almajal_category_contact),
+.o_wsale_product_btn:has(.o_almajal_category_contact) {
+  margin-top: auto;
+}
+
+
+.o_almajal_category_contact i {
+  font-size: inherit;
+  line-height: 1;
+  flex: none;
+}
+
+
+#add_to_cart_wrap:has(.o_almajal_category_contact) > #add_to_cart {
+  display: none !important;
+}
+
+#o_wsale_cta_wrapper:has(.o_almajal_category_contact) [data-attribute-exclusions] {
+  display: none !important;
+}
+
+.o_wsale_product_details_content_section_cta:has(.o_almajal_category_contact) div#threshold_message,
+.o_wsale_product_details_content_section_cta:has(.o_almajal_category_contact) .availability_messages,
+.o_wsale_product_details_content_section_cta:has(.o_almajal_category_contact) .o_wsale_product_availability {
+  display: none !important;
+}

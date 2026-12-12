@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="layout_bg_light" inherit_id="website.layout" name="AlMajal Layout Background Light">
+        <xpath expr="//div[@id='wrapwrap']" position="attributes">
+            <attribute name="t-attf-class" add="bg-light" separator=" "/>
+        </xpath>
+    </template>
+</odoo>

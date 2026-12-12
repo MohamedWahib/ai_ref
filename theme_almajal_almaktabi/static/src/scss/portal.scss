@@ -1,0 +1,545 @@
+// ============================================================
+// AlMajal Portal — My Account Page Styles
+// ============================================================
+
+// User info card
+.almajal_portal_user_card {
+  border-radius: 12px;
+
+  img {
+    border: 2px solid #dee2e6;
+  }
+}
+
+// Portal entry rows
+.o_portal_my_home .o_portal_index_card {
+  > a.almajal_portal_entry {
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+    padding: 1rem 1.25rem;
+    background: #fff;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      background-color: #f8f9fa;
+      border-color: #dee2e6;
+    }
+  }
+}
+
+// Icon circles
+.o_portal_my_home .o_portal_icon {
+  width: 60px;
+  height: 60px;
+  min-width: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #eef3f8;
+
+  img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+  }
+}
+
+// Hide spinner once loaded (keep core behavior)
+.o_portal_doc_spinner {
+  margin: 2rem auto;
+}
+
+// Responsive adjustments
+@media (max-width: 991.98px) {
+  .almajal_portal_user_card_wrapper {
+    display: none !important;
+  }
+}
+
+// ============================================================
+// AlMajal Portal — My Orders Card Layout
+// ============================================================
+
+.almajal-order-card {
+  background: #fff;
+  border-color: #e9ecef !important;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 16px rgba(8, 75, 136, 0.08);
+  }
+}
+
+// Status badges
+.almajal-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+
+  &--progress {
+    color: var(--primary);
+    font-weight: bold;
+
+  }
+
+  &--delivered {
+    color: #198754;
+    font-weight: bold;
+  }
+
+  &--cancelled {
+    font-weight: bold;
+    color: #dc3545;
+  }
+
+  &--pending {
+    color: #6c757d;
+    font-weight: bold;
+  }
+}
+
+// Track your Order link
+.almajal-track-link {
+  color: var(--almajal-primary, #084B88);
+
+  &:hover {
+    color: var(--almajal-secondary, #F1C405);
+  }
+}
+
+// Product lines container — horizontal scroll after 4 items
+.almajal-order-lines {
+  flex-wrap: nowrap !important;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #dee2e6 transparent;
+
+  &::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: #dee2e6;
+    border-radius: 4px;
+  }
+}
+
+// Product line row — fixed width so 4 fit, 5th triggers scroll
+.almajal-order-line-row {
+  flex: 0 0 calc(25% - 6px);
+  min-width: 180px;
+}
+
+// Product line image
+.almajal-order-line__img img {
+  width: 90px;
+  height: 74px;
+  object-fit: cover;
+  background-color: #f8f9fa;
+}
+
+// Color swatch dot
+.almajal-color-dot {
+  width: 12px;
+  height: 12px;
+}
+
+// ============================================================
+// AlMajal Portal — My Invoices Clean Table
+// ============================================================
+
+.almajal-invoice-table {
+  border: none;
+  box-shadow: none;
+
+  table {
+    border-collapse: collapse;
+    border-top: none;
+  }
+
+  thead tr {
+    border-top: none;
+  }
+
+  thead th {
+    border: none;
+    letter-spacing: 0.03em;
+    padding: 0.75rem 1rem;
+  }
+
+  // Remove default Bootstrap border-top on tbody
+  table > :not(:first-child) {
+    border-top: none;
+  }
+
+  tbody td {
+    padding: 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f3f5;
+  }
+}
+
+.almajal-invoice-row {
+  background: transparent;
+  border-left: 3px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    background-color: #f8f9fa;
+    border-left-color: var(--primary);
+  }
+
+  &:last-child td {
+    border-bottom: none;
+  }
+}
+
+// Invoice status badges
+.almajal-invoice-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+
+  &--paid {
+    background-color: #d1fae5;
+    color: #065f46;
+  }
+
+  &--waiting {
+    background-color: #dbeafe;
+    color: #1e40af;
+  }
+
+  &--cancelled {
+    background-color: #ffedd5;
+    color: #9a3412;
+  }
+}
+
+// ============================================================
+// AlMajal Portal — Input with inline icon
+// ============================================================
+
+.almajal-input-icon-wrap {
+  .form-control {
+    padding-right: 2.25rem;
+  }
+
+  .almajal-input-icon {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  // Hide native date picker icon and replace with custom SVG
+  &.almajal-date-icon-wrap {
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      opacity: 0;
+      position: absolute;
+      right: 0;
+      width: 2.25rem;
+      height: 100%;
+      cursor: pointer;
+    }
+  }
+}
+
+// Mobile responsive
+@media (max-width: 575.98px) {
+  .almajal-order-card__status {
+    flex-direction: column;
+    align-items: flex-start !important;
+  }
+
+  .almajal-track-link {
+    margin-left: 0 !important;
+  }
+
+  .almajal-order-line__img img {
+    width: 48px;
+    height: 48px;
+  }
+
+  // Invoice table stacked layout on mobile
+  .almajal-invoice-table {
+    thead {
+      display: none;
+      background-color: #0B4B880A;
+
+    }
+
+    tbody tr {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 0.75rem 1rem;
+      border-left: 3px solid transparent;
+      border-bottom: 1px solid #f1f3f5;
+
+      &:hover {
+        border-left-color: var(--primary);
+      }
+    }
+
+    tbody td {
+      display: block;
+      border: none;
+      padding: 0.15rem 0;
+
+      &:first-child {
+        width: 100%;
+        font-size: 1rem;
+        padding-left: 0;
+      }
+
+      &:nth-child(2) {
+        width: 50%;
+      }
+
+      &:nth-child(3) {
+        width: 50%;
+        text-align: right;
+      }
+
+      &:last-child {
+        width: 100%;
+        margin-top: 0.25rem;
+      }
+    }
+  }
+}
+
+// ============================================================
+// AlMajal Portal — Payment Methods / My Cards
+// ============================================================
+
+// Section wrapper (white background container)
+.almajal-cards-section {
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+// Card grid
+.almajal-cards-grid {
+  margin-bottom: 0;
+}
+
+// Individual card container (bordered wrapper per card)
+.almajal-card-container {
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  padding: 1rem;
+  background: #fff;
+  height: 100%;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 16px rgba(8, 75, 136, 0.08);
+  }
+}
+
+// Visual credit card
+.almajal-credit-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 1.586; // Standard credit card ratio
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 1.25rem;
+    color: #fff;
+  }
+
+  &__provider {
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  }
+
+  &__nfc {
+    opacity: 0.85;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+  }
+
+  &__number {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    text-align: left;
+    padding: 0.25rem 0;
+  }
+
+  &__holder {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__label {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    opacity: 0.75;
+    letter-spacing: 0.5px;
+  }
+
+  &__name {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  }
+
+  &__logo {
+    img {
+      height: 28px;
+      width: auto;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 2px 4px;
+    }
+  }
+}
+
+// Actions row
+.almajal-card-actions {
+  border-top: 1px solid #f1f3f5;
+  padding-top: 0.5rem;
+}
+
+// Delete button
+.almajal-card-delete {
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.25rem 0.5rem;
+
+  &:hover {
+    color: #a71d2a !important;
+  }
+
+  .fa {
+    font-size: 0.9rem;
+  }
+}
+
+// Set Default toggle switch
+.almajal-toggle {
+  cursor: default;
+  user-select: none;
+
+  &__input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  &__track {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 22px;
+    background: #d1d5db;
+    border-radius: 999px;
+    transition: background-color 0.2s ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+      transition: transform 0.2s ease;
+    }
+  }
+
+  &__input:checked ~ &__track {
+    background: var(--almajal-primary, #084B88);
+
+    &::after {
+      transform: translateX(18px);
+    }
+  }
+
+  &__label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #495057;
+  }
+}
+
+// Responsive: smaller cards on mobile
+@media (max-width: 575.98px) {
+  .almajal-cards-section {
+    padding: 1rem;
+  }
+
+  .almajal-card-container {
+    padding: 0.75rem;
+  }
+
+  .almajal-credit-card {
+    &__content {
+      padding: 1rem;
+    }
+
+    &__number {
+      font-size: 1rem;
+      letter-spacing: 2px;
+    }
+
+    &__provider {
+      font-size: 0.85rem;
+    }
+
+    &__name {
+      font-size: 0.7rem;
+    }
+  }
+}

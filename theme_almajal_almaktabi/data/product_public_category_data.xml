@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="categ_laptops" model="product.public.category">
+            <field name="name">Laptops</field>
+            <field name="sequence">1</field>
+            <field name="is_home" eval="True"/>
+            <field name="image_1920" type="base64" file="theme_almajal_almaktabi/static/src/img/categ/Laptops.webp"/>
+
+        </record>
+
+        <record id="categ_business_laptops" model="product.public.category">
+            <field name="name">Business Laptops</field>
+            <field name="parent_id" ref="categ_laptops"/>
+            <field name="sequence">1</field>
+            <field name="is_home" eval="False"/>
+        </record>
+
+        <record id="categ_gaming_laptops" model="product.public.category">
+            <field name="name">Gaming Laptops</field>
+            <field name="parent_id" ref="categ_laptops"/>
+            <field name="sequence">2</field>
+            <field name="is_home" eval="False"/>
+        </record>
+
+        <record id="categ_printers_imaging" model="product.public.category">
+            <field name="name">Printers &amp; Imaging</field>
+            <field name="sequence">2</field>
+            <field name="is_home" eval="True"/>
+            <field name="image_1920" type="base64" file="theme_almajal_almaktabi/static/src/img/categ/Printers &amp; Imaging.webp"/>
+
+        </record>
+
+        <record id="categ_printers_laser_inkjet" model="product.public.category">
+            <field name="name">Printers (Laser / Inkjet)</field>
+            <field name="parent_id" ref="categ_printers_imaging"/>
+            <field name="sequence">1</field>
+            <field name="is_home" eval="False"/>
+        </record>
+
+        <record id="categ_scanners" model="product.public.category">
+            <field name="name">Scanners</field>
+            <field name="parent_id" ref="categ_printers_imaging"/>
+            <field name="sequence">2</field>
+            <field name="is_home" eval="False"/>
+        </record>
+
+        <record id="categ_projectors" model="product.public.category">
+            <field name="name">Projectors</field>
+            <field name="parent_id" ref="categ_printers_imaging"/>
+            <field name="sequence">3</field>
+            <field name="is_home" eval="False"/>
+        </record>
+
+        <record id="categ_monitors_screens" model="product.public.category">
+            <field name="name">Monitors &amp; Screens</field>
+            <field name="sequence">3</field>
+            <field name="is_home" eval="True"/>
+            <field name="image_1920" type="base64" file="theme_almajal_almaktabi/static/src/img/categ/Monitors &amp; Screens.webp"/>
+
+        </record>
+
+        <record id="categ_computer_monitors" model="product.public.category">
+            <field name="name">Computer Monitors</field>
+            <field name="parent_id" ref="categ_monitors_screens"/>
+            <field name="sequence">1</field>
+            <field name="is_home" eval="False"/>
+        </record>
+
+        <record id="categ_display_screens" model="product.public.category">
+            <field name="name">Display Screens</field>
+            <field name="parent_id" ref="categ_monitors_screens"/>
+            <field name="sequence">2</field>
+            <field name="is_home" eval="False"/>
+        </record>
+
+        <record id="categ_desktops_pc_gaming" model="product.public.category">
+            <field name="name">Desktops &amp; PC Gaming</field>
+            <field name="sequence">4</field>
+            <field name="is_home" eval="True"/>
+            <field name="image_1920" type="base64" file="theme_almajal_almaktabi/static/src/img/categ/Desktops &amp; PC Gaming.webp"/>
+
+        </record>
+
+        <record id="categ_office_desktops" model="product.public.category">
+            <field name="name">Office Desktops</field>
+            <field name="parent_id" ref="categ_desktops_pc_gaming"/>
+            <field name="sequence">1</field>
+            <field name="is_home" eval="False"/>
+        </record>
+
+        <record id="categ_spare_parts_accessories" model="product.public.category">
+            <field name="name">Spare Parts &amp; Accessories</field>
+            <field name="parent_id" ref="categ_desktops_pc_gaming"/>
+            <field name="sequence">2</field>
+            <field name="is_home" eval="False"/>
+        </record>
+
+        <record id="categ_gaming_pcs" model="product.public.category">
+            <field name="name">Gaming PCs</field>
+            <field name="parent_id" ref="categ_desktops_pc_gaming"/>
+            <field name="sequence">3</field>
+            <field name="is_home" eval="False"/>
+        </record>
+
+        <record id="categ_supplies_toners" model="product.public.category">
+            <field name="name">Supplies &amp; Toners</field>
+            <field name="sequence">5</field>
+            <field name="is_home" eval="True"/>
+            <field name="image_1920" type="base64" file="theme_almajal_almaktabi/static/src/img/categ/Supplies &amp; Toners.webp"/>
+
+        </record>
+
+        <record id="categ_standard_toners_inks" model="product.public.category">
+            <field name="name">Standard Toners &amp; Inks</field>
+            <field name="parent_id" ref="categ_supplies_toners"/>
+            <field name="sequence">1</field>
+            <field name="is_home" eval="False"/>
+        </record>
+
+        <record id="categ_almajal_special_toners" model="product.public.category">
+            <field name="name">AlMajal AlMaktabi Special Toners</field>
+            <field name="parent_id" ref="categ_supplies_toners"/>
+            <field name="sequence">2</field>
+            <field name="is_home" eval="False"/>
+        </record>
+
+        <record id="categ_interactive_screens" model="product.public.category">
+            <field name="name">Interactive Screens</field>
+            <field name="sequence">6</field>
+            <field name="is_home" eval="False"/>
+        </record>
+
+        <record id="categ_interactive_screens_business" model="product.public.category">
+            <field name="name">Business</field>
+            <field name="parent_id" ref="categ_interactive_screens"/>
+            <field name="sequence">1</field>
+            <field name="is_home" eval="False"/>
+        </record>
+
+        <record id="categ_interactive_screens_education" model="product.public.category">
+            <field name="name">Education</field>
+            <field name="parent_id" ref="categ_interactive_screens"/>
+            <field name="sequence">2</field>
+            <field name="is_home" eval="False"/>
+        </record>
+
+    </data>
+</odoo>

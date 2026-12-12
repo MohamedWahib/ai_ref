@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="theme_view_expertise_description" model="theme.ir.ui.view">
+            <field name="name">Expertise Description</field>
+            <field name="key">website_case_study.expertise_description</field>
+            <field name="type">qweb</field>
+            <field name="arch" type="xml"><div/></field>
+        </record>
+
+        <record id="theme_cs_expertise" model="theme.website.case.study">
+            <field name="name">Expertise</field>
+            <field name="view_id" ref="theme_view_expertise_description"/>
+            <field name="logo" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/case_study_logos/Rectangle 127-2.png"/>
+            <field name="sequence">30</field>
+            <field name="is_published" eval="True"/>
+            <field name="description">Expertise (Tamas) Upgrades All Offices with Comprehensive Technology Solutions by AlMajal AlMaktabi.</field>
+            <field name="overview"><![CDATA[
+                <p>Expertise Company (Al Data referred to as Tamas), based in Saudi Arabia, operates across industrial, engineering, and technical services sectors. They sought to modernize their administrative and operational offices with advanced technology equipment and solutions.</p>
+            ]]></field>
+            <field name="challenge"><![CDATA[
+                <p>As part of its continuous growth and digital transformation, Expertise Company aimed to enhance the efficiency of its administrative and operational offices. The company sought to adopt advanced office technologies that support seamless workflows, improve collaboration, and ensure consistent performance across departments—aligning its internal infrastructure with its high standards of industrial excellence.</p>
+            ]]></field>
+            <field name="solution"><![CDATA[
+                <ul>
+                    <li>Delivered modernized technology solutions to modernize administrative and operational offices.</li>
+                    <li>Supplied high-performance computing systems and essential office equipment to enhance productivity and collaboration.</li>
+                    <li>Provided essential office accessories and parts.</li>
+                </ul>
+            ]]></field>
+            <field name="implementation"><![CDATA[
+                <p>The project was implemented seamlessly in coordination with Expertise's management. AlMajal AlMaktabi ensured proper setup, system integration, and functionality across all offices, delivering a reliable and efficient technological environment that supports daily operations.</p>
+            ]]></field>
+            <field name="results"><![CDATA[
+                <ul>
+                    <li>Streamlined daily administrative workflows with faster and reliable office equipment.</li>
+                    <li>Strengthened technological infrastructure supporting future growth.</li>
+                </ul>
+            ]]></field>
+        </record>
+
+        <record id="theme_hl_expertise_1" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_expertise"/>
+            <field name="name">Modernized</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Laptop.svg"/>
+            <field name="description">Office equipped with the latest business technology</field>
+            <field name="sequence">1</field>
+        </record>
+        <record id="theme_hl_expertise_2" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_expertise"/>
+            <field name="name">Optimized</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Gauge.svg"/>
+            <field name="description">Streamlined workflows through reliable, high-speed devices</field>
+            <field name="sequence">2</field>
+        </record>
+        <record id="theme_hl_expertise_3" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_expertise"/>
+            <field name="name">Dependable</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Check.svg"/>
+            <field name="description">Trusted technology built for everyday performance and durability</field>
+            <field name="sequence">3</field>
+        </record>
+        <record id="theme_hl_expertise_4" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_expertise"/>
+            <field name="name">Supported</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Support.svg"/>
+            <field name="description">Comprehensive service from delivery to ongoing maintenance</field>
+            <field name="sequence">4</field>
+        </record>
+
+    </data>
+</odoo>

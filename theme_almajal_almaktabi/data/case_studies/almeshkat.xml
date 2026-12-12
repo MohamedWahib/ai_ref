@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="theme_view_almeshkat_description" model="theme.ir.ui.view">
+            <field name="name">Al Meshkat Schools Description</field>
+            <field name="key">website_case_study.almeshkat_description</field>
+            <field name="type">qweb</field>
+            <field name="arch" type="xml"><div/></field>
+        </record>
+
+        <record id="theme_cs_almeshkat" model="theme.website.case.study">
+            <field name="name">Al Meshkat Schools</field>
+            <field name="view_id" ref="theme_view_almeshkat_description"/>
+            <field name="logo" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/case_study_logos/Rectangle 127-5.png"/>
+            <field name="sequence">60</field>
+            <field name="is_published" eval="True"/>
+            <field name="description">Al Meshkat Schools Peripheral Upgrades Hub Devices &amp; Office Supplies: Al Meshkat Schools Enhances Learning Spaces with Peripheral Devices &amp; Office Essentials from AlMajal AlMaktabi.</field>
+            <field name="overview"><![CDATA[
+                <p>Al Meshkat Schools (مدارس المشكاة الأهلية) is a leading private school institution based in Dammam, Saudi Arabia. Known for its commitment to comprehensive education, modern facilities, and a safe, engaging learning environment, the school upholds a vision of educational excellence using the latest educational tools and technology.</p>
+            ]]></field>
+            <field name="challenge"><![CDATA[
+                <p>The school was looking to modernize its labs and administrative resource areas. They needed to equip the school and computer labs with reliable peripheral devices and also furnish the administrative office with essential office supplies. The goal was to support both academic work and administrative efficiency with durable, high-quality tools.</p>
+            ]]></field>
+            <field name="solution"><![CDATA[
+                <ul>
+                    <li>Supplied a wide array of peripheral devices for laboratories: reliable terminals, input devices, and accessories equipped for lab environments.</li>
+                    <li>Provided high-quality office supplies and essentials to administrative departments.</li>
+                    <li>Ensured careful selection of hardware compatible with school's existing systems.</li>
+                </ul>
+            ]]></field>
+            <field name="implementation"><![CDATA[
+                <p>The project was implemented efficiently in coordination with the school administration. AlMajal AlMaktabi ensured proper setup and integration of all equipment, creating a reliable and well-equipped environment that supports both academic and administrative needs.</p>
+            ]]></field>
+            <field name="results"><![CDATA[
+                <ul>
+                    <li>Upgraded lab terminals and peripherals have improved student participation and hands-on experience in science and computing labs.</li>
+                    <li>Created a more supportive and productive environment for academic and administrative activities.</li>
+                    <li>Contributed to the school's continuous development and readiness for future educational advancements.</li>
+                </ul>
+            ]]></field>
+        </record>
+
+        <record id="theme_hl_almeshkat_1" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_almeshkat"/>
+            <field name="name">Interactive</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Laptop.svg"/>
+            <field name="description">Innovative full experience with modern presentation</field>
+            <field name="sequence">1</field>
+        </record>
+        <record id="theme_hl_almeshkat_2" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_almeshkat"/>
+            <field name="name">Organized</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Clipboard.svg"/>
+            <field name="description">Office supplies delivered to streamline admin and setup</field>
+            <field name="sequence">2</field>
+        </record>
+        <record id="theme_hl_almeshkat_3" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_almeshkat"/>
+            <field name="name">Durable</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Endless.svg"/>
+            <field name="description">Peripherals to last and sustain daily use</field>
+            <field name="sequence">3</field>
+        </record>
+        <record id="theme_hl_almeshkat_4" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_almeshkat"/>
+            <field name="name">Smooth</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Check.svg"/>
+            <field name="description">Installation aligned with school schedules and needs</field>
+            <field name="sequence">4</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="theme_view_university_school_description" model="theme.ir.ui.view">
+            <field name="name">University School Description</field>
+            <field name="key">website_case_study.university_school_description</field>
+            <field name="type">qweb</field>
+            <field name="arch" type="xml"><div/></field>
+        </record>
+
+        <record id="theme_cs_university_school" model="theme.website.case.study">
+            <field name="name">university school</field>
+            <field name="view_id" ref="theme_view_university_school_description"/>
+            <field name="logo" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/case_study_logos/Rectangle 127-1.png"/>
+            <field name="sequence">20</field>
+            <field name="is_published" eval="True"/>
+            <field name="description">University Schools Upgrade: Transforming Classrooms with Interactive Labs &amp; AlMajal AlMaktabi's Technology.</field>
+            <field name="overview"><![CDATA[
+                <p>University Schools (مدارس الجامعة) is a leading private educational institution in Saudi Arabia, known for its academic excellence and dedication to preparing students for global standards. With a strong commitment to enhancing its learning environments, the school sought to modernize its learning spaces to match its educational vision.</p>
+            ]]></field>
+            <field name="challenge"><![CDATA[
+                <p>The school needed to equip its classrooms and laboratories with modern technological tools to support interactive learning, foster student participation, and elevate educational outcomes.</p>
+            ]]></field>
+            <field name="solution"><![CDATA[
+                <ul>
+                    <li>Delivered comprehensive technology solutions to enhance the school's digital learning infrastructure.</li>
+                    <li>Supplied and implemented advanced interactive screens to support dynamic and engaging instruction.</li>
+                    <li>Provided high-performance computing systems tailored for educational applications and digital collaboration.</li>
+                    <li>Ensured seamless integration across all devices to create a unified, future-ready learning environment.</li>
+                </ul>
+            ]]></field>
+            <field name="implementation"><![CDATA[
+                <p>The installation was carried out seamlessly in close coordination with the school administration. AlMajal AlMaktabi ensured that all systems were properly set up, integrated, and tested to deliver reliable performance and long-term efficiency.</p>
+            ]]></field>
+            <field name="results"><![CDATA[
+                <ul>
+                    <li>Enhanced student engagement through interactive and technology-driven learning.</li>
+                    <li>Improved efficiency and reliability across digital classrooms and labs.</li>
+                    <li>Elevated the school's overall technology readiness and academic experience.</li>
+                </ul>
+            ]]></field>
+        </record>
+
+        <record id="theme_hl_university_1" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_university_school"/>
+            <field name="name">smarter</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Laptop.svg"/>
+            <field name="description">Interactive classrooms that enhance engagement and participation</field>
+            <field name="sequence">1</field>
+        </record>
+        <record id="theme_hl_university_2" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_university_school"/>
+            <field name="name">Faster</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Arrow.svg"/>
+            <field name="description">Efficient installation and seamless system integration</field>
+            <field name="sequence">2</field>
+        </record>
+        <record id="theme_hl_university_3" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_university_school"/>
+            <field name="name">Reliable</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Quality.svg"/>
+            <field name="description">High-quality devices built for long-term performance</field>
+            <field name="sequence">3</field>
+        </record>
+        <record id="theme_hl_university_4" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_university_school"/>
+            <field name="name">Empowered</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Lightbulb.svg"/>
+            <field name="description">Modern learning environment that inspires students and teachers</field>
+            <field name="sequence">4</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ===================================================================
+             Theme: AlMajal AlMaktabi - Navigation Menu Items
+             Links to shop filtered by product public category
+             parent_id and website_id are auto-assigned during theme activation
+             =================================================================== -->
+
+        <record id="menu_laptops" model="theme.website.menu">
+            <field name="name">Laptops</field>
+            <field name="url" eval="'/shop/category/laptops-' + str(ref('categ_laptops'))" />
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="menu_business_laptops" model="theme.website.menu">
+            <field name="name">Business Laptops</field>
+            <field name="url" eval="'/shop/category/business-laptops-' + str(ref('categ_business_laptops'))" />
+            <field name="parent_id" ref="menu_laptops" />
+            <field name="use_main_menu_as_parent" eval="False" />
+            <field name="sequence">1</field>
+        </record>
+
+        <record id="menu_gaming_laptops" model="theme.website.menu">
+            <field name="name">Gaming Laptops</field>
+            <field name="url" eval="'/shop/category/gaming-laptops-' + str(ref('categ_gaming_laptops'))" />
+            <field name="parent_id" ref="menu_laptops" />
+            <field name="use_main_menu_as_parent" eval="False" />
+            <field name="sequence">2</field>
+        </record>
+
+        <record id="menu_desktops_pc_gaming" model="theme.website.menu">
+            <field name="name">Desktops &amp; PC Gaming</field>
+            <field name="url" eval="'/shop/category/desktops-pc-gaming-' + str(ref('categ_desktops_pc_gaming'))" />
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="menu_office_desktops" model="theme.website.menu">
+            <field name="name">Office Desktops</field>
+            <field name="url" eval="'/shop/category/office-desktops-' + str(ref('categ_office_desktops'))"/>
+            <field name="parent_id" ref="menu_desktops_pc_gaming"/>
+            <field name="use_main_menu_as_parent" eval="False"/>
+            <field name="sequence">1</field>
+        </record>
+
+        <record id="menu_spare_parts_accessories" model="theme.website.menu">
+            <field name="name">Spare Parts &amp; Accessories</field>
+            <field name="url" eval="'/shop/category/spare-parts-accessories-' + str(ref('categ_spare_parts_accessories'))"/>
+            <field name="parent_id" ref="menu_desktops_pc_gaming"/>
+            <field name="use_main_menu_as_parent" eval="False"/>
+            <field name="sequence">2</field>
+        </record>
+
+        <record id="menu_gaming_pcs" model="theme.website.menu">
+            <field name="name">Gaming PCs</field>
+            <field name="url" eval="'/shop/category/gaming-pcs-' + str(ref('categ_gaming_pcs'))"/>
+            <field name="parent_id" ref="menu_desktops_pc_gaming"/>
+            <field name="use_main_menu_as_parent" eval="False"/>
+            <field name="sequence">3</field>
+        </record>
+
+        <record id="menu_monitors_screens" model="theme.website.menu">
+            <field name="name">Monitors &amp; Screens</field>
+            <field name="url" eval="'/shop/category/monitors-screens-' + str(ref('categ_monitors_screens'))" />
+            <field name="sequence">30</field>
+        </record>
+
+        <record id="menu_computer_monitors" model="theme.website.menu">
+            <field name="name">Computer Monitors</field>
+            <field name="url" eval="'/shop/category/computer-monitors-' + str(ref('categ_computer_monitors'))"/>
+            <field name="parent_id" ref="menu_monitors_screens"/>
+            <field name="use_main_menu_as_parent" eval="False"/>
+            <field name="sequence">1</field>
+        </record>
+
+        <record id="menu_display_screens" model="theme.website.menu">
+            <field name="name">Display Screens</field>
+            <field name="url" eval="'/shop/category/display-screens-' + str(ref('categ_display_screens'))"/>
+            <field name="parent_id" ref="menu_monitors_screens"/>
+            <field name="use_main_menu_as_parent" eval="False"/>
+            <field name="sequence">2</field>
+        </record>
+
+        <record id="menu_interactive_screens" model="theme.website.menu">
+            <field name="name">Interactive Screens</field>
+            <field name="url" eval="'/shop/category/interactive-screens-' + str(ref('categ_interactive_screens'))" />
+            <field name="sequence">40</field>
+        </record>
+
+        <record id="menu_interactive_screens_business" model="theme.website.menu">
+            <field name="name">Business</field>
+            <field name="url" eval="'/shop/category/business-' + str(ref('categ_interactive_screens_business'))"/>
+            <field name="parent_id" ref="menu_interactive_screens"/>
+            <field name="use_main_menu_as_parent" eval="False"/>
+            <field name="sequence">1</field>
+        </record>
+
+        <record id="menu_interactive_screens_education" model="theme.website.menu">
+            <field name="name">Education</field>
+            <field name="url" eval="'/shop/category/education-' + str(ref('categ_interactive_screens_education'))"/>
+            <field name="parent_id" ref="menu_interactive_screens"/>
+            <field name="use_main_menu_as_parent" eval="False"/>
+            <field name="sequence">2</field>
+        </record>
+
+        <record id="menu_printers_imaging" model="theme.website.menu">
+            <field name="name">Printers &amp; Imaging</field>
+            <field name="url" eval="'/shop/category/printers-imaging-' + str(ref('categ_printers_imaging'))" />
+            <field name="sequence">50</field>
+        </record>
+
+        <record id="menu_printers_laser_inkjet" model="theme.website.menu">
+            <field name="name">Printers (Laser / Inkjet)</field>
+            <field name="url" eval="'/shop/category/printers-laser-inkjet-' + str(ref('categ_printers_laser_inkjet'))"/>
+            <field name="parent_id" ref="menu_printers_imaging"/>
+            <field name="use_main_menu_as_parent" eval="False"/>
+            <field name="sequence">1</field>
+        </record>
+
+        <record id="menu_scanners" model="theme.website.menu">
+            <field name="name">Scanners</field>
+            <field name="url" eval="'/shop/category/scanners-' + str(ref('categ_scanners'))"/>
+            <field name="parent_id" ref="menu_printers_imaging"/>
+            <field name="use_main_menu_as_parent" eval="False"/>
+            <field name="sequence">2</field>
+        </record>
+
+        <record id="menu_projectors" model="theme.website.menu">
+            <field name="name">Projectors</field>
+            <field name="url" eval="'/shop/category/projectors-' + str(ref('categ_projectors'))"/>
+            <field name="parent_id" ref="menu_printers_imaging"/>
+            <field name="use_main_menu_as_parent" eval="False"/>
+            <field name="sequence">3</field>
+        </record>
+
+        <record id="menu_supplies_toners" model="theme.website.menu">
+            <field name="name">Supplies &amp; Toners</field>
+            <field name="url" eval="'/shop/category/supplies-toners-' + str(ref('categ_supplies_toners'))" />
+            <field name="sequence">60</field>
+        </record>
+
+        <record id="menu_standard_toners_inks" model="theme.website.menu">
+            <field name="name">Standard Toners &amp; Inks</field>
+            <field name="url" eval="'/shop/category/standard-toners-inks-' + str(ref('categ_standard_toners_inks'))"/>
+            <field name="parent_id" ref="menu_supplies_toners"/>
+            <field name="use_main_menu_as_parent" eval="False"/>
+            <field name="sequence">1</field>
+        </record>
+
+        <record id="menu_almajal_special_toners" model="theme.website.menu">
+            <field name="name">AlMajal AlMaktabi Special Toners</field>
+            <field name="url" eval="'/shop/category/almajal-special-toners-' + str(ref('categ_almajal_special_toners'))"/>
+            <field name="parent_id" ref="menu_supplies_toners"/>
+            <field name="use_main_menu_as_parent" eval="False"/>
+            <field name="sequence">2</field>
+        </record>
+
+        <record id="menu_sales" model="theme.website.menu">
+            <field name="name">🔥 Sales</field>
+            <field name="url">/shop</field>
+            <field name="sequence">70</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <!-- Redesign blog post top: override DEFAULT cover layout (Title Inside Cover) -->
+        <template id="blog_post_default_redesign" inherit_id="website_blog.blog_post_complete">
+            <xpath expr="//section[@id='o_wblog_post_top']" position="replace">
+                <section id="o_wblog_post_top" class="o_almajal_blog_single_top">
+                    <div id="title" class="blog_header">
+                        <div class="container py-4">
+                            <div class="o_almajal_blog_header mx-auto" style="max-width: 1260px;">
+
+                                <!-- Blog Title -->
+                                <h1 t-field="blog_post.name" id="o_wblog_post_name" class="fw-bold mb-3 text-center" data-oe-expression="blog_post.name" t-att-data-blog-id="blog_post.id" placeholder="Blog Post Title" />
+
+                                <!-- Author info, Date, Read time -->
+                                <div class="d-flex align-items-center justify-content-center flex-wrap gap-3 mb-4 text-muted small">
+                                    <!-- Author -->
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div t-if="blog_post.author_avatar" t-field="blog_post.author_avatar" t-options='{"widget": "image", "class": "rounded-circle o_almajal_blog_author_avatar"}' style="line-height: 1;" />
+                                        <span t-esc="blog_post.author_name" class="fw-semibold text-dark" />
+                                    </div>
+
+                                    <!-- Date -->
+                                    <div class="d-flex align-items-center gap-1">
+                                        <svg class="o_almajal_icon_calendar" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <g clip-path="url(#clip_cal)">
+                                                <path d="M4.549 6.292a.236.236 0 00-.236-.236H2.617a.236.236 0 00-.236.236v1.697c0 .13.106.236.236.236h1.697a.236.236 0 00.236-.236V6.292zm-.472 1.46H2.853V6.528h1.225v1.225zM7.573 6.292a.236.236 0 00-.236-.236H5.64a.236.236 0 00-.236.236v1.697c0 .13.106.236.236.236h1.697a.236.236 0 00.236-.236V6.292zm-.472 1.46H5.876V6.528H7.1v1.225zM10.598 6.292a.236.236 0 00-.236-.236H8.666a.236.236 0 00-.236.236v1.697c0 .13.106.236.236.236h1.696a.236.236 0 00.236-.236V6.292zm-.472 1.46H8.902V6.528h1.225v1.225zM13.386 8.224a.236.236 0 00.236-.236V6.292a.236.236 0 00-.236-.236H11.69a.236.236 0 00-.236.236v1.697c0 .13.106.236.236.236h1.696zm-1.461-1.697h1.225v1.225h-1.225V6.528zM4.549 9.362a.236.236 0 00-.236-.236H2.617a.236.236 0 00-.236.236v1.697c0 .13.106.236.236.236h1.697a.236.236 0 00.236-.236V9.362zm-.472 1.46H2.853V9.598h1.225v1.225zM7.573 9.363a.236.236 0 00-.236-.236H5.64a.236.236 0 00-.236.236v1.697c0 .13.106.236.236.236h1.697a.236.236 0 00.236-.236V9.363zm-.472 1.46H5.876V9.599H7.1v1.225zM10.598 9.362a.236.236 0 00-.236-.236H8.666a.236.236 0 00-.236.236v1.697c0 .13.106.236.236.236h1.696a.236.236 0 00.236-.236V9.362zm-.472 1.46H8.902V9.598h1.225v1.225zM13.386 11.296a.236.236 0 00.236-.236V9.363a.236.236 0 00-.236-.236H11.69a.236.236 0 00-.236.236v1.697c0 .13.106.236.236.236h1.696zm-1.461-1.697h1.225v1.225h-1.225V9.599zM4.313 12.196H2.617a.236.236 0 00-.236.236v1.697c0 .13.106.236.236.236h1.697a.236.236 0 00.236-.236v-1.697a.236.236 0 00-.236-.236zm-.236 1.697H2.853v-1.225h1.225v1.225zM7.337 12.196H5.64a.236.236 0 00-.236.236v1.697c0 .13.106.236.236.236h1.697a.236.236 0 00.236-.236v-1.697a.236.236 0 00-.236-.236zm-.236 1.697H5.876v-1.225H7.1v1.225zM10.362 12.196H8.666a.236.236 0 00-.236.236v1.697c0 .13.106.236.236.236h1.696a.236.236 0 00.236-.236v-1.697a.236.236 0 00-.236-.236zm-.236 1.697H8.902v-1.225h1.225v1.225zM13.386 12.196H11.69a.236.236 0 00-.236.236v1.697c0 .13.106.236.236.236h1.696a.236.236 0 00.236-.236v-1.697a.236.236 0 00-.236-.236zm-.236 1.697h-1.225v-1.225h1.225v1.225zM14.627 1.751h-.291V.849A.849.849 0 0012.639.849v.902h-1.046V.849A.849.849 0 0010.744 0a.849.849 0 00-.849.849v.902H8.85V.849A.849.849 0 008.001 0a.849.849 0 00-.849.849v.902H6.107V.849A.849.849 0 005.258 0a.849.849 0 00-.849.849v.902H3.363V.849A.849.849 0 002.515 0a.849.849 0 00-.849.849v.902h-.291a.971.971 0 00-.971.971v12.307c0 .535.436.971.971.971h9.038a.236.236 0 000-.472H1.375a.497.497 0 01-.499-.499V4.937h3.012a.236.236 0 000-.472H.876V2.722c0-.275.224-.499.499-.499h.291v.348a.849.849 0 001.698 0v-.348h1.046v.348a.849.849 0 001.698 0v-.348h1.046v.348a.849.849 0 001.698 0v-.348h1.046v.348a.849.849 0 001.698 0v-.348h1.046v.348a.849.849 0 001.698 0v-.348h.291c.275 0 .499.224.499.499v1.743H4.832a.236.236 0 000 .472h10.294v10.092a.497.497 0 01-.499.499h-3.27a.236.236 0 000 .472h3.27a.971.971 0 00.971-.971V2.722a.971.971 0 00-.971-.971zM2.892 2.571a.377.377 0 01-.754 0V.849a.377.377 0 01.754 0v1.722zm2.743 0a.377.377 0 01-.754 0V.849a.377.377 0 01.754 0v1.722zm2.743 0a.377.377 0 01-.754 0V.849a.377.377 0 01.754 0v1.722zm2.743 0a.377.377 0 01-.754 0V.849a.377.377 0 01.754 0v1.722zm2.743 0a.377.377 0 01-.754 0V.849a.377.377 0 01.754 0v1.722z" fill="currentColor" />
+                                            </g>
+                                            <defs>
+                                                <clipPath id="clip_cal">
+                                                    <rect width="16" height="16" fill="white" />
+                                                </clipPath>
+                                            </defs>
+                                        </svg>
+                                        <span t-field="blog_post.post_date" t-options="{'format': 'd MMM yyyy', 'date_only': 'true'}" />
+                                    </div>
+
+                                    <!-- Read time -->
+                                    <t t-set="word_count" t-value="len((blog_post.content or '').split())" />
+                                    <t t-set="read_minutes" t-value="max(1, word_count // 200)" />
+                                    <div class="d-flex align-items-center gap-1">
+                                        <svg class="o_almajal_icon_clock" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <g clip-path="url(#clip_clock)">
+                                                <path d="M13.657 2.343A7.948 7.948 0 008 0a7.948 7.948 0 00-5.657 2.343A7.948 7.948 0 000 8a7.948 7.948 0 002.343 5.657A7.948 7.948 0 008 16a7.948 7.948 0 005.657-2.343A7.948 7.948 0 0016 8a7.948 7.948 0 00-2.343-5.657zm-.354 10.96A7.466 7.466 0 018 15.5 7.466 7.466 0 012.697 13.303 7.466 7.466 0 01.5 8 7.466 7.466 0 012.697 2.697 7.466 7.466 0 018 .5a7.466 7.466 0 015.303 2.197A7.466 7.466 0 0115.5 8a7.466 7.466 0 01-2.197 5.303z" fill="currentColor" />
+                                                <path d="M8 3.75a.25.25 0 00-.25.25v3.293c-.291.103-.5.381-.5.707 0 .414.336.75.75.75a.748.748 0 00.137-.013l1.387 2.402a.25.25 0 00.216.125.248.248 0 00.125-.034.25.25 0 00.091-.341L8.57 8.487A.751.751 0 008.25 8V4a.25.25 0 00-.25-.25zM8 8.25a.25.25 0 110-.5.25.25 0 010 .5z" fill="currentColor" />
+                                            </g>
+                                            <defs>
+                                                <clipPath id="clip_clock">
+                                                    <rect width="16" height="16" fill="white" />
+                                                </clipPath>
+                                            </defs>
+                                        </svg>
+                                        <span>
+                                            <t t-esc="read_minutes" />
+                                        min read
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Editable Cover Image (uses Odoo record_cover — click to change on the fly) -->
+                                <div class="o_almajal_blog_cover_wrap rounded-3 overflow-hidden mb-4" t-ignore="True">
+                                    <t t-call="website.record_cover">
+                                        <t t-set="_record" t-value="blog_post" />
+                                        <t t-set="snippet_autofocus" t-value="True" />
+                                        <t t-set="use_filters" t-value="True" />
+                                        <t t-set="use_size" t-value="True" />
+                                        <t t-set="display_opt_name">Blog Post Cover</t>
+                                        <t t-set="additionnal_classes" t-value="'o_almajal_blog_cover_record o_wblog_post_page_cover rounded-3 overflow-hidden'" />
+                                    </t>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </xpath>
+        </template>
+
+        <!-- Redesign blog post top: override REGULAR cover layout (Title Above Cover) -->
+        <template id="blog_post_single_redesign" inherit_id="website_blog.opt_blog_post_regular_cover">
+            <xpath expr="//div[hasclass('container')]" position="replace">
+                <div class="container o_almajal_blog_single_top">
+                    <div class="o_almajal_blog_header mx-auto py-4" style="max-width: 1260px;">
+
+                        <!-- Blog Title -->
+                        <h1 t-field="blog_post.name" id="o_wblog_post_name" class="fw-bold mb-3 text-center" data-oe-expression="blog_post.name" t-att-data-blog-id="blog_post.id" placeholder="Blog Post Title" />
+
+                        <!-- Author info, Date, Read time -->
+                        <div class="d-flex align-items-center justify-content-center flex-wrap gap-3 mb-4 text-muted small">
+                            <!-- Author -->
+                            <div class="d-flex align-items-center gap-2">
+                                <div t-if="blog_post.author_avatar" t-field="blog_post.author_avatar" t-options='{"widget": "image", "class": "rounded-circle o_almajal_blog_author_avatar"}' style="line-height: 1;" />
+                                <span t-esc="blog_post.author_name" class="fw-semibold text-dark" />
+                            </div>
+
+                            <!-- Date -->
+                            <div class="d-flex align-items-center gap-1">
+                                <i class="fa fa-calendar-o" />
+                                <span t-field="blog_post.post_date" t-options="{'format': 'd MMM yyyy', 'date_only': 'true'}" />
+                            </div>
+
+                            <!-- Read time -->
+                            <t t-set="word_count" t-value="len((blog_post.content or '').split())" />
+                            <t t-set="read_minutes" t-value="max(1, word_count // 200)" />
+                            <div class="d-flex align-items-center gap-1">
+                                <i class="fa fa-clock-o" />
+                                <span>
+                                    <t t-esc="read_minutes" />
+                                    min read
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Editable Cover Image -->
+                        <div class="o_almajal_blog_cover_wrap rounded-3 overflow-hidden mb-4" t-ignore="True">
+                            <t t-call="website.record_cover">
+                                <t t-set="_record" t-value="blog_post" />
+                                <t t-set="snippet_autofocus" t-value="True" />
+                                <t t-set="use_filters" t-value="True" />
+                                <t t-set="use_size" t-value="True" />
+                                <t t-set="display_opt_name">Blog Post Cover</t>
+                                <t t-set="additionnal_classes" t-value="'o_almajal_blog_cover_record o_wblog_post_page_cover rounded-3 overflow-hidden'" />
+                            </t>
+                        </div>
+
+                    </div>
+                </div>
+            </xpath>
+        </template>
+        <!-- Share Links: Flat colored icons -->
+        <template id="sidebar_share_redesign" inherit_id="website_blog.opt_blog_post_share_links_display">
+            <xpath expr="//div[hasclass('o_wblog_sidebar_block')][.//div[hasclass('o_wblog_social_links')]]" position="replace">
+                <div class="o_almajal_sidebar_block mb-4">
+                    <h6 class="o_almajal_sidebar_heading">Share this Post</h6>
+                    <div class="o_almajal_social_links d-flex gap-2 o_not_editable">
+                        <a href="#" aria-label="Facebook" title="Share on Facebook" class="o_facebook o_almajal_social_btn">
+                            <i class="fa fa-facebook" />
+                        </a>
+                        <a href="#" aria-label="Twitter" title="Share on Twitter" class="o_twitter o_almajal_social_btn">
+                            <i class="fa fa-twitter" />
+                        </a>
+                        <a href="#" aria-label="LinkedIn" title="Share on LinkedIn" class="o_linkedin o_almajal_social_btn">
+                            <i class="fa fa-linkedin" />
+                        </a>
+                    </div>
+                </div>
+            </xpath>
+        </template>
+
+        <!-- Tags: Pill-style tags -->
+        <template id="sidebar_tags_redesign" inherit_id="website_blog.opt_blog_post_tags_display" priority="99">
+
+            <xpath expr="//div[hasclass('o_wblog_sidebar_block')]" position="replace">
+                <div class="o_almajal_sidebar_block mb-4">
+                    <h6 class="o_almajal_sidebar_heading">Tags</h6>
+                    <t t-if="blog_post.tag_ids">
+                        <div class="d-flex flex-wrap gap-2">
+                            <t t-foreach="blog_post.tag_ids" t-as="one_tag">
+                                <a class="o_almajal_tag_pill text-decoration-none" t-attf-href="#{blog_url(tag=slug(one_tag))}" t-esc="one_tag.name" />
+                            </t>
+                        </div>
+                    </t>
+                    <t t-else="">
+                        <span class="text-muted small fst-italic">No tags yet</span>
+                    </t>
+                </div>
+            </xpath>
+
+        </template>
+
+        <!-- Blogs List: Clean links with arrow -->
+        <template id="sidebar_blogs_redesign" inherit_id="website_blog.opt_blog_post_blogs_display">
+            <xpath expr="//div[hasclass('o_wblog_sidebar_block')]" position="replace">
+                <div t-if="len(blogs) > 1" class="o_almajal_sidebar_block mb-4">
+                    <h6 class="o_almajal_sidebar_heading">Our Blogs</h6>
+                    <ul class="list-unstyled mb-0">
+                        <li t-foreach="blogs" t-as="nav_blog" class="mb-2">
+                            <a class="o_almajal_blog_link text-decoration-none d-flex align-items-center" t-attf-href="#{blog_url(blog=nav_blog, tag=False, date_begin=False, date_end=False)}">
+                                <i class="fa fa-angle-right me-2" />
+                                <span t-field="nav_blog.name" />
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </xpath>
+        </template>
+
+        <!-- Post author: date as normal text, muted -->
+        <template id="post_author_date_redesign" inherit_id="website_blog.post_author">
+            <xpath expr="//small[@t-field='blog_post.post_date']" position="replace">
+                <span class="text-muted d-block" t-field="blog_post.post_date" t-options="{'format': 'MMMM d, y', 'date_only': 'true'}" />
+            </xpath>
+        </template>
+
+        <!-- Date selector: change default option text to All -->
+        <template id="date_selector_redesign" inherit_id="website_blog.date_selector">
+            <xpath expr="//option[1]" position="replace">
+                <option t-att-value="blog_url(date_begin=False, date_end=False) if blog else '/blog'" t-att="[('selected' if (not date_begin) else 'unselected' ) , 'true' ]">
+                    All
+                </option>
+            </xpath>
+        </template>
+
+        <!-- Inject blog sections inside blog_post_content, right after the content field -->
+        <template id="blog_post_sections_inside_content" inherit_id="website_blog.blog_post_content">
+            <xpath expr="//div[@t-field='blog_post.content']" position="after">
+                <t t-if="blog_post.section_ids">
+                    <t t-foreach="blog_post.section_ids" t-as="section">
+                        <div class="o_blog_section mt-4" t-attf-id="o_blog_section_#{section.id}">
+                            <h4 t-field="section.name" />
+                            <div t-field="section.content" />
+                        </div>
+                    </t>
+                </t>
+            </xpath>
+        </template>
+
+    </data>
+</odoo>

@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="contact_button" name="AlMajal: Category Contact Button">
+        <a t-if="x_contact_cta"
+           t-att-href="x_contact_cta['href']"
+           rel="noopener"
+           class="o_wsale_product_btn_primary btn btn-primary o_almajal_category_contact"
+           t-att-target="None if x_contact_cta['type'] == 'phone' else '_blank'">
+            <i t-attf-class="bi {{'bi-whatsapp' if x_contact_cta['type'] == 'whatsapp' else ('bi-telephone' if x_contact_cta['type'] == 'phone' else 'bi-box-arrow-up-right')}}"
+               role="presentation" aria-hidden="true"/>
+
+            <span t-att-class="'' if is_snippet else 'o_label small ms-1'" t-out="x_contact_cta['label']"/>
+        </a>
+    </template>
+
+    <template id="products_item_category_contact" inherit_id="website_sale.products_item" priority="40">
+        <xpath expr="//form[@role='article']/*[1]" position="before">
+            <t t-set="x_contact_cta" t-value="product._get_category_contact_cta()"/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_wsale_product_btn')]" position="inside">
+            <t t-if="x_contact_cta" t-call="almajal_category_contact.contact_button"/>
+        </xpath>
+    </template>
+
+    <template id="dynamic_filter_category_contact"
+              inherit_id="website_sale.dynamic_filter_template_product_product_products_item" priority="40">
+        <xpath expr="//t[@t-set='product']" position="after">
+            <t t-set="x_contact_cta"
+               t-value="(record.product_tmpl_id if record.is_product_variant else record)._get_category_contact_cta()"/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_wsale_product_btn')]" position="inside">
+            <t t-if="x_contact_cta" t-call="almajal_category_contact.contact_button">
+                <t t-set="is_snippet" t-value="True"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="product_category_contact" inherit_id="website_sale.product" priority="40">
+        <xpath expr="//t[@t-set='navClass']" position="after">
+            <t t-set="x_contact_cta" t-value="product._get_category_contact_cta()"/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_wsale_product_details_content_section_price')]" position="attributes">
+            <attribute name="t-if">not x_contact_cta</attribute>
+        </xpath>
+
+        <xpath expr="//div[contains(@t-attf-class, 'o_wsale_product_details_content_section_attributes')]"
+               position="attributes">
+            <attribute name="t-if">not x_contact_cta</attribute>
+        </xpath>
+    </template>
+
+    <template id="cta_wrapper_category_contact" inherit_id="website_sale.cta_wrapper" priority="40">
+        <xpath expr="//div[@id='add_to_cart_wrap']" position="inside">
+            <a t-if="x_contact_cta"
+               t-att-href="x_contact_cta['href']"
+               rel="noopener"
+               class="btn btn-primary flex-grow-1 o_almajal_category_contact"
+               t-att-target="None if x_contact_cta['type'] == 'phone' else '_blank'">
+                <i t-attf-class="bi me-2 {{'bi-whatsapp' if x_contact_cta['type'] == 'whatsapp' else ('bi-telephone' if x_contact_cta['type'] == 'phone' else 'bi-box-arrow-up-right')}}"
+                   role="presentation" aria-hidden="true"/>
+                <span t-out="x_contact_cta['label']"/>
+            </a>
+        </xpath>
+
+        <xpath expr="//a[@id='add_to_cart']" position="attributes">
+            <attribute name="t-attf-class" add="{{'d-none' if x_contact_cta else ''}}" separator=" "/>
+        </xpath>
+    </template>
+
+</odoo>

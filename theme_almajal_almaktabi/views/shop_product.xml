@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <!-- 1. Cart Empty State Customization -->
+        <template id="cart_empty_text_replace" inherit_id="website_sale.cart_lines" priority="20">
+            <xpath expr="//div[1]" position="replace">
+                <section t-if="not website_sale_order or not website_sale_order.website_order_line" class="o_empty_cart text-center py-5">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-6 col-md-8">
+                                <svg class="img-fluid mb-4 o_empty_cart_img" width="297" height="269" viewBox="0 0 297 269" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Empty cart">
+                                    <path d="M49.6396 48.8428C63.1013 47.9025 72.5378 54.1445 83.0566 62.1025V62.1035C98.9081 74.1655 116.685 84.6363 136.048 90.1807L136.971 90.4414C157.057 96.0363 178.513 96.8887 199.54 96.8887H199.544C206.731 96.8384 213.894 96.6624 220.924 96.5117C225.686 96.4106 230.832 95.8173 236.111 95.1816C241.4 94.5449 246.827 93.8651 252.186 93.582C262.907 93.0158 273.256 94.0455 281.538 100.102C287.958 105.254 292.275 112.573 293.68 120.685L293.684 120.702C296.606 134.564 296.433 151.781 292.541 167.782C288.648 183.788 281.051 198.514 269.184 207.474C256.231 217.226 240.127 221.298 223.468 222.35C206.809 223.401 189.636 221.429 174.576 219.133H174.575C140.227 213.939 105.975 204.884 74.8174 189.318H74.8164C61.3235 182.61 46.6573 174.078 34.0664 163.515C21.4739 152.95 10.9827 140.374 5.79883 125.583V125.582L5.47754 124.654C2.19087 115.012 -0.019523 103.483 0.605469 92.499C1.24051 81.3391 4.79798 70.7886 13.0703 63.3145L13.4678 62.96C23.7025 54.5082 36.3777 49.561 49.6318 48.8438L49.6396 48.8428Z" fill="#F4F4F4" stroke="#D9D9D9"/>
+                                    <path d="M149.11 257.497C174.563 257.497 197.601 258.141 214.272 259.181C222.61 259.701 229.344 260.319 233.988 261.004C236.314 261.347 238.096 261.704 239.288 262.067C239.888 262.25 240.308 262.426 240.569 262.586C240.688 262.659 240.748 262.715 240.779 262.748C240.748 262.781 240.688 262.837 240.569 262.91C240.308 263.07 239.888 263.246 239.288 263.429C238.096 263.792 236.314 264.149 233.988 264.492C229.344 265.177 222.61 265.796 214.272 266.316C197.601 267.356 174.563 268 149.11 268C123.658 268 100.62 267.356 83.9492 266.316C75.6118 265.796 68.877 265.177 64.2324 264.492C61.9066 264.149 60.1244 263.792 58.9326 263.429C58.3333 263.246 57.9122 263.07 57.6514 262.91C57.5321 262.837 57.4715 262.781 57.4404 262.748C57.4717 262.715 57.5323 262.659 57.6514 262.586C57.9122 262.426 58.3332 262.25 58.9326 262.067C60.1244 261.704 61.9066 261.347 64.2324 261.004C68.877 260.319 75.6118 259.701 83.9492 259.181C100.62 258.141 123.658 257.497 149.11 257.497Z" fill="#F4F4F4" stroke="#D9D9D9"/>
+                                    <path d="M19.0156 41.0103L51.6649 38.2477C55.7362 37.8912 59.8064 38.944 63.1942 41.23C66.582 43.5159 69.0817 46.8963 70.2749 50.8051L101.568 155.534L95.44 166.509C93.866 169.337 93.0889 172.539 93.1917 175.774C93.2945 179.008 94.2733 182.155 96.0237 184.877C97.774 187.599 100.23 189.795 103.131 191.231C106.031 192.667 109.267 193.289 112.493 193.03L237.816 182.382" stroke="#D9D9D9" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M74.9482 66.703L220.614 54.3465C222.049 54.2236 223.493 54.4253 224.84 54.9367C226.186 55.4481 227.4 56.256 228.391 57.3006C229.383 58.3451 230.127 59.5996 230.567 60.9707C231.008 62.3419 231.134 63.7947 230.936 65.2213L221.066 136.472C220.766 138.61 219.756 140.584 218.198 142.079C216.64 143.573 214.625 144.5 212.477 144.71L101.57 155.534L74.9482 66.703Z" fill="white" stroke="#D9D9D9" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M126.432 217.04C132.965 217.04 138.261 211.744 138.261 205.211C138.261 198.678 132.965 193.382 126.432 193.382C119.899 193.382 114.603 198.678 114.603 205.211C114.603 211.744 119.899 217.04 126.432 217.04Z" fill="#D9D9D9" stroke="#D9D9D9" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M208.807 210.059C215.34 210.059 220.636 204.762 220.636 198.229C220.636 191.696 215.34 186.4 208.807 186.4C202.274 186.4 196.978 191.696 196.978 198.229C196.978 204.762 202.274 210.059 208.807 210.059Z" fill="#D9D9D9" stroke="#D9D9D9" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M136.276 121.729C136.877 117.145 139.027 112.905 142.368 109.711C145.71 106.517 150.044 104.561 154.65 104.168C159.256 103.775 163.858 104.969 167.692 107.551C171.527 110.133 174.363 113.948 175.732 118.364" stroke="#D9D9D9" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M176.059 89.5049C177.336 89.5049 178.372 90.5402 178.372 91.8174C178.372 93.0947 177.336 94.1309 176.059 94.1309C174.781 94.1307 173.746 93.0946 173.746 91.8174C173.746 90.5403 174.782 89.5051 176.059 89.5049Z" fill="#D9D9D9" stroke="#D9D9D9"/>
+                                    <path d="M131.479 93.2725C132.757 93.2725 133.793 94.3078 133.793 95.585C133.793 96.8623 132.757 97.8984 131.479 97.8984C130.202 97.8983 129.167 96.8622 129.167 95.585C129.167 94.3079 130.202 93.2726 131.479 93.2725Z" fill="#D9D9D9" stroke="#D9D9D9"/>
+                                    <path d="M52.2412 201.72V212.544" stroke="#D9D9D9" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M46.8428 207.12H57.6421" stroke="#D9D9D9" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M224.806 0.5V11.2994" stroke="#D9D9D9" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M219.408 5.89941H230.208" stroke="#D9D9D9" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M96.9482 32.7725V43.5718" stroke="#D9D9D9" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M91.5215 38.1719H102.346" stroke="#D9D9D9" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M251.753 72.4789C253.168 72.4789 254.315 71.332 254.315 69.9172C254.315 68.5024 253.168 67.3555 251.753 67.3555C250.338 67.3555 249.191 68.5024 249.191 69.9172C249.191 71.332 250.338 72.4789 251.753 72.4789Z" fill="white" stroke="#D9D9D9" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M156.017 45.0264C157.1 45.0264 157.978 45.9043 157.979 46.9873C157.979 48.0705 157.1 48.9492 156.017 48.9492C154.934 48.949 154.056 48.0704 154.056 46.9873C154.056 45.9044 154.934 45.0265 156.017 45.0264Z" fill="#D9D9D9" stroke="#D9D9D9"/>
+                                    <path d="M172.541 223.643C173.624 223.643 174.503 224.52 174.503 225.604C174.503 226.687 173.624 227.565 172.541 227.565C171.458 227.565 170.58 226.687 170.58 225.604C170.58 224.521 171.458 223.643 172.541 223.643Z" fill="#D9D9D9" stroke="#D9D9D9"/>
+                                    <path d="M14.1294 38.5289L44.9104 35.9171C47.3025 35.7141 49.4068 37.4886 49.61 39.8806C49.813 42.2729 48.0378 44.3773 45.6455 44.5803L14.8645 47.1921C12.4724 47.3948 10.3688 45.6196 10.1658 43.2275C9.9631 40.8356 11.7375 38.7321 14.1294 38.5289Z" fill="#D9D9D9" stroke="#D9D9D9"/>
+                                </svg>
+                                <h2 class="fw-bold mb-2">Your cart is empty</h2>
+                                <p class="text-muted mb-4">Your cart is currently empty. Discover a variety of exciting products on our shop page!</p>
+                                <a href="/shop" class="btn btn-primary px-5 py-2">Start Shopping</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </xpath>
+        </template>
+
+        <!-- 2. Category Link Customization -->
+        <template id="customize_category_link" inherit_id="website_sale.categorie_link">
+            <xpath expr="//a" position="attributes">
+                <attribute name="class" add="order-last" separator=" "/>
+            </xpath>
+        </template>
+
+        <template id="add_plus_icon_to_category_dropdown" inherit_id="website_sale.option_collapse_categories_recursive">
+            <xpath expr="//div[hasclass('accordion-header')]/button[@data-bs-toggle='collapse']" position="attributes">
+                <attribute name="class" remove="ms-3 flex-grow-1" separator=" "/>
+                <attribute name="class" add="ms-auto hide-default-chevron" separator=" "/>
+            </xpath>
+            <xpath expr="//div[hasclass('accordion-header')]/button[@data-bs-toggle='collapse']" position="inside">
+                <span class="bi bi-plus-lg category-toggle-icon category-toggle-icon-plus"/>
+                <span class="bi bi-dash-lg category-toggle-icon category-toggle-icon-minus"/>
+            </xpath>
+        </template>
+
+        <!-- 3. Products Header & Toolbar -->
+        <template id="customize_filters_button" inherit_id="website_sale.products" priority="30">
+            <xpath expr="//button[@data-bs-target='#o_wsale_offcanvas']/i" position="attributes">
+                <attribute name="class">bi bi-funnel me-md-2</attribute>
+            </xpath>
+            <xpath expr="//button[@data-bs-target='#o_wsale_offcanvas']/small" position="replace">
+                <small class="fw-bold d-none d-md-inline">Filters</small>
+            </xpath>
+        </template>
+
+        <template id="inherit_products_header_align_end" inherit_id="website_sale.products" priority="20">
+            <xpath expr="//div[hasclass('products_header')]" position="attributes">
+                <attribute name="class">products_header btn-toolbar flex-nowrap align-items-center justify-content-end gap-3 mb-3</attribute>
+            </xpath>
+        </template>
+
+        <template id="products_breadcrumb_replace_with_count" inherit_id="website_sale.products_breadcrumb">
+            <xpath expr="." position="replace">
+                <t/>
+            </xpath>
+        </template>
+
+        <template id="shop_results_count_in_toolbar" inherit_id="website_sale.products">
+            <xpath expr="//div[hasclass('products_header')]" position="inside">
+                <div class="o_almajal_results_count h5 mb-0 fw-bold me-auto order-first w-100 w-md-auto">
+                    <span class="text-muted" t-esc="search_count or 0"/>
+                    <span class="ms-1 text-muted">Result for</span>
+                    <span class="ms-1">"</span>
+                    <t t-if="category">
+                        <span t-field="category.name"/>
+                    </t>
+                    <t t-elif="search">
+                        <span t-esc="search"/>
+                    </t>
+                    <t t-else="">
+                        <span>Products</span>
+                    </t>
+                    <span>"</span>
+                </div>
+            </xpath>
+        </template>
+
+        <!-- 4. Sort & Pricelist -->
+        <template id="sort_dropdown_wrapper_classes" inherit_id="website_sale.sort">
+            <xpath expr="//div[contains(@t-attf-class, 'o_sortby_dropdown')]" position="attributes">
+                <attribute name="t-attf-class" add="border rounded-3" separator=" "/>
+            </xpath>
+        </template>
+
+        <template id="pricelist_dropdown_border" inherit_id="website_sale.pricelist_list" name="Add border to pricelist dropdown">
+            <xpath expr="//a[@role='button']" position="attributes">
+                <attribute name="t-attf-class">dropdown-toggle btn btn-{{navClass}} border px-2</attribute>
+            </xpath>
+        </template>
+
+        <!-- 5. Product Card Customizations (SAFE - No replace on button content) -->
+        <template id="shop_box" inherit_id="website_sale.products_item" active="True" priority="30">
+            <xpath expr="//form[@role='article']" position="attributes">
+                <attribute name="class" add="p-2" separator=" "/>
+            </xpath>
+            <xpath expr="//div[contains(@t-attf-class, 'oe_product_image')]" position="attributes">
+                <attribute name="class" add="h-100 rounded-2" separator=" "/>
+            </xpath>
+        </template>
+
+        <template id="shop_rating" inherit_id="website_sale.products_item" active="True" priority="30">
+            <xpath expr="//form[@role='article']/div[hasclass('o_wsale_product_information')][last()]/div[hasclass('o_wsale_product_info_attributes_wrapper')]" position="before">
+                <div class="o_brand_rating d-flex align-items-center justify-content-between gap-3">
+                    <h6 class="o_brand_name mb-0" t-esc="product.brand_id.name"/>
+                    <div class="o_brand_product_rating">
+                        <t t-call="portal_rating.rating_widget_stars_static">
+                            <t t-set="inline_mode" t-value="1"/>
+                            <t t-set="rating_style_compressed" t-value="True"/>
+                            <t t-set="rating_avg" t-value="product.sudo().rating_avg"/>
+                            <t t-set="rating_count" t-value="product.sudo().rating_count"/>
+                        </t>
+                    </div>
+                </div>
+            </xpath>
+        </template>
+
+        <template id="products_item_inherit_price_dark" inherit_id="website_sale.products_item" active="True" priority="30">
+            <xpath expr="//div[hasclass('product_price')]/span[1]" position="attributes">
+                <attribute name="class" add="text-dark" separator=" "/>
+            </xpath>
+        </template>
+
+        <template id="products_item_title_remove_primary" inherit_id="website_sale.products_item">
+            <xpath expr="//*[hasclass('o_wsale_products_item_title')]/a[1]" position="attributes">
+                <attribute name="class" remove="text-primary" separator=" "/>
+            </xpath>
+        </template>
+
+        <!-- 6. Wishlist Customization -->
+        <template id="wishlist_item_inherit_heart" inherit_id="website_sale_wishlist.add_to_wishlist" active="True" priority="30">
+            <xpath expr="//button[@data-action='o_wishlist']/span[1]" position="attributes">
+                <attribute name="t-att-class">'fa bi-heart wishlist-heart text-primary active' if in_wish else 'fa bi-heart wishlist-heart text-primary'</attribute>
+            </xpath>
+        </template>
+
+        <!-- 7. Dynamic Filter Products Item (THE ONLY CORRECT VERSION) -->
+        <template id="dynamic_filter_products_item_almajal" inherit_id="website_sale.dynamic_filter_template_product_product_products_item" priority="30">
+            <!-- 1. Add Brand Name above the product title -->
+            <xpath expr="//h6[hasclass('o_wsale_products_item_title')]" position="before">
+                <div class="o_almajal_brand_row d-flex justify-content-between align-items-center mb-1">
+                    <span class="o_almajal_brand_name text-muted small text-uppercase fw-bold" t-esc="(record.product_tmpl_id.brand_id.name if record.is_product_variant else record.brand_id.name) or ''"/>
+                </div>
+            </xpath>
+
+            <!-- 2. Force Rating to be visible -->
+            <xpath expr="//div[hasclass('o_wsale_product_rating_wrapper')]" position="attributes">
+                <attribute name="class" add="o_almajal_rating_visible" separator=" "/>
+            </xpath>
+
+            <!-- 3. Safely Customize Add to Cart Button (Preserves all JS hooks) -->
+            <xpath expr="//button[hasclass('js_add_cart')]" position="attributes">
+                <attribute name="class" add="btn-primary w-100 o_almajal_add_cart_btn" separator=" "/>
+            </xpath>
+            <xpath expr="//button[hasclass('js_add_cart')]/i[@role='presentation']" position="attributes">
+                <attribute name="class">bi bi-cart me-2</attribute>
+            </xpath>
+
+            <!-- 4. Customize card wrapper classes -->
+            <xpath expr="//div[hasclass('oe_product_cart')]" position="attributes">
+                <attribute name="class" add="o_carousel_product_card_almajal" separator=" "/>
+            </xpath>
+
+            <!-- 5. Add rounded-3 to image wrapper -->
+            <xpath expr="//div[contains(@t-attf-class, 'oe_product_image')]" position="attributes">
+                <attribute name="t-attf-class" add="rounded-3" separator=" "/>
+            </xpath>
+        </template>
+
+        <!-- 8. Grid Sidebar -->
+        <template id="products_grid_before_border" inherit_id="website_sale.products">
+            <xpath expr="//aside[@id='products_grid_before']" position="attributes">
+                <attribute name="class" add="border-end" separator=" "/>
+            </xpath>
+        </template>
+
+        <!-- ============================================================
+             9. CARD PRICE: discount badge + savings line
+             ============================================================
+             Shared markup for all three product-card variants:
+               - website_sale.products_item                            (shop grid)
+               - website_sale.dynamic_filter_template_..._products_item (snippets)
+               - website_sale.s_dynamic_snippet_products_preview_data   (builder
+                 preview)
+             Renders two lines inside div.product_price, which Odoo places
+             directly above the action button in .o_wsale_product_sub:
+
+               line 1  [final price] [original price struck] .... [-13%]
+               line 2  [(Tax included)] [Save 350]
+
+             Expected params:
+               p_price       float  - the final (discounted) price
+               p_list_price  float  - the original price, or falsy when
+                                       the product is not discounted
+               p_hide_price  bool   - hide the final price (zero-price
+                                       sales blocked)
+
+             This template is rendered from two very different contexts:
+               - /shop grid cards, from a full page render
+               - dynamic snippet cards, from
+                 `website_snippet_filter._render()`, which passes ONLY
+                 `records` / `is_sample` / custom_template_data
+             `website` is injected into the QWeb values by
+             `ir.qweb._prepare_frontend_environment()`, which only runs when
+             the render is a frontend one (see
+             addons/http_routing/models/ir_qweb.py: it requires an actual
+             `request` with `is_frontend`). A snippet render that is not a
+             frontend one therefore has NO `website` key, and a bare
+             `website.currency_id` compiles to `values['website']`
+             (addons/base/models/ir_qweb.py: a name followed by a dot raises
+             KeyError, whereas a name NOT followed by a dot compiles to
+             `values.get(name)`).
+             Hence every access below goes through the two locals resolved
+             first, which are written so that a missing `website` / `request`
+             degrades instead of blowing up.
+             ============================================================ -->
+        <template id="almajal_card_price" name="AlMajal: Card price with discount badge">
+
+            <!-- `website` alone is a `values.get()`, `request` alone is too, and
+                 the `and` short-circuits before `request.env` is reached, so
+                 this line is safe whether or not either key exists. Same idiom
+                 as core's s_dynamic_snippet_products. -->
+            <t t-set="o_website" t-value="website or (request and request.env['website'].get_current_website())"/>
+            <!-- The monetary widget dereferences display_currency without a
+                 None check (ir_qweb_fields.value_to_html), so a real currency
+                 record is mandatory - fall back to the company one. -->
+            <t t-set="o_currency" t-value="o_website and o_website.currency_id or env.company.currency_id"/>
+
+            <t t-set="o_final_price" t-value="p_price"/>
+            <t t-set="o_list_price" t-value="p_list_price or 0.0"/>
+            <t t-set="o_saving" t-value="o_list_price - o_final_price"/>
+            <t t-set="o_show_final" t-value="not p_hide_price"/>
+            <t t-set="o_has_discount" t-value="o_show_final and bool(p_list_price) and o_currency.compare_amounts(o_saving, 0) &gt; 0"/>
+            <t t-set="o_discount_pct" t-value="int(round(o_saving / o_list_price * 100)) if (o_has_discount and o_list_price) else 0"/>
+            <t t-set="o_tax_note" t-value="'(Tax excluded)' if (o_website and o_website.show_line_subtotals_tax_selection == 'tax_excluded') else '(Tax included)'"/>
+
+            <div class="product_price o_almajal_price" aria-label="Price information">
+
+                <!-- line 1 : final price, original price, discount badge -->
+                <div class="o_almajal_price_row">
+                    <span
+                        t-if="o_show_final"
+                        name="product_price"
+                        class="o_almajal_price_now"
+                        aria-label="Sale price"
+                        t-out="o_final_price"
+                        t-options="{'widget': 'monetary', 'display_currency': o_currency}"
+                    />
+                    <del
+                        t-if="o_has_discount"
+                        name="product_base_price"
+                        class="o_almajal_price_was"
+                        aria-label="Original price"
+                    >
+                        <small
+                            t-out="o_list_price"
+                            t-options="{'widget': 'monetary', 'display_currency': o_currency}"
+                        />
+                    </del>
+                    <span t-if="o_has_discount" class="o_almajal_price_badge" aria-label="Discount">
+                        <t t-out="f'-{o_discount_pct}%'"/>
+                    </span>
+                </div>
+
+                <!-- line 2 : tax note and savings -->
+                <div class="o_almajal_price_meta">
+                    <span class="o_almajal_price_tax" t-out="o_tax_note"/>
+                    <span t-if="o_has_discount" class="o_almajal_price_save">
+                        <i class="bi bi-tag-fill" role="presentation" aria-hidden="true"/>
+                        <span class="o_almajal_price_save_label">Save</span>
+                        <span
+                            class="o_almajal_price_save_amt"
+                            t-out="o_saving"
+                            t-options="{'widget': 'monetary', 'display_currency': o_currency}"
+                        />
+                    </span>
+                </div>
+
+            </div>
+        </template>
+
+        <!-- 9a. Shop grid card -->
+        <template id="almajal_card_price_grid" inherit_id="website_sale.products_item" priority="30">
+            <xpath expr="//div[hasclass('product_price')]" position="replace">
+                <t t-call="theme_almajal_almaktabi.almajal_card_price">
+                    <t t-set="p_price" t-value="template_price_vals['price_reduce']"/>
+                    <t t-set="p_list_price" t-value="template_price_vals.get('base_price')"/>
+                    <t t-set="p_hide_price" t-value="not (template_price_vals['price_reduce'] or not website.prevent_zero_price_sale)"/>
+                </t>
+            </xpath>
+        </template>
+
+        <!-- 9b. Dynamic snippet card (home page featured / alternative products)
+
+             Targets the very template the home page sections are rendered with:
+             data/pages/home_page.xml sections only carry
+             `data-template-key="website_sale.dynamic_filter_template_product_product_products_item"`,
+             the JS calls /website/snippet/filters and the server renders this
+             template, so replacing its `div.product_price` is what actually
+             changes the home page cards.
+
+             It reuses `almajal_card_price` verbatim, so the DOM (row / meta /
+             badge / save pill) and the classes are byte for byte the ones the
+             /shop grid gets from 9a. The card root in
+             website_sale/data/product_snippet_template_data.xml is
+             `oe_product_cart o_carousel_product_card`, so the shared SCSS
+             block already styles it identically.
+
+             The guard is a copy of the one in core's
+             `price_dynamic_filter_template_product_product`, so that
+             zero-price-blocked products and sample cards keep hiding the price
+             block exactly as before. Because of it the final price is always
+             safe to show here, hence p_hide_price is passed explicitly as
+             False rather than left to QWeb's None for an undefined name. -->
+        <template id="almajal_card_price_snippet" inherit_id="website_sale.dynamic_filter_template_product_product_products_item" priority="30">
+            <xpath expr="//div[hasclass('product_price')]" position="replace">
+                <t t-if="not data.get('prevent_zero_price_sale') and not data.get('is_sample')"
+                   t-call="theme_almajal_almaktabi.almajal_card_price">
+                    <t t-set="p_price" t-value="data['price']"/>
+                    <t t-set="p_list_price" t-value="data.get('base_price')"/>
+                    <t t-set="p_hide_price" t-value="False"/>
+                </t>
+            </xpath>
+        </template>
+
+        <!-- 9c. Product snippet preview cards
+             ============================================================
+             The live home page snippets are rendered server side through
+             `dynamic_filter_template_product_product_products_item` (9b), so
+             they already show the new price block. This template is what the
+             website builder displays as sample cards when a "Products"
+             snippet is inserted, and it is still a hardcoded single-price
+             block. It is rewritten here to call the very same
+             `almajal_card_price` template, so the builder preview and the
+             rendered snippet look identical.
+             Two of the four samples carry a discount on purpose, to show the
+             badge and the savings pill. -->
+        <template id="almajal_card_price_preview" inherit_id="website_sale.s_dynamic_snippet_products_preview_data" priority="30">
+
+            <xpath expr="//span[@name='product_price'][contains(., '1,500.00')]/.." position="replace">
+                <t t-call="theme_almajal_almaktabi.almajal_card_price">
+                    <t t-set="p_price" t-value="1500.0"/>
+                    <t t-set="p_list_price" t-value="2000.0"/>
+                </t>
+            </xpath>
+
+            <xpath expr="//span[@name='product_price'][contains(., '750.00')]/.." position="replace">
+                <t t-call="theme_almajal_almaktabi.almajal_card_price">
+                    <t t-set="p_price" t-value="750.0"/>
+                </t>
+            </xpath>
+
+            <xpath expr="//span[@name='product_price'][contains(., '33.00')]/.." position="replace">
+                <t t-call="theme_almajal_almaktabi.almajal_card_price">
+                    <t t-set="p_price" t-value="33.0"/>
+                    <t t-set="p_list_price" t-value="55.0"/>
+                </t>
+            </xpath>
+
+            <xpath expr="//span[@name='product_price'][contains(., '140.00')]/.." position="replace">
+                <t t-call="theme_almajal_almaktabi.almajal_card_price">
+                    <t t-set="p_price" t-value="140.0"/>
+                </t>
+            </xpath>
+
+        </template>
+
+    </data>
+</odoo>

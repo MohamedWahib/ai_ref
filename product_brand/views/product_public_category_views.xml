@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_public_category_form_inherit_almajal" model="ir.ui.view">
+        <field name="name">product.public.category.form.almajal</field>
+        <field name="model">product.public.category</field>
+        <field name="inherit_id" ref="website_sale.product_public_category_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page string="Shop Banners" name="shop_banners">
+                        <group>
+                            <group string="Arabic Banners">
+                                <field name="banner_image_ar_ids" widget="many2many_binary" nolabel="1"
+                                       options="{'accepted_file_extensions': 'image/*'}"/>
+                            </group>
+                            <group string="English Banners">
+                                <field name="banner_image_en_ids" widget="many2many_binary" nolabel="1"
+                                       options="{'accepted_file_extensions': 'image/*'}"/>
+                            </group>
+                        </group>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+</odoo>

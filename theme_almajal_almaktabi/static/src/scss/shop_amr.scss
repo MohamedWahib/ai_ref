@@ -1,0 +1,1624 @@
+.rounded-4 {
+  border-radius: 19px !important;
+
+}
+
+// =========================================================================
+// Home page — Featured Products sections (New Arrivals, Laptops, etc.)
+// =========================================================================
+
+// =========================================================================
+// Home page — Featured Products sections (New Arrivals, Laptops, etc.)
+// Updated for Odoo 19 generic template
+// =========================================================================
+
+.s_featured_products {
+  > .container > .d-flex {
+    height: 48px;
+    min-height: 48px;
+  }
+
+  .carousel-control-prev,
+  .carousel-control-next {
+    display: none !important;
+  }
+
+  h5 {
+    font-size: 20px !important;
+    font-weight: 500 !important;
+    line-height: 1;
+    margin-bottom: 0;
+  }
+
+  .view-all-link {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .s_dynamic_snippet_products {
+    .row {
+      margin-right: calc(-1 * var(--gutter-x));
+      margin-left: calc(-1 * var(--gutter-x));
+    }
+
+    &.pt32 {
+      padding-top: 24px !important;
+    }
+
+    &.pb32 {
+      padding-bottom: 24px !important;
+    }
+  }
+
+  // ====== Odoo 19: Generic product card structure ======
+  // oe_product_cart → .oe_product_image → .oe_product_image_link → .oe_product_image_img (bg)
+  //                 → .o_wsale_product_information → .o_wsale_product_information_text
+  //                 → .o_wsale_product_sub → .product_price + .o_wsale_product_btn
+  //
+  // The home page cards are now styled to MATCH the /shop grid card. The /shop
+  // grid runs the `design_chips` design with the `thumb_6_5` + `thumb_cover` +
+  // `rounded_4` options (website.shop_opt_products_design_classes, website 1),
+  // and core reaches the cards through custom properties. Rather than hardcode
+  // the numbers those options happen to resolve to, the properties are declared
+  // here - core already lists `.s_dynamic_snippet_products` as a valid host for
+  // the thumb options (product_tile.scss:1169), and it consumes them on
+  // `.oe_product_image_link` (aspect-ratio, :108) and on
+  // `.oe_product_image_img` (object-fit / background-size, :118-120). Those
+  // three selectors are reached through `.oe_product_cart`, which the snippet
+  // card root already carries, so a home page card now resolves the exact same
+  // declarations as a /shop card instead of a second hand-written copy.
+  .s_dynamic_snippet_products {
+    --o-wsale-card-thumb-aspect-ratio: 6/5; // thumb_6_5
+    --o-wsale-card-thumb-fill-mode: cover; // thumb_cover
+    // rounded_4 resolves --o-wsale-opt-border-radius to --border-radius-xl, and
+    // design_chips feeds that into --o-wsale-card-border-radius.
+    --o-wsale-card-border-radius: var(--border-radius-xl);
+  }
+
+  .s_dynamic_snippet_products .oe_product_cart {
+    background-color: #fff !important;
+    border: 1px solid #ececec !important;
+    // Radius is no longer forced: core's `border-radius:
+    // var(--o-wsale-card-border-radius)` (product_tile.scss:37) picks up the
+    // value set above, same as /shop.
+    overflow: hidden;
+    padding: 12px !important;
+    // /shop cards render with no shadow: `design_chips` never sets
+    // --o-wsale-card-shadow (only the `hover_shadow_out` / `hover_shadow_in`
+    // options do, and neither is enabled), so the declaration at :40 computes
+    // to `none` there. Matched here instead of a bespoke 1px blur.
+    box-shadow: none;
+    height: 100%;
+    display: flex !important;
+    flex-direction: column !important;
+
+    // Image. The 6/5 box lives on `.oe_product_image_link` and the `cover` fit
+    // on `.oe_product_image_img`, both owned by core and driven by the custom
+    // properties declared above - so no aspect-ratio, no `contain` override and
+    // no inner padding is hardcoded here any more. Only what core does not
+    // provide (block layout, the gap to the title, the placeholder colour and
+    // the hover zoom) stays local.
+    .oe_product_image {
+      display: block !important;
+      position: relative;
+      margin-bottom: 12px;
+      background-color: #f5f6f8;
+      overflow: hidden;
+      min-width: 0 !important;
+      width: 100% !important;
+
+      .oe_product_image_link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .oe_product_image_img {
+        width: 100%;
+        height: 100%;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        transition: transform 0.3s ease;
+      }
+    }
+
+    &:hover .oe_product_image_img {
+      transform: scale(1.04);
+    }
+
+    // Information wrapper
+    .o_wsale_product_information {
+      padding: 5px !important;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-grow: 1;
+    }
+
+    .o_wsale_product_information_text {
+      display: contents;
+    }
+
+    .o_wsale_product_info_attributes_wrapper {
+      display: contents;
+    }
+
+    // Brand row (added by our custom template)
+    .o_almajal_brand_row {
+      margin-bottom: 0 !important;
+
+      .o_almajal_brand_name {
+        font-size: 13px;
+        font-weight: 400;
+        color: #6c757d;
+      }
+    }
+
+    .o_wsale_product_rating_wrapper,
+    &.o_almajal_rating_visible .o_wsale_product_rating_wrapper {
+      --o-wsale-card-rating-display: block !important;
+      display: block !important;
+      font-size: 13px;
+      color: #f5b50a;
+      margin: 0 !important;
+    }
+
+    // Product title
+    .o_wsale_products_item_title {
+      font-size: 14px !important;
+      font-weight: 500 !important;
+      color: #212529;
+      line-height: 1.4;
+      margin: 0 !important;
+
+      a {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        color: inherit;
+        text-decoration: none;
+      }
+    }
+
+    // Sub-description (hide)
+    .oe_subdescription_wrapper {
+      display: none !important;
+    }
+
+    // Price + buttons container
+    .o_wsale_product_sub {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    // Price block. Only layout/ordering here - the colours, sizes and the
+    // discount badge are owned by the `.o_almajal_price` block at the end of
+    // this file. `font-weight`/`color` are deliberately not forced anymore:
+    // they used to leak onto the tax note and the struck original price.
+    .product_price {
+      font-size: 16px;
+      line-height: 1.2;
+      order: 1 !important;
+    }
+
+    // Add to Cart button (full width, primary blue)
+    .o_wsale_product_btn {
+      margin-bottom: 0 !important;
+      order: 2 !important;
+      width: 100% !important;
+
+      .o_wsale_product_action_row {
+        padding: 0;
+        width: 100%;
+      }
+
+      .o_almajal_add_cart_btn,
+      .o_wsale_product_btn_primary,
+      .o_almajal_category_contact {
+        background-color: #084b88 !important;
+        color: #fff !important;
+        border: 0 !important;
+        border-radius: 10px !important;
+        padding: 8px 10px !important;
+        font-size: 13.5px !important;
+        font-weight: 500 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        gap: 6px !important;
+        box-sizing: border-box !important;
+        transition: background-color 0.2s ease;
+
+        --o-wsale-card-btn-submit-label-display: inline !important;
+        --o-wsale-card-btn-submit-aspect-ratio: auto !important;
+        --o-wsale-card-btn-submit-flex-grow: 1 !important;
+        --o-wsale-card-btn-submit-margin: 0 !important;
+
+        &:hover,
+        &:focus {
+          background-color: #06375f !important;
+          color: #fff !important;
+        }
+
+        .o_label {
+          display: inline-block !important;
+          font-size: 13px !important;
+          margin: 0 !important;
+          white-space: nowrap !important;
+        }
+
+        i {
+          font-size: 13px !important;
+          margin: 0 !important;
+          flex-shrink: 0 !important;
+        }
+      }
+
+      @media (max-width: 991.98px) {
+        .o_almajal_add_cart_btn,
+        .o_wsale_product_btn_primary,
+        .o_almajal_category_contact {
+          padding: 6px 4px !important;
+          font-size: 11.5px !important;
+          gap: 3px !important;
+
+          .o_label {
+            font-size: 11px !important;
+            letter-spacing: -0.2px !important;
+          }
+
+          i {
+            font-size: 11px !important;
+          }
+        }
+      }
+    }
+  }
+
+  .s_dynamic_snippet_products .o_add_wishlist {
+    position: absolute;
+    top: 12px;
+    inset-inline-end: 12px;
+    z-index: 2;
+    width: 32px;
+    height: 32px;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 0 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    background-color: #fff !important;
+    aspect-ratio: 1;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: #fff !important;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+
+    i {
+      font-size: 14px;
+      color: #084b88;
+      transition: all 0.2s ease;
+    }
+
+    &[disabled],
+    &.active,
+    &:has(i.fa-heart) {
+      i {
+        color: #dc3545 !important;
+      }
+    }
+
+    // Hover effect on empty heart
+    &:not([disabled]):not(.active):hover i {
+      color: #dc3545 !important;
+    }
+  }
+}
+
+.oe_website_sale #products_grid .oe_product .oe_product_cart .o_add_wishlist,
+.oe_website_sale #products_grid .oe_product .oe_product_cart .btn.o_add_wishlist,
+.oe_product_cart .o_wish_rm {
+  position: absolute !important;
+  top: 10px !important;
+  inset-inline-end: 10px !important;
+  inset-inline-start: auto !important;
+  bottom: auto !important;
+  z-index: 5 !important;
+
+  padding: 0 !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  max-width: 34px !important;
+  max-height: 34px !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  background-color: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Wishlist button hover: keep background white */
+.oe_website_sale #products_grid .oe_product .oe_product_cart .o_add_wishlist:hover,
+.oe_website_sale #products_grid .oe_product .oe_product_cart .btn.o_add_wishlist:hover {
+  background-color: #fff !important;
+  /* stay white */
+  border-color: #e0e0e0 !important;
+  /* keep border same */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15) !important;
+  /* slightly stronger shadow */
+}
+
+.hover-red:hover {
+  color: red !important;
+  display: inline-block !important;
+}
+
+.o_wish_rm:hover .red-hover {
+  color: red !important;
+}
+
+@media (max-width: 405.98px) {
+  .oe_product_cart .o_wsale_product_btn .btn:where(.o_wsale_product_btn_primary) {
+    width: 100% !important;
+    aspect-ratio: 0 !important;
+  }
+
+  .oe_product_cart .o_wsale_product_btn .btn:where(.o_wsale_product_btn_primary) .o_label {
+    display: inline !important;
+  }
+  .oe_product_cart .o_wsale_product_btn .btn:where(.o_wsale_product_btn_primary) i {
+    display: none;
+  }
+}
+
+
+//breadcrumb
+.breadcrumb {
+  background: transparent;
+  font-size: 0.9rem;
+}
+
+.breadcrumb a {
+  text-decoration: none;
+}
+
+.home-link:hover {
+  color: #0d6efd !important;
+  /* Bootstrap primary blue */
+  font-size: 0.95rem;
+  /* adjust size as needed */
+}
+
+
+//share  box
+
+
+.s_share:not(.no_icon_color) .s_share_facebook,
+.s_share_email,
+.s_share:not(.no_icon_color) .s_share_pinterest,
+.s_share:not(.no_icon_color) .s_share_twitter {
+  color: white !important;
+}
+
+.s_share a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  font-size: 14px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: white !important;
+    color: var(--o-color-1, #084B88) !important;
+    border: 1px solid var(--o-color-1, #084B88) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+    i,
+    .fa {
+      color: var(--o-color-1, #084B88) !important;
+    }
+  }
+}
+
+
+.o_static_tabs input {
+  display: none;
+}
+
+/* Tab headers */
+.o_static_tabs .tab-labels {
+  display: flex;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.o_static_tabs .tab-labels label {
+  padding: 12px 20px;
+  cursor: pointer;
+  font-weight: 500;
+  color: #6c757d;
+  border-bottom: 2px solid transparent;
+}
+
+/* Active tab */
+#tab-desc:checked ~ .tab-labels label[for="tab-desc"],
+#tab-review:checked ~ .tab-labels label[for="tab-review"] {
+  color: #000;
+  border-bottom: 2px solid #000;
+}
+
+/* Content */
+.o_static_tabs .tab-content {
+  padding: 20px 0;
+}
+
+.o_static_tabs .tab-panel {
+  display: none;
+}
+
+/* Toggle panels */
+#tab-desc:checked ~ .tab-content .desc-panel {
+  display: block;
+}
+
+#tab-review:checked ~ .tab-content .review-panel {
+  display: block;
+}
+
+
+.wishlist-heart,
+.o_add_wishlist i {
+  color: #084b88;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: #dc3545 !important;
+  }
+
+  &.active,
+  &[disabled] {
+    color: #dc3545 !important;
+  }
+}
+
+.bi-heart::before,
+.bi-heart-fill::before,
+.fa-heart::before,
+.fa-heart-o::before {
+  transition: all 0.2s ease;
+}
+
+.o_add_wishlist[disabled] .bi-heart::before,
+.o_add_wishlist.active .bi-heart::before,
+.o_add_wishlist:has(.bi-heart-fill) .bi-heart::before {
+  content: "\f415" !important;
+}
+
+//------tabs---------
+/* Product Tabs – Minimal Bootstrap Style */
+#productTabs {
+  border-bottom: 1px solid #e5e5e5;
+
+  .nav-link {
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: #6c757d; // muted
+    font-weight: 500;
+    padding: 0.75rem 1.25rem;
+    margin-bottom: -1px;
+
+    &:hover {
+      color: #212529;
+    }
+
+    &.active {
+      color: #212529;
+      border-bottom-color: #6c757d; // Bootstrap primary
+      background: transparent;
+    }
+  }
+}
+
+/* Remove box look from tab content */
+#productTabsContent {
+  border: none !important;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+
+.website_blog .navbar-nav .nav-item .nav-link.border {
+  transition: border-color 0.2s, color 0.2s;
+
+  &:hover,
+  &.active {
+    border-color: var(--o-color-1) !important;
+    color: var(--o-color-1) !important;
+  }
+}
+
+.website_blog #o_wblog_posts_loop .o_record_cover_container {
+  height: 220px !important;
+  border-radius: 0.375rem 0.375rem 0 0 !important;
+
+  &:hover .o_record_cover_image {
+    opacity: 1;
+  }
+}
+
+.accordion-header .category-toggle::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  vertical-align: -3px;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 16px 16px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'><path d='M12 8.5H4C3.72667 8.5 3.5 8.27333 3.5 8C3.5 7.72667 3.72667 7.5 4 7.5H12C12.2733 7.5 12.5 7.72667 12.5 8C12.5 8.27333 12.2733 8.5 12 8.5Z' fill='%23212121'/><path d='M8 12.5C7.72667 12.5 7.5 12.2733 7.5 12V4C7.5 3.72667 7.72667 3.5 8 3.5C8.27333 3.5 8.5 3.72667 8.5 4V12C8.5 12.2733 8.27333 12.5 8 12.5Z' fill='%23212121'/></svg>");
+  transition: all 0.2s ease;
+}
+
+.accordion-header input[type="radio"]:checked + .category-toggle::before {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'><path d='M12 8.5H4C3.72667 8.5 3.5 8.27333 3.5 8C3.5 7.72667 3.72667 7.5 4 7.5H12C12.2733 7.5 12.5 7.72667 12.5 8C12.5 8.27333 12.2733 8.5 12 8.5Z' fill='%23212121'/></svg>");
+}
+
+.category-toggle {
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--o-cc1-btn-primary) !important;
+  }
+}
+
+//page
+.page-item .page-link {
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+
+}
+
+
+.o_wizard_step_active .fa-angle-right::before,
+.o_disabled .fa-angle-right::before {
+  content: '/' !important;
+  /* replace the arrow with slash */
+  font-family: inherit;
+}
+
+
+.o-product-info-bar {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 20px 24px;
+
+  .info-item {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #f5f6f8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    i {
+      font-size: 20px;
+      color: #2f80ed;
+    }
+  }
+
+  .title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #111;
+  }
+
+  .desc {
+    font-size: 13px;
+    color: #6c757d;
+    line-height: 1.4;
+
+    .learn-more {
+      color: #0d6efd;
+      font-weight: 500;
+      text-decoration: underline;
+    }
+  }
+
+  .divider {
+    width: 1px;
+    background: #e5e7eb;
+    margin: 0 16px;
+  }
+}
+
+
+.o_brand_bar_scroll {
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+
+  /* Hide scrollbar — Chrome, Edge, Safari */
+  scrollbar-width: none !important;
+  /* Firefox */
+  -ms-overflow-style: none !important;
+  /* IE / old Edge */
+}
+
+.o_brand_bar_scroll::-webkit-scrollbar {
+  display: none !important;
+
+}
+
+// ==========================================================================
+//  Cart Lines — Custom Modern Layout
+//  ---------------------------------------------------------------------
+//  Pairs with : views/templates.xml  (custom_cart_lines_inherit)
+//  Target     : website_sale.cart_lines  ·  Odoo 19
+//  Asset      : web.assets_frontend
+// ==========================================================================
+
+// ------------------------------  Design tokens  -----------------------------
+$o-xcart-radius: 1.25rem; // 20px cards
+$o-xcart-img-lg: 7rem; // 112px  (desktop ≥ md)
+$o-xcart-img-sm: 4.5rem; // 72px   (mobile  < md)
+$o-xcart-border: #e9edf3;
+$o-xcart-ink: #0f172a;
+$o-xcart-muted: #64748b;
+$o-xcart-surface: #ffffff;
+$o-xcart-surface-soft: #f6f8fb;
+$o-xcart-danger: #ef4444;
+$o-xcart-danger-soft: #fee2e2;
+
+// ------------------------------  Product card  ------------------------------
+.o_xcart_card {
+  position: relative;
+  padding: 0.875rem;
+  background: $o-xcart-surface;
+  border: 1px solid $o-xcart-border;
+  border-radius: $o-xcart-radius;
+  box-shadow: 0 1px 2px rgba($o-xcart-ink, 0.05);
+  transition: box-shadow 0.3s ease,
+  transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+  border-color 0.3s ease;
+
+  @include media-breakpoint-up(md) {
+    padding: 1.25rem 1.5rem;
+  }
+
+  // Floating hover effect
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba(o-color("primary"), 0.4);
+    box-shadow: 0 16px 38px -16px rgba($o-xcart-ink, 0.22);
+  }
+}
+
+// ------------------------------  Product image  -----------------------------
+// Responsive tile: 72px on phones → 112px from `md` up.
+// `object-fit: contain` keeps every product fully visible on a soft tile.
+.o_xcart_card .o_xcart_image {
+  flex: 0 0 auto;
+
+  a {
+    display: block;
+    border-radius: 1rem;
+  }
+
+  .o_xcart_img {
+    display: block;
+    width: $o-xcart-img-sm;
+    height: $o-xcart-img-sm;
+    padding: 0.375rem;
+    object-fit: contain;
+    background: $o-xcart-surface-soft;
+    border: 0;
+    border-radius: 1rem;
+    transition: transform 0.35s ease;
+  }
+
+  a:hover .o_xcart_img {
+    transform: scale(1.05);
+  }
+
+  @include media-breakpoint-up(md) {
+    .o_xcart_img {
+      width: $o-xcart-img-lg;
+      height: $o-xcart-img-lg;
+      padding: 0.5rem;
+    }
+  }
+}
+
+// Extra-narrow phones (≤ 380px): shrink the tile a touch more
+@media (max-width: 380px) {
+  .o_xcart_card .o_xcart_image .o_xcart_img {
+    width: 4rem;
+    height: 4rem;
+  }
+}
+
+// ------------------------------  Product title  -----------------------------
+.o_xcart_card .o_xcart_title {
+  font-size: 0.975rem;
+  color: $o-xcart-ink;
+}
+
+.o_xcart_card .text-muted {
+  color: $o-xcart-muted !important;
+}
+
+// ------------------------------  Remove actions  ----------------------------
+// Desktop: icon + label pill → fills red on hover
+.o_xcart_card .o_xcart_remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  line-height: 1;
+  color: $o-xcart-muted;
+  background: $o-xcart-surface-soft;
+  border-radius: 999px;
+  transition: color 0.25s ease,
+  background-color 0.25s ease;
+
+  i {
+    font-size: 0.8rem;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: #ffffff;
+    background-color: $o-xcart-danger;
+    text-decoration: none;
+  }
+}
+
+// Mobile: circular ghost button → soft red on hover
+.o_xcart_card .o_xcart_remove_icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  color: #94a3b8;
+  background: $o-xcart-surface-soft;
+  border: 0;
+  border-radius: 50%;
+  transition: color 0.25s ease,
+  background-color 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: $o-xcart-danger;
+    background: $o-xcart-danger-soft;
+  }
+}
+
+// -------------------------  Line price / discount  ---------------------------
+// Strikes the original unit price and shows the saving percentage next to the
+// price actually charged. Mirrors `.o_almajal_price_badge` of the shop grid
+// (that rule is scoped to product cards, so the cart needs its own copy).
+// Display only - no price, discount or total is touched here.
+.o_xcart_card {
+  // Horizontal price line. `flex-wrap` (from the QWeb class) lets the charged
+  // price drop onto its own right-aligned line on very narrow cards, while
+  // `.o_xcart_price_delta` below stays atomic and never breaks.
+  .o_xcart_price {
+    row-gap: 0.125rem;
+    column-gap: 0.5rem;
+  }
+
+  // Struck price + saving badge: one atomic inline group, never stacked.
+  .o_xcart_price_delta {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .o_xcart_price_was {
+    display: inline-block;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.3;
+    text-decoration: line-through;
+    white-space: nowrap;
+  }
+
+  .o_xcart_price_badge {
+    display: inline-block;
+    flex: 0 0 auto;
+    padding: 2px 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+    color: #d90429;
+    background-color: #fff;
+    border: 1px solid #e63946;
+    border-radius: 6px;
+  }
+
+  // md and up: breathing room between the price group and the charged price.
+  @media (min-width: 768px) {
+    .o_xcart_price_delta {
+      margin-inline-end: 0.75rem;
+    }
+
+    // At md+ the price block and the stepper share one `flex-nowrap` row, so the
+    // price must be allowed to shrink below its max-content width: it then wraps
+    // the charged price onto a second line internally instead of shoving the
+    // stepper off the card. Below md the surrounding row already wraps, so the
+    // default `min-width: auto` is deliberately kept there - it is what stops
+    // the `white-space: nowrap` monetary spans from ever being clipped.
+    .o_xcart_price {
+      min-width: 0;
+    }
+  }
+}
+
+// -------------------------  Quantity stepper (pill)  ------------------------
+// Restyles the stock `.css_quantity` input-group inside our card.
+.o_xcart_card .css_quantity {
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  padding: 0.25rem;
+  background: $o-xcart-surface-soft;
+  overflow: hidden;
+  row-gap: 0;
+
+  .js_quantity {
+    width: 2.75rem !important;
+    height: 2.25rem;
+    padding: 0;
+    font-weight: 700;
+    text-align: center !important;
+    color: $o-xcart-ink;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+
+    &:focus {
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+
+  .js_add_cart_json {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: 0;
+    color: $o-xcart-muted;
+    border-radius: 50%;
+    transition: color 0.25s ease,
+    background-color 0.25s ease;
+
+    i {
+      font-size: 0.75rem;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: #ffffff;
+      background: o-color("primary");
+      text-decoration: none;
+    }
+  }
+
+  // Pills don't need bootstrap's input-group rounded corners
+  .input-group-text,
+  .form-control {
+    border-radius: 999px;
+  }
+}
+
+// ------------------------------  Action bars  -------------------------------
+// Mobile bar: separated from the content with a dashed divider.
+// The extra top margin keeps the stepper clear of the price block, which on
+// phones sits directly above it (the desktop price/qty row is hidden there).
+.o_xcart_card .o_xcart_mobile_bar {
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgba($o-xcart-ink, 0.12);
+  flex-wrap: wrap !important;
+}
+
+// -------------------------------  Combo items  ------------------------------
+.o_xcart_card .list-group {
+  margin-top: 0.5rem;
+  border-radius: 0.875rem;
+  overflow: hidden;
+
+  .list-group-item {
+    background: $o-xcart-surface-soft;
+    border-color: rgba($o-xcart-ink, 0.05);
+  }
+}
+
+
+// Cart summary - mobile spacing
+@media (max-width: 991.98px) {
+  #o_cart_summary {
+    margin-top: 2rem !important;
+  }
+}
+
+// Coupon input
+.coupon-input-group {
+  .form-control {
+    height: 48px;
+    font-size: 0.95rem;
+    background: #F3F4F6;
+    border: 1px solid #E5E7EB;
+    box-shadow: none !important;
+
+    &::placeholder {
+      color: #9CA3AF;
+    }
+
+    &:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+  }
+
+  .btn-primary {
+    height: 48px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    min-width: 100px;
+  }
+}
+
+
+// ===== SUGGESTED PRODUCTS CAROUSEL =====
+
+.o_suggested_carousel {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  overflow-x: auto;
+  scrollbar-width: none; // Firefox
+
+  &::-webkit-scrollbar {
+    display: none; // Chrome, Safari, Edge
+  }
+}
+
+.o_suggested_card {
+  scroll-snap-align: start;
+  width: 200px;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.o_suggested_wish_btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  color: #9ca3af;
+  border: none;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: #dc3545;
+    box-shadow: 0 2px 12px rgba(220, 53, 69, 0.2);
+  }
+
+  &.disabled,
+  &:disabled {
+    color: #dc3545;
+    opacity: 1;
+
+    .bi-heart::before {
+      content: "\f415"; // bi-heart-fill
+    }
+  }
+}
+
+.o_suggested_card_img {
+  aspect-ratio: 1 / 1;
+  background: #f8f9fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  .o_suggested_product_img {
+    object-fit: contain;
+    padding: 0.75rem;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover .o_suggested_product_img {
+    transform: scale(1.05);
+  }
+}
+
+.o_suggested_card_title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 575px) {
+  .o_suggested_card {
+    width: 160px;
+    min-width: 160px;
+  }
+}
+
+.o_image_64_max {
+  width: 148px !important;
+  height: 117px !important;
+}
+
+.dotted-hr {
+  border: none;
+  border-top: 2px dashed #999999;
+  /* change color & thickness */
+  margin: 20px 0;
+}
+
+// =========================================================================
+// SINGLE BLOG POST - Clean layout with regular image
+// =========================================================================
+
+.o_almajal_blog_single_top {
+  .o_almajal_blog_header {
+    h1 {
+      font-size: 2rem;
+      line-height: 1.3;
+      color: var(--o-color-5, #1A1A1A);
+    }
+  }
+
+  // Author avatar
+  .o_almajal_blog_author_avatar {
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+  }
+
+  // Cover image
+  .o_almajal_blog_cover_wrap {
+    max-height: 480px;
+    overflow: hidden;
+  }
+
+  .o_almajal_blog_cover_img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    max-height: 300px;
+  }
+
+  @media (max-width: 767.98px) {
+    .o_almajal_blog_header h1 {
+      font-size: 1.5rem;
+    }
+
+    .o_almajal_blog_cover_wrap {
+      max-height: 280px;
+    }
+
+    .o_almajal_blog_cover_img {
+      max-height: 280px;
+    }
+  }
+}
+
+// =========================================================================
+// PRODUCT DETAIL PAGE - Image sizing and column split
+// -------------------------------------------------------------------------
+// Odoo 19 builds the product page entirely from CSS custom properties set on
+// #product_detail (see website_sale.scss "Image Area Width" and "Product Page
+// View"): the two columns are `--o-wsale-product-col-*-width` and the image
+// box is `--o-wsale-product-image-ratio`. The Bootstrap col-* classes are
+// inert there, so the layout below is driven through the variables instead:
+//   - 50/50 columns, image column no longer sticky
+//   - 4:3 image box instead of the website default 1:1
+//   - contain instead of core's cover, so products are never cropped
+// =========================================================================
+
+#product_detail {
+  --o-wsale-product-image-ratio: 4 / 3;
+  --o-wsale-product-image-radius: 12px;
+
+  @include media-breakpoint-up(lg) {
+    --o-wsale-product-col-images-width: 50%;
+    --o-wsale-product-col-details-width: 50%;
+    --o-wsale-product-col-images-position: static;
+  }
+
+  // Pale backdrop so the contain letterboxing reads as intentional.
+  .o_carousel_product_outer,
+  .o_wsale_product_page_grid_column {
+    background-color: #f7f8fa;
+  }
+
+  .o_carousel_product_outer {
+    // Capping the width (not the height) keeps the 4:3 box proportional, so
+    // the height follows instead of being letterboxed by a flat cut-off.
+    // Bootstrap redefines min() and errors on mixed px/vw units, so plain
+    // max-width is used here.
+    max-width: 700px;
+    margin-inline: auto;
+    border-radius: var(--o-wsale-product-image-radius);
+  }
+
+  // Core sets object-fit: cover on the carousel image and on the grid image
+  // wrapper; contain keeps the whole product visible.
+  #o-carousel-product .carousel-inner img,
+  .o_wsale_product_page_grid_column .o_product_detail_img_wrapper > .product_detail_img {
+    object-fit: contain;
+    max-width: 100%;
+    max-height: 100%;
+    padding: 0.5rem;
+  }
+
+  .o_product_detail_img_wrapper,
+  .o_almajal_product_image_wrapper {
+    border-radius: var(--o-wsale-product-image-radius);
+  }
+
+  // Thumbnail strip: align it with the new image box.
+  .o_carousel_product_indicators {
+    max-height: 420px;
+
+    @include media-breakpoint-up(lg) {
+      .carousel-indicators {
+        li {
+          width: 56px;
+
+          &,
+          & > div,
+          & > div > img {
+            aspect-ratio: 1 / 1;
+            border-radius: 8px;
+          }
+
+          & > div > img {
+            object-fit: cover;
+          }
+        }
+      }
+    }
+  }
+}
+
+// =========================================================================
+// PRODUCT CARD LAYOUT - pin the price block to the bottom of the card
+// -------------------------------------------------------------------------
+// Goal: the price / tax / discount / Add-to-cart block lands on the same
+// horizontal line in every card of the grid, whatever the title and
+// description height of each individual card.
+//
+// Core already provides most of the machinery (product_tile.scss):
+//   .oe_product_cart             display:flex; flex-direction:column
+//   .o_wsale_product_information display:flex; flex-direction:column
+//   .o_wsale_product_sub         display:flex (or `contents` in the `list`,
+//                                `grid` and `showcase` designs) and holds
+//                                .product_price + .o_wsale_product_btn
+// What core does NOT do is let the information block grow inside the card, so
+// the auto margin below has no free space to absorb and every card simply
+// ends wherever its own text happened to end.
+// =========================================================================
+
+.oe_product_cart {
+  // 1. Let the information block absorb the leftover card height.
+  //    `flex: 1 1 auto` rather than `height: 100%` on purpose: the card is a
+  //    column flexbox that also holds the image, so 100% of the card would
+  //    overflow it. `min-height: 0` is what allows the title clamp below to
+  //    actually shrink instead of forcing the block taller.
+  .o_wsale_product_information {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  // 2. Title: cap it at 2 lines so one long product name cannot push its own
+  //    card taller than its neighbours. The horizontal alignment itself is
+  //    done by the auto margin in (3); the clamp only limits the height
+  //    spread. Override with --o-almajal-card-title-lines.
+  .o_wsale_products_item_title a {
+    display: -webkit-box;
+    -webkit-line-clamp: var(--o-almajal-card-title-lines, 2);
+    line-clamp: var(--o-almajal-card-title-lines, 2);
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  // 3. Pin the price + button block to the bottom of the card.
+  //    Declared on BOTH the wrapper and the price: in the `list`, `grid` and
+  //    `showcase` designs core switches `.o_wsale_product_sub` to
+  //    `display: contents`, which removes its box and voids its margin - the
+  //    price then becomes the flex item that has to carry the auto margin.
+  //    When the wrapper is still a real box the price margin is a no-op, since
+  //    the wrapper is content-height with nothing left to distribute.
+  .o_wsale_product_sub,
+  .product_price {
+    margin-top: auto;
+  }
+}
+
+// =========================================================================
+// PRODUCT CARD PRICE - final price, original price, discount badge, savings
+// -------------------------------------------------------------------------
+// Markup lives in `theme_almajal_almaktabi.almajal_card_price`
+// (views/shop_product.xml), injected into every product-card variant:
+//   - website_sale.products_item                                  (shop grid)
+//   - ...dynamic_filter_template_product_product_products_item    (snippets)
+//   - ...s_dynamic_snippet_products_preview_data                  (builder
+//     preview)
+// The home page snippet cards are rendered from the dynamic filter template,
+// whose root already carries `oe_product_cart o_carousel_product_card`
+// (website_sale/data/product_snippet_template_data.xml) - i.e. the exact same
+// anchor class as the /shop grid card - so the rules below hit both hosts
+// identically. Only the builder preview cards are pure `o_carousel_product_card`,
+// which is why both hosts are listed below.
+// "Identically" applies to THIS block only. `o_carousel_product_card` has no
+// stylesheet of its own anywhere in core, so a home page card resolves every
+// `--o-wsale-card-*` custom property to core's default, while a /shop card
+// inherits the values its design classes set. In practice the whole card shell
+// is already restyled for the home page further up this file
+// (`.s_dynamic_snippet_products .oe_product_cart`): column sub, price
+// `order: 1`, full width button, 12px padding, square `contain` image. The
+// price block itself needs no per-host override, because the price is
+// `width: 100%` and nothing here is positioned.
+// Two stacked lines sitting right above the action button:
+//   1. [final price] [original price struck] .......... [-13% badge]
+//   2. [(Tax included)] [Save 350]
+//
+// Both lines carry an explicit min-height on purpose. The bordered badge and
+// the green pill are ~2px taller than the plain price/tax text, so without a
+// reserved height a discounted card would render a slightly taller price
+// block and its price would sit a couple of pixels off the grid baseline.
+// With it, the whole block is the same height in every card.
+// =========================================================================
+
+// Comma separated host list on purpose: Sass expands it to
+// `.oe_product_cart .o_almajal_price, .o_carousel_product_card .o_almajal_price`,
+// so the specificity stays exactly the same as a single host would give.
+// Sharing one rule block between the two hosts is the whole point: the badge
+// below carries its full chrome (background, border, radius, padding) and the
+// savings pill its own background, so a home page card and a /shop card are
+// the same declaration and cannot drift apart - there is no second, colour
+// only, badge rule anywhere.
+// `.js_main_product` is the Product Detail page: its price block
+// (`almajal_product_price_detail`) reuses the same `.o_almajal_price`
+// classes, so it shares this block verbatim and cannot drift from the
+// cards. The wishlist already reaches the block through `oe_product_cart`.
+.oe_product_cart,
+.o_carousel_product_card,
+.js_main_product {
+  .o_almajal_price {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  // ---- line 1 -------------------------------------------------------
+  // Order note: the card is RTL (Arabic), so "flow start" == physical right.
+  // The badge is therefore declared FIRST and absorbs the free space on its
+  // inline-end side, which pins it to the right edge and pushes the
+  // [price][original price] pair to the other end. In an LTR locale the whole
+  // row mirrors, which is the intended behaviour. When a product is not
+  // discounted the badge is absent and the price simply leads the row.
+  .o_almajal_price_row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    min-height: 1.5rem;
+  }
+
+  .o_almajal_price_badge {
+    order: 1;
+    margin-inline-end: auto;
+    flex: 0 0 auto;
+    padding: 2px 8px;
+    background-color: #fff;
+    border: 1px solid #e63946;
+    border-radius: 6px;
+    color: #d90429;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .o_almajal_price_now {
+    order: 2;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #d90429;
+    white-space: nowrap;
+  }
+
+  .o_almajal_price_was {
+    order: 3;
+    display: inline-block;
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: #8a8f98;
+    text-decoration: line-through;
+    white-space: nowrap;
+
+    small {
+      font-size: inherit;
+    }
+  }
+
+  // ---- line 2 -------------------------------------------------------
+  .o_almajal_price_meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    min-height: 1.5rem;
+  }
+
+  .o_almajal_price_tax {
+    font-size: 0.6875rem;
+    font-weight: 400;
+    color: #8a8f98;
+  }
+
+  .o_almajal_price_save {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background-color: rgba(43, 147, 72, 0.1);
+    color: #2b9348;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+
+    i {
+      font-size: 0.625rem;
+      line-height: 1;
+    }
+  }
+
+  .o_almajal_price_save_amt {
+    font-weight: 700;
+  }
+}
+
+// Very narrow phones: the badge would wrap onto its own line and leave the
+// savings pill half alone, so drop the currency-sized gap.
+@media (max-width: 380px) {
+  .oe_product_cart,
+  .o_carousel_product_card,
+  .js_main_product {
+    .o_almajal_price_row,
+    .o_almajal_price_meta {
+      gap: 3px 6px;
+    }
+
+    .o_almajal_price_now {
+      font-size: 1rem;
+    }
+  }
+}
+
+// ============================================================
+// Wishlist page (/shop/wishlist) cards
+// Layout-only rules: out-of-stock disables (Add to Cart / buttons)
+// are inherited and untouched.
+//  - description clamped to 3 lines (equal text zone across cards);
+//  - 16px internal padding on the card body;
+//  - price/actions row pinned to the bottom so grid cards align;
+//  - circular "heart"/remove button forced solid white + shadow.
+// ============================================================
+.o_wishlist_item {
+  .o_wsale_product_information {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .o_wsale_product_info_attributes_wrapper,
+  .o_wsale_product_information_text {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .oe_subdescription_wrapper {
+    flex-grow: 1;
+  }
+
+  // Strict 3-line clamp: line-height fixed so max-height is exactly
+  // 3 lines (1.35em * 3 = 4.05em) - no partially visible 4th line.
+  // min-height mirrors the max so every card keeps an equal text zone.
+  .oe_subdescription {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    line-height: 1.35em !important;
+    max-height: 4.05em !important;
+    min-height: 4.05em !important;
+  }
+
+  .o_wsale_product_sub {
+    margin-top: auto;
+  }
+
+  .o_wish_rm {
+    background-color: #ffffff !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Wishlist (heart) button: keep the original square/default box and position
+// (NO forced border-radius), but give it a SOLID, non-transparent white
+// background that holds in EVERY state - idle, hover, focus, active, already
+// added (`o_in_wishlist`) and disabled.
+// The core wishlist design draws the chip through `--btn-bg`, which it turns
+// translucent (`rgba(..., .5)`) or `transparent` on hover/active/disabled and
+// pairs with a `backdrop-filter` blur; overriding the flat background here (and
+// cancelling the blur) pins the chip white no matter the state.
+// ---------------------------------------------------------------------------
+.oe_product_cart .o_add_wishlist,
+.oe_product .o_add_wishlist,
+.o_list_product .o_add_wishlist,
+.o_wsale_product_btn .o_add_wishlist,
+.o_wishlist_item .o_add_wishlist,
+.o_add_wishlist.list_btn {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+  border: 1px solid #e5e7eb !important;
+  backdrop-filter: none !important;
+}
+
+// "Added to wishlist" (`o_in_wishlist`) and disabled states must stay a SOLID
+// white too: give every interactive/selected state its own flat background so
+// the translucent/transparent core styles can never win.
+.oe_product_cart .o_add_wishlist:is(:hover, :focus, :focus-visible, :active, .o_in_wishlist, .active, .o_add_wishlist_out, .disabled, [disabled]),
+.oe_product .o_add_wishlist:is(:hover, :focus, :active, .o_in_wishlist, .active, .o_add_wishlist_out, .disabled, [disabled]),
+.o_list_product .o_add_wishlist:is(:hover, :focus, :active, .o_in_wishlist, .active, .o_add_wishlist_out, .disabled, [disabled]),
+.o_wsale_product_btn .o_add_wishlist:is(:hover, :focus, :active, .o_in_wishlist, .active, .o_add_wishlist_out, .disabled, [disabled]),
+.o_wishlist_item .o_add_wishlist:is(:hover, :focus, :active, .o_in_wishlist, .active, .o_add_wishlist_out, .disabled, [disabled]),
+.o_add_wishlist.list_btn:is(:hover, :focus, :active, .o_in_wishlist, .active, .o_add_wishlist_out, .disabled, [disabled]) {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  opacity: 1 !important;
+}
+
+
+.oe_product_cart .o_wsale_product_btn .btn:where(.o_wsale_product_btn_primary),
+.o_almajal_category_contact {
+  --o-wsale-card-btn-submit-label-display: inline !important;
+  --o-wsale-card-btn-submit-aspect-ratio: auto !important;
+
+  .o_label {
+    display: inline-block !important;
+    font-size: 13px !important;
+  }
+
+  i {
+    font-size: 14px;
+  }
+}
+
+
+@media (max-width: 991.98px) {
+  .oe_product_cart .o_wsale_product_btn {
+    .o_wsale_product_btn_primary,
+    .o_almajal_category_contact {
+      padding-left: 8px !important;
+      padding-right: 8px !important;
+      margin-right: 0 !important;
+      margin-left: 0 !important;
+      width: 100% !important;
+      white-space: nowrap !important;
+    }
+  }
+}
+
+// =========================================================================
+// Product Cart Buttons: Label Overflow & Tablet/Mobile Responsiveness
+// =========================================================================
+.oe_product_cart .o_wsale_product_btn {
+  .o_almajal_add_cart_btn,
+  .o_wsale_product_btn_primary,
+  .o_almajal_category_contact,
+  .btn:where(.o_wsale_product_btn_primary) {
+
+    .o_label {
+      overflow: visible !important;
+      text-overflow: clip !important;
+      line-height: 1.3 !important;
+      display: inline-block !important;
+      padding-bottom: 2px;
+    }
+  }
+
+  @media (max-width: 991.98px) {
+    .o_almajal_add_cart_btn,
+    .o_wsale_product_btn_primary,
+    .o_almajal_category_contact,
+    .btn:where(.o_wsale_product_btn_primary) {
+      padding-left: 4px !important;
+      padding-right: 4px !important;
+      width: 100% !important;
+
+      .o_label {
+        font-size: 10.5px !important;
+        white-space: normal !important;
+        text-align: center !important;
+      }
+
+      i {
+        font-size: 12px !important;
+        margin-left: 2px !important;
+      }
+    }
+  }
+}

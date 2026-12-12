@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_website_form_inherit_home_slider" model="ir.ui.view">
+        <field name="name">website.form.inherit.home.slider</field>
+        <field name="model">website</field>
+        <field name="inherit_id" ref="website.view_website_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='domain']" position="after">
+                <field name="is_almajal_theme_active" invisible="1"/>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page string="Home Sliders" 
+                      name="page_home_sliders" 
+                      invisible="not is_almajal_theme_active">
+                    <field name="slider_ids" context="{'default_website_id': id}">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="image_ar" widget="image" class="oe_avatar" string="Arabic Image" options="{'preview_image': 'image_ar'}"/>
+                            <field name="image_en" widget="image" class="oe_avatar" string="English Image" options="{'preview_image': 'image_en'}"/>
+                            <field name="name"/>
+                            <field name="url"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

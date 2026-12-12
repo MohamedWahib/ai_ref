@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree / List View قياسية وخالية من الأخطاء -->
+    <record id="view_home_slider_tree" model="ir.ui.view">
+        <field name="name">home.slider.list</field>
+        <field name="model">home.slider</field>
+        <field name="arch" type="xml">
+            <list string="Home Sliders">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="url"/>
+                <field name="website_id" groups="website.group_multi_website"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_home_slider_form" model="ir.ui.view">
+        <field name="name">home.slider.form</field>
+        <field name="model">home.slider</field>
+        <field name="arch" type="xml">
+            <form string="Home Slider">
+                <sheet>
+
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Slide Name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Details">
+                            <field name="url" placeholder="e.g. /shop"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group string="Visibility">
+                            <field name="website_id" groups="website.group_multi_website"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <group string="Images">
+                        <group>
+                            <field name="image_ar" widget="image" class="oe_avatar" string="Arabic Banner"/>
+                            <field name="image_en" widget="image" class="oe_avatar" string="English Banner"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_home_slider" model="ir.actions.act_window">
+        <field name="name">Home Sliders</field>
+        <field name="res_model">home.slider</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem id="menu_home_slider_site"
+              name="Home Sliders"
+              action="action_home_slider"
+              parent="website.menu_site"
+              sequence="20"/>
+</odoo>

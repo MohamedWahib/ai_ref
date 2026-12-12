@@ -1,0 +1,441 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ===================================================================
+         Theme: AlMajal AlMaktabi - AlMajal Group Page
+         =================================================================== -->
+
+    <template id="almajal_group_view" name="AlMajal Group - AlMajal AlMaktabi">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure_page" style="background: #EBF6FF1A;">
+
+                <!-- ===============================================
+                     Section 1: Hero Banner
+                     =============================================== -->
+                <section class="s_ag_hero">
+                    <div class="">
+                        <div class="s_ag_hero_logo_wrapper bg-white m-4 text-center py-5">
+                            <div class="mb-3">
+                                <h1 class="h5  fw-bold mb-1">
+                                    AlMajal AlMaktabi is a Trusted Member of AlMajal Group
+                                </h1>
+                                <p class=" mb-0 small">
+                                    Delivering specialized solutions as part of a powerful, multi-division business ecosystem.
+                                </p>
+                            </div>
+                            <img src="/theme_almajal_almaktabi/static/src/img/almajal_group/hero_logo.webp"
+                                 alt="AlMajal Group - One Partner.. Real Impact"
+                                 class="img-fluid s_ag_hero_logo"
+                                 loading="lazy" />
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===============================================
+                     Section 2:     AlMajal Group at a Glance
+                     =============================================== -->
+                <section class="s_ag_glance py-4 py-lg-5">
+                    <div class="container">
+                        <div class="row align-items-start">
+                            <!-- Left Column: Text -->
+                            <div class="col-lg-6 mb-4 mb-lg-0">
+                                <h2 class="fw-bold h3 mb-3">AlMajal Group at a Glance</h2>
+                                <p>
+                                    AlMajal Group is a diversified technology and business
+                                    solutions group established in 2016 in Saudi Arabia. Over the
+                                    years, we have grown into a parent company overseeing
+                                    specialized subsidiaries that deliver integrated, high-quality
+                                    solutions across technology infrastructure, ERP systems,
+                                    cybersecurity, office equipment, digital innovation, and
+                                    workspace enhancement.
+                                </p>
+                                <p>
+                                    We empower organizations of all sizes to operate efficiently,
+                                    innovate confidently, and achieve sustainable growth in a
+                                    rapidly evolving digital era. Strong Presence across Saudi
+                                    Arabia and expanding regionally.
+                                </p>
+                            </div>
+                            <!-- Right Column: Stats Grid -->
+                            <div class="col-lg-5 offset-lg-1">
+                                <div class="row g-3">
+                                    <div class="col-6">
+                                        <div class="s_ag_stat_card">
+                                            <span class="s_ag_stat_number">+500</span>
+                                            <span class="s_ag_stat_label">Clients served across various sectors</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="s_ag_stat_card">
+                                            <span class="s_ag_stat_number">+5</span>
+                                            <span class="s_ag_stat_label">Specialized companies under one ecosystem</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="s_ag_stat_card">
+                                            <span class="s_ag_stat_number">+8</span>
+                                            <span class="s_ag_stat_label">Years of continuous growth in Saudi Arabia</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="s_ag_stat_card">
+                                            <span class="s_ag_stat_number">+50</span>
+                                            <span class="s_ag_stat_label">Major projects delivered annually</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===============================================
+                     Section 3: Meet Our Sister Companies
+                     =============================================== -->
+                <section class="s_ag_sisters py-4 py-lg-5">
+                    <div class="container">
+                        <h2 class="text-center fw-bold h3 mb-2">Meet Our Sister Companies</h2>
+                        <p class="text-center text-muted mb-4">
+                            A unified ecosystem built on specialization, expertise, and innovation
+                        </p>
+                        <div class="row g-4">
+                            <!-- BarqTech img -->
+                            <div class="col-lg-3 col-md-6">
+                                <div class="s_ag_sister_card text-center">
+                                    <div class="s_ag_sister_logo_wrap mb-3">
+                                        <img src="/theme_almajal_almaktabi/static/src/img/almajal_group/logo_barqtech.webp"
+                                             alt="BarqTech Digital" class="s_ag_sister_logo" loading="lazy" />
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- AlMajal Tech text -->
+                            <div class="col-lg-3 col-md-6">
+                                <div class="s_ag_sister_card text-center">
+                                    <h6 class="fw-bold mb-2">AlMajal Tech</h6>
+                                    <p class="small text-muted mb-3">
+                                        Certified Odoo partner delivering ERP systems, digital transformation services, and customized business applications.
+                                    </p>
+                                    <a href="tech.almajal.sa" class="s_ag_sister_link">Visit Website</a>
+                                </div>
+                            </div>
+                            <!-- AlMajal Cybersecurity img -->
+                            <div class="col-lg-3 col-md-6">
+                                <div class="s_ag_sister_card text-center">
+                                    <div class="s_ag_sister_logo_wrap mb-3">
+                                        <img src="/theme_almajal_almaktabi/static/src/img/almajal_group/logo_almajal_cyber.webp"
+                                             alt="AlMajal Cybersecurity" class="s_ag_sister_logo" loading="lazy" />
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Triangle text -->
+                            <div class="col-lg-3 col-md-6">
+                                <div class="s_ag_sister_card text-center">
+                                    <h6 class="fw-bold mb-2">Triangle</h6>
+                                    <p class="small text-muted mb-3">
+                                        Modern and ergonomic office furniture
+                                        solutions designed to improve productivity,
+                                        comfort, and workspace efficiency.
+                                    </p>
+                                    <a href="https://trianglemg.com" class="s_ag_sister_link">Visit Website</a>
+                                </div>
+                            </div>
+                            <!-- BarqTech text -->
+                            <div class="col-lg-3 col-md-6">
+                                <div class="s_ag_sister_card text-center">
+                                    <h6 class="fw-bold mb-2">BarqTech</h6>
+                                    <p class="small text-muted mb-3">
+                                        BarqTech delivers smart digital solutions, including drive thru systems,
+                                        digital signage, and networking,
+                                        to enhance operational efficiency and customer experience.
+                                    </p>
+                                    <a href="https://barqtechnology.com" class="s_ag_sister_link">Visit Website</a>
+                                </div>
+                            </div>
+                            <!-- AlMajal Tech img -->
+                            <div class="col-lg-3 col-md-6">
+                                <div class="s_ag_sister_card s_ag_sister_card_shifted text-center">
+                                    <div class="s_ag_sister_logo_wrap mb-3">
+                                        <img src="/theme_almajal_almaktabi/static/src/img/almajal_group/logo_almajal_tech.webp"
+                                             alt="AlMajal Tech" class="s_ag_sister_logo" loading="lazy" />
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- AlMajal Cybersecurity text -->
+                            <div class="col-lg-3 col-md-6">
+                                <div class="s_ag_sister_card text-center">
+                                    <h6 class="fw-bold mb-2">AlMajal Cybersecurity</h6>
+                                    <p class="small text-muted mb-3">
+                                        Specialized in cybersecurity consulting,
+                                        managed security services, compliance,
+                                        and cyber defense for enterprises
+                                        and government entities.
+                                    </p>
+                                    <a href="cyber.almajal.sa" class="s_ag_sister_link">Visit Website</a>
+                                </div>
+                            </div>
+                            <!-- Triangle img -->
+                            <div class="col-lg-3 col-md-6">
+                                <div class="s_ag_sister_card s_ag_sister_card_shifted text-center">
+                                    <div class="s_ag_sister_logo_wrap mb-3">
+                                        <img src="/theme_almajal_almaktabi/static/src/img/almajal_group/logo_triangle.webp"
+                                             alt="Triangle Creative Workspace" class="s_ag_sister_logo" loading="lazy" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===============================================
+                     Section 4: Integrated Solutions by Industry
+                     =============================================== -->
+                <section class="s_ag_solutions py-4 py-lg-5">
+                    <div class="container">
+                        <h2 class="text-center fw-bold h3 mb-2">Integrated Solutions by Industry</h2>
+                        <p class="text-center text-muted mb-4">
+                            A unified ecosystem built on specialization, expertise, and innovation
+                        </p>
+                        <div class="row g-3">
+                            <!-- Row 1 -->
+                            <div class="col-lg-4 col-md-6">
+                                <div class="s_ag_solution_card">
+                                    <img src="/theme_almajal_almaktabi/static/src/img/almajal_group/solutions_restaurants_retail.webp"
+                                         alt="Digital Solutions for Restaurants &amp; Retail"
+                                         class="s_ag_solution_img" loading="lazy" />
+                                    <div class="p-2 m-2 rounded-2 s_ag_solution_overlay text-center text-center">
+                                        <span>Digital Solutions for Restaurants &amp; Retail</span>
+                                        <p class="s_ag_solution_industries small mb-0 mt-2">
+                                            Industries Supported: Restaurants &amp; QSRs . Retail &amp; Commercial . SMEs &amp; Startups
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="s_ag_solution_card">
+                                    <img src="/theme_almajal_almaktabi/static/src/img/almajal_group/solutions_office_furniture.webp"
+                                         alt="Modern Office Furniture &amp; Workspace Design"
+                                         class="s_ag_solution_img" loading="lazy" />
+                                    <div class="p-2 m-2 rounded-3 s_ag_solution_overlay text-center text-center">
+                                        <span>Modern Office Furniture &amp; Workspace Design</span>
+                                        <p class="s_ag_solution_industries small mb-0 mt-2">
+                                            Industries Supported: Corporate &amp; Enterprises . Government &amp; Semi Government . Financial &amp; Professional Services . SMEs &amp; Startups
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="s_ag_solution_card">
+                                    <img src="/theme_almajal_almaktabi/static/src/img/almajal_group/solutions_erp.webp"
+                                         alt="ERP &amp; Business Applications"
+                                         class="s_ag_solution_img" loading="lazy" />
+                                    <div class="p-2 m-2 rounded-3 s_ag_solution_overlay text-center text-center">
+                                        <span>ERP &amp; Business Applications</span>
+                                        <p class="s_ag_solution_industries small mb-0 mt-2">
+                                            Industries Supported: Corporate &amp; Enterprises . SMEs &amp; Startups . Retail &amp; Commercial . Industrial &amp; Manufacturing . Financial &amp; Professional Services
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Row 2 -->
+                            <div class="col-lg-4 col-md-6">
+                                <div class="s_ag_solution_card">
+                                    <img src="/theme_almajal_almaktabi/static/src/img/almajal_group/solutions_display_communication.webp"
+                                         alt="Display &amp; Communication Systems"
+                                         class="s_ag_solution_img" loading="lazy" />
+                                    <div class="p-2 m-2 rounded-3 s_ag_solution_overlay text-center text-center">
+                                        <span>Display &amp; Communication Systems</span>
+                                        <p class="s_ag_solution_industries small mb-0 mt-2">
+                                            Industries Supported: Corporate &amp; Enterprises . Retail &amp; Commercial Restaurants &amp; QSRs . Schools &amp; Educational Institutions . Government &amp; Semi Government
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="s_ag_solution_card">
+                                    <img src="/theme_almajal_almaktabi/static/src/img/almajal_group/solutions_managed_services.webp"
+                                         alt="Managed Services &amp; After Sales Support"
+                                         class="s_ag_solution_img" loading="lazy" />
+                                    <div class="p-2 m-2 rounded-3 s_ag_solution_overlay text-center text-center">
+                                        <span>Managed Services &amp; After Sales Support</span>
+                                        <p class="s_ag_solution_industries small mb-0 mt-2">
+                                            Industries Supported: All Industries Supported by AlMajal Group
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="s_ag_solution_card">
+                                    <img src="/theme_almajal_almaktabi/static/src/img/almajal_group/solutions_cybersecurity.webp"
+                                         alt="Cybersecurity &amp; Compliance"
+                                         class="s_ag_solution_img" loading="lazy" />
+                                    <div class="p-2 m-2 rounded-3 s_ag_solution_overlay text-center text-center">
+                                        <span>Cybersecurity &amp; Compliance</span>
+                                        <p class="s_ag_solution_industries small mb-0 mt-2">
+                                            Industries Supported: Government &amp; Semi Government . Corporate &amp; Enterprises . Financial &amp; Professional Services . Healthcare &amp; Medical Facilities . Industrial &amp; Manufacturing
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Row 3 -->
+                            <div class="col-lg-4 col-md-6">
+                                <div class="s_ag_solution_card">
+                                    <img src="/theme_almajal_almaktabi/static/src/img/almajal_group/solutions_it_infrastructure.webp"
+                                         alt="IT Infrastructure &amp; Data Center Solutions"
+                                         class="s_ag_solution_img" loading="lazy" />
+                                    <div class="p-2 m-2 rounded-3 s_ag_solution_overlay text-center text-center">
+                                        <span>IT Infrastructure &amp; Data Center Solutions</span>
+                                        <p class="s_ag_solution_industries small mb-0 mt-2">
+                                            Industries Supported: Corporate &amp; Enterprises . Government &amp; Semi-Government . Healthcare &amp; Medical Facilities . Industrial &amp; Manufacturing . Financial &amp; Professional Services
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="s_ag_solution_card">
+                                    <img src="/theme_almajal_almaktabi/static/src/img/almajal_group/solutions_office_technology.webp"
+                                         alt="Office Technology &amp; Hardware"
+                                         class="s_ag_solution_img" loading="lazy" />
+                                    <div class="p-2 m-2 rounded-3 s_ag_solution_overlay text-center text-center">
+                                        <span>Office Technology &amp; Hardware</span>
+                                        <p class="s_ag_solution_industries small mb-0 mt-2">
+                                            Industries Supported: Corporate &amp; Enterprises . SMEs &amp; Startups . Government &amp; Semi Government . Schools &amp; Educational Institutions . Healthcare &amp; Medical Facilities
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="s_ag_solution_card">
+                                    <img src="/theme_almajal_almaktabi/static/src/img/almajal_group/solutions_low_current_elv.webp"
+                                         alt="Low Current &amp; ELV Systems"
+                                         class="s_ag_solution_img" loading="lazy" />
+                                    <div class="p-2 m-2 rounded-3 s_ag_solution_overlay text-center text-center">
+                                        <span>Low Current &amp; ELV Systems</span>
+                                        <p class="s_ag_solution_industries small mb-0 mt-2">
+                                            Industries Supported: Corporate &amp; Enterprises . Retail &amp; Commercial . Restaurants &amp; QSRs . Schools &amp; Educational Institutions . Healthcare &amp; Medical Facilities
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===============================================
+                     Section 5: Key Features & Benefits
+                     =============================================== -->
+                <section class="s_ag_features py-4 py-lg-5 ">
+                    <div class="container">
+                        <h2 class="fw-bold h3 mb-2">Key Features &amp; Benefits</h2>
+                        <p class="text-muted mb-4">
+                            Smarter features that save time, reduce costs, and maximize impact.
+                        </p>
+                        <div class="row align-items-center">
+                            <!-- Left Column: Illustration -->
+                            <div class="col-lg-5 mb-4 mb-lg-0">
+                                <div class="rounded-3 overflow-hidden">
+                                    <img src="/theme_almajal_almaktabi/static/src/img/almajal_group/features_illustration.webp"
+                                         alt="Key Features and Benefits"
+                                         class="img-fluid w-100"
+                                         loading="lazy" />
+                                </div>
+                            </div>
+                            <!-- Right Column: Feature List -->
+                            <div class="col-lg-7">
+                                <div class="s_ag_feature_item bg-white d-flex align-items-start mb-3">
+                                    <div>
+                                        <h6 class="fw-bold mb-1">Flexible &amp; Scalable Services</h6>
+                                        <p class="small text-muted mb-0">
+                                            Tailored to meet the needs of every business size
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="s_ag_feature_item bg-white d-flex align-items-start mb-3">
+
+                                    <div>
+                                        <h6 class="fw-bold mb-1">High Quality Standards</h6>
+                                        <p class="small text-muted mb-0">
+                                            Excellence, reliability, and long-term performance
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="s_ag_feature_item bg-white d-flex align-items-start mb-3">
+
+                                    <div>
+                                        <h6 class="fw-bold mb-1">Integrated Ecosystem</h6>
+                                        <p class="small text-muted mb-0">
+                                            Multiple specialized companies under one trusted group
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="s_ag_feature_item bg-white d-flex align-items-start mb-3">
+
+                                    <div>
+                                        <h6 class="fw-bold mb-1">Competitive Value</h6>
+                                        <p class="small text-muted mb-0">
+                                            Quality driven services at transparent, competitive pricing
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="s_ag_feature_item bg-white d-flex align-items-start mb-3">
+
+                                    <div>
+                                        <h6 class="fw-bold mb-1">End-to-End Solutions</h6>
+                                        <p class="small text-muted mb-0">
+                                            From infrastructure to cybersecurity to digital transformation
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="s_ag_feature_item bg-white d-flex align-items-start mb-3">
+
+                                    <div>
+                                        <h6 class="fw-bold mb-1">Strong After Sales Support</h6>
+                                        <p class="small text-muted mb-0">
+                                            Maintenance contracts, on ground teams, and 24/7 availability
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="s_ag_feature_item bg-white d-flex align-items-start">
+
+                                    <div>
+                                        <h6 class="fw-bold mb-1">Expert Teams</h6>
+                                        <p class="small text-muted mb-0">
+                                            Highly skilled professionals across all technology and business disciplines
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===============================================
+                     Section 6: CTA Banner
+                     =============================================== -->
+                <section class="s_ag_cta py-5">
+                    <div class=""></div>
+                    <div class="container">
+                        <div class="text-center">
+                            <div class="s_ag_cta_bg py-4 rounded-3 text-wight">
+                                <h2 class="fw-bold h3 mb-3">Ready to Grow with AlMajal Group?</h2>
+                                <p class="mx-auto fs-5 mb-4" style="max-width: 725px;">
+                                    Elevate your business with integrated, end to end solutions from a one
+                                    trusted provider that covers technology, cybersecurity, digital
+                                    transformation, and modern workplace innovation.
+                                </p>
+                                <a href="/contactus" class="btn btn-light px-4 py-2">Contact Us</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </t>
+    </template>
+
+    <!-- Register as a theme website page -->
+    <record id="page_almajal_group" model="theme.website.page">
+        <field name="view_id" ref="almajal_group_view" />
+        <field name="is_published" eval="True" />
+        <field name="url">/almajal-group</field>
+    </record>
+
+</odoo>

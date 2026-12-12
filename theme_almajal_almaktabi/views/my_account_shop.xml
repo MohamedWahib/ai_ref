@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ============================================================ -->
+        <!-- 1. Cart Lines Custom Layout -->
+        <!-- ============================================================ -->
+        <template id="custom_cart_lines_inherit" inherit_id="website_sale.cart_lines" name="Cart Lines - Custom Layout">
+            <!--  ── 1) Lines wrapper: namespace hook + modern breathing room ──  -->
+            <xpath expr="//div[@id='cart_products']" position="attributes">
+                <attribute name="class" separator=" " add="o_xcart gap-3 gap-md-4"/>
+            </xpath>
+            <!--  ── 2) Each line becomes a floating "card" ────────────────────  -->
+            <xpath expr="//div[@id='cart_products']//div[contains(concat(' ', normalize-space(@class), ' '), ' o_cart_product ')]" position="attributes">
+                <attribute name="class" remove="pb-4" separator=" " add="o_xcart_card align-items-md-center"/>
+            </xpath>
+            <!--  ── 3) Image wrapper hook (sized from SCSS, responsive) ───────  -->
+            <xpath expr="//div[hasclass('o_cart_product_image')]" position="attributes">
+                <attribute name="class" separator=" " add="o_xcart_image"/>
+            </xpath>
+            <!--  ── 4) New sizing classes on the dynamic image widget ─────────  -->
+            <xpath expr="//div[@t-field='line.product_id.image_128']" position="attributes">
+                <attribute name="t-options">{'widget': 'image', 'qweb_img_responsive': False,
+                                             'class': 'o_xcart_img', }</attribute>
+            </xpath>
+            <!--  ── 5) Same treatment for the fallback raw img
+                    (unsellable lines) ────────────────────────────────────  -->
+            <xpath expr="//div[hasclass('o_cart_product_image')]//img" position="attributes">
+                <attribute name="class">img o_xcart_img</attribute>
+            </xpath>
+            <!--  ── 6) Product name hook ──────────────────────────────────────  -->
+            <xpath expr="//h6[@t-out='line._get_line_header()']" position="attributes">
+                <attribute name="class" separator=" " add="o_xcart_title fw-bold"/>
+            </xpath>
+            <!--  ── 7) Desktop "Remove": mute text-link → modern pill button
+                    with icon (keeps .js_delete_product for the JS event) ──  -->
+            <xpath expr="//div[@id='cart_products']//a[hasclass('js_delete_product')]" position="replace">
+                <a href="#" class="js_delete_product o_xcart_remove small fw-semibold text-decoration-none"
+                   aria-label="Remove from cart" title="Remove from cart">
+                    <i class="fa fa-trash-o me-1" aria-hidden="true"/>
+                    <span>Remove</span>
+                </a>
+            </xpath>
+            <!--  ── 8) Mobile trash: plain link → circular ghost button,
+                    and swap legacy `fa-trash-o` for the solid modern icon ──  -->
+            <xpath expr="//div[@id='cart_products']//button[hasclass('js_delete_product')]" position="attributes">
+                <attribute name="remove">btn-link</attribute>
+                <attribute name="class" separator=" " add="o_xcart_remove_icon"/>
+            </xpath>
+            <xpath expr="//div[@id='cart_products']//button[hasclass('js_delete_product')]/i[hasclass('fa-trash-o')]"
+                   position="replace">
+                <i class="fa fa-fw fa-trash" aria-hidden="true"/>
+            </xpath>
+            <!--  ── 9) Styling hooks on both action bars ──────────────────────  -->
+            <xpath expr="//div[@name='o_wsale_cart_line_button_container']" position="attributes">
+                <attribute name="class" separator=" " add="o_xcart_actions"/>
+            </xpath>
+            <xpath expr="//div[@name='o_wsale_cart_line_button_container_mobile']" position="attributes">
+                <attribute name="class" separator=" " add="o_xcart_mobile_bar align-items-center"/>
+            </xpath>
+            <!-- 6. Product name row: long titles still have to wrap -->
+            <xpath expr="//div[hasclass('d-flex')][hasclass('justify-content-between')]" position="attributes">
+                <attribute name="class" add="flex-wrap" separator=" "/>
+            </xpath>
+            <!-- 7. Desktop price / quantity column: lay the two out side by side.
+                    Core ships `<div t-if="not is_combo" class="d-none d-md-block">`, which
+                    stacks the price (website_sale.cart_lines_price) on top of the quantity
+                    stepper (website_sale.cart_lines_quantity). It is turned into a flex
+                    ROW here so price and quantity share one baseline from the very first
+                    server-rendered paint. The classes live in the QWeb (not in JS) so the
+                    layout is already correct before any JS runs and stays correct after
+                    every `website_sale.cart_lines` AJAX re-render triggered by
+                    website_sale_utils.js. -->
+            <xpath expr="//div[@t-if='not is_combo'][hasclass('d-md-block')]" position="attributes">
+                <attribute name="class" remove="d-md-block" add="d-md-flex flex-nowrap align-items-center justify-content-between gap-3 gap-md-4" separator=" "/>
+            </xpath>
+            <!-- The quantity block only ever shows at md and up, and its `mt-2` was there
+                    to separate it from the stacked price. In a flex row the gap does that
+                    job, so the top margin would only push the stepper out of alignment. -->
+            <xpath expr="//div[@t-if='not is_combo']/div[hasclass('mt-2')]" position="attributes">
+                <attribute name="class" remove="mt-2" separator=" "/>
+            </xpath>
+        </template>
+        <!-- ============================================================ -->
+        <!-- 2. Cart Lines Quantity - Separate inherit -->
+        <!-- ============================================================ -->
+        <template id="custom_cart_lines_quantity" inherit_id="website_sale.cart_lines_quantity"
+                  name="Cart Lines Quantity - Custom">
+            <xpath expr="//div[contains(@t-attf-class, 'css_quantity')]" position="attributes">
+                <attribute name="t-attf-class" add="mx-2" separator=" "/>
+            </xpath>
+        </template>
+
+        <!-- ============================================================ -->
+        <!-- 3. Cart Lines Price - Separate inherit -->
+        <!-- ============================================================ -->
+        <template id="custom_cart_lines_price" inherit_id="website_sale.cart_lines_price"
+                  name="Cart Lines Price - Original Price + Discount Badge">
+            <!-- Price column alignment.
+                 Core ships `d-flex flex-column flex-md-row align-items-end
+                 align-items-md-start justify-content-md-end mb-1`:
+                   * `flex-column` (base) stacks the struck price, the badge and the
+                     charged price vertically below md, which is the cramped/overlapping
+                     look on phone and small tablet widths;
+                   * `flex-md-row` + `align-items-md-start` turns them into a row from md
+                     up but pins every item to the top of the line.
+                 The conflicting alignment utilities are removed rather than overridden so
+                 the result does not depend on Bootstrap's utility order, and `flex-row` +
+                 `flex-wrap` + `gap-2` keep the block horizontal at every breakpoint: the
+                 `o_xcart_price_delta` group never breaks apart, and only the charged price
+                 drops to a second line when the card is genuinely too narrow. -->
+            <xpath expr="//h6[@name='website_sale_cart_line_price']" position="attributes">
+                <attribute name="class" remove="flex-column flex-md-row align-items-end align-items-md-start justify-content-md-end align-items-center flex-wrap mb-0 mb-1" add="o_xcart_price flex-row flex-wrap align-items-center justify-content-end gap-2 mb-0" separator=" "/>
+            </xpath>
+            <!--
+                =====================================================================
+                Original price + discount badge  (DISPLAY ONLY)
+                =====================================================================
+                Core only strikes a price through when the *sale order line* carries a
+                manual `discount` (sale_order_line._should_show_strikethrough_price),
+                and it strikes through the CURRENT displayed price. A reduction that
+                comes from the pricelist / product comparison price therefore shows
+                nothing at all in the cart, even though /shop and the product page both
+                display it.
+
+                The two price sources used here are exactly the ones the shop grid and
+                the product page already use (product_template._get_sales_prices ->
+                template_price_vals['base_price']):
+                  * `has_discounted_price` -> `list_price`  : pricelist percentage
+                    rule in effect; `_get_additionnal_combination_info` taxes both
+                    `price` and `list_price` the same way.
+                  * `compare_list_price`                     : the "Compare List Price"
+                    product field, deliberately NOT tax-adjusted by core because it is
+                    "meant to be a strict value displayed as is".
+                Both are therefore directly comparable with
+                `line._get_displayed_unit_price()`, which is the tax-adjusted unit
+                price actually rendered next to them.
+
+                Nothing here writes: price_unit, discount, price_subtotal, price_total
+                or any order total is read or modified. It is purely extra markup.
+                =====================================================================
+            -->
+            <xpath expr="//del[@t-if='line._should_show_strikethrough_price()']" position="replace">
+                <!-- Baseline actually displayed for this line (tax-adjusted unit price). -->
+                <t t-set="cart_unit_now" t-value="line._get_displayed_unit_price()"/>
+                <!-- Pricelist / comparison price of the product, request aware. -->
+                <t t-set="cart_info" t-value="line.product_id._get_combination_info_variant()"/>
+                <t t-set="cart_unit_was" t-value="0.0"/>
+
+                <t t-if="line._should_show_strikethrough_price()">
+                    <!-- Keep core's manual-discount behaviour untouched: it strikes the
+                         current displayed price, and no percentage is derived from it. -->
+                    <t t-set="cart_unit_was" t-value="cart_unit_now"/>
+                </t>
+                <t t-elif="cart_info.get('has_discounted_price')">
+                    <t t-set="cart_unit_was" t-value="cart_info['list_price']"/>
+                </t>
+                <t t-elif="cart_info.get('compare_list_price')">
+                    <t t-set="cart_unit_was" t-value="cart_info['compare_list_price']"/>
+                </t>
+
+                <!-- Only advertise a discount when the original price is genuinely higher. -->
+                <t t-set="cart_show_badge"
+                   t-value="line._is_sellable() and not line._should_show_strikethrough_price() and bool(cart_unit_now) and bool(cart_unit_was) and cart_unit_was &gt; cart_unit_now"/>
+                <t t-set="cart_show_del"
+                   t-value="cart_show_badge or line._should_show_strikethrough_price()"/>
+
+                <!-- The struck price and the badge travel together as one atomic inline
+                     group: they stay on a single line at every viewport width, so they can
+                     never stack on top of each other or collide with the quantity stepper.
+                     Only the charged price (rendered by core right after this block) is
+                     allowed to wrap onto its own right-aligned line when space is short. -->
+                <span t-if="cart_show_del or cart_show_badge"
+                      class="o_xcart_price_delta d-inline-flex align-items-center gap-2 me-md-3"
+                >
+                <del t-if="cart_show_del"
+                     class="o_xcart_price_was text-muted text-nowrap opacity-50"
+                     t-out="cart_unit_was * line.product_uom_qty"
+                     t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"
+                />
+                <span t-if="cart_show_badge"
+                      class="o_xcart_price_badge"
+                      role="presentation"
+                      aria-label="Discount"
+                      t-out="'-{}%'.format(max(1, min(99, int(round(100.0 * (cart_unit_was - cart_unit_now) / cart_unit_was)))))"
+                />
+                </span>
+            </xpath>
+        </template>
+
+        <!-- ============================================================ -->
+        <!-- 4. Cart Total - Order Summary Heading -->
+        <!-- ============================================================ -->
+        <template id="custom_cart_total_inherit" inherit_id="website_sale.total"
+                  name="Cart Total - Add Order Summary Heading">
+            <!-- تأكد من استخدام @name وليس @id -->
+            <xpath expr="//tr[@name='o_order_total_untaxed']" position="before">
+                <tr>
+                    <td colspan="3" class="border-0 ps-0 pt-0">
+                        <h4 class="mb-0">Order Summary</h4>
+                        <hr class="dotted-hr"/>
+                    </td>
+                </tr>
+            </xpath>
+        </template>
+
+        <!-- ============================================================ -->
+        <!-- 5. Coupon - Remove Default Position -->
+        <!-- ============================================================ -->
+        <template id="coupon_after_order_summary" inherit_id="website_sale.reduction_code"
+                  name="Coupon - Remove Default">
+            <xpath expr="//tr[td//div[hasclass('coupon_form')]]" position="replace"/>
+        </template>
+
+        <!-- ============================================================ -->
+        <!-- 6. Coupon - Insert After Order Summary -->
+        <!-- ============================================================ -->
+        <template id="coupon_after_order_summary_insert" inherit_id="website_sale.total" priority="25"
+                  name="Coupon - Insert">
+            <xpath expr="//tr[@name='o_order_total_untaxed']" position="before">
+                <tr t-if="not hide_promotions">
+                    <td colspan="3" class="border-0 p-0">
+                        <span>
+                            <t t-set="force_coupon" t-value="website_sale_order.pricelist_id.code"/>
+                            <div t-if="not force_coupon" class="coupon_form">
+                                <t t-call="website_sale.coupon_form"/>
+                            </div>
+                        </span>
+                    </td>
+                </tr>
+            </xpath>
+        </template>
+
+        <!-- ============================================================ -->
+        <!-- 7. Navigation Buttons - Remove "or" and Continue shopping -->
+        <!-- ============================================================ -->
+        <template id="custom_navigation_buttons_inherit" inherit_id="website_sale.navigation_buttons"
+                  name="Navigation Buttons - Remove or and Continue shopping">
+
+            <xpath expr="//div[hasclass('opacity-75')]" position="replace"/>
+
+            <xpath expr="//a[hasclass('text-center')]" position="replace"/>
+        </template>
+
+        <!-- ============================================================ -->
+        <!-- 8. Suggested Products - Hide Original -->
+        <!-- ============================================================ -->
+        <template id="custom_suggested_products_inherit" inherit_id="website_sale.suggested_products_list"
+                  name="Suggested Products - Hide Original">
+            <xpath expr="//h5[@t-if='suggested_products']" position="replace"/>
+            <xpath expr="//div[@id='suggested_products']" position="replace"/>
+        </template>
+
+        <!-- ============================================================ -->
+        <!-- 9. Suggested Products - Full Width Carousel -->
+        <!-- ============================================================ -->
+        <template id="custom_suggested_products_carousel" inherit_id="website_sale.cart"
+                  name="Suggested Products - Full Width Carousel">
+            <xpath expr="//div[hasclass('oe_structure')][@id='oe_structure_website_sale_cart_1']" position="after">
+                <div t-if="suggested_products" class="col-12 mt-4 o_suggested_section">
+                    <h5 class="mb-3 d-flex justify-content-center fw-bold">You may be interested in…</h5>
+                    <div class="o_suggested_carousel d-flex gap-3 mb-4 overflow-auto pb-2">
+                        <div t-foreach="suggested_products" t-as="product"
+                             class="o_suggested_card flex-shrink-0 bg-white rounded-3 overflow-hidden border"
+                             style="min-width: 250px; max-width: 250px;"
+                             t-att-data-publish="product.website_published and 'on' or 'off'">
+                            <div class="o_suggested_card_img position-relative">
+                                <a t-att-href="product.website_url" class="d-block">
+                                    <span t-field="product.image_256"
+                                          t-options="{'widget': 'image', 'qweb_img_responsive': False, 'class': 'bg-white w-100 h-100 o_suggested_product_img'}"/>
+                                </a>
+                                <button type="button"
+                                        class="o_add_wishlist btn btn-sm btn-light o_suggested_wish_btn position-absolute top-0 end-0 m-2"
+                                        title="Add to Wishlist"
+                                        t-att-data-product-template-id="product.product_tmpl_id.id"
+                                        t-att-data-product-product-id="product.id" data-action="o_wishlist">
+                                    <i class="bi bi-heart"/>
+                                </button>
+                            </div>
+                            <div class="o_suggested_card_body p-3 d-flex flex-column flex-grow-1">
+                                <a t-att-href="product.website_url" class="text-decoration-none text-dark">
+                                    <h6 class="o_suggested_card_title mb-1 text-truncate"
+                                        t-out="product.with_context(display_default_code=False).display_name"/>
+                                </a>
+                                <div class="d-flex align-items-center gap-2 mt-auto">
+                                    <t t-set="combination_info" t-value="product._get_combination_info_variant()"/>
+                                    <del t-if="combination_info['has_discounted_price']" class="text-muted small"
+                                         t-esc="combination_info['list_price']"
+                                         t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                                    <span class="fw-bold" t-esc="combination_info['price']"
+                                          t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                                </div>
+                                <div class="mt-2">
+                                    <a t-if="product._website_show_quick_add()" role="button"
+                                       class="js_add_suggested_products btn btn-sm btn-primary w-100">
+                                        Add to cart
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </template>
+
+        <!-- ============================================================ -->
+        <!-- 10. Checkout Layout - Cart Summary Width -->
+        <!-- ============================================================ -->
+        <template id="custom_checkout_layout_inherit" inherit_id="website_sale.checkout_layout"
+                  name="Checkout Layout - Force 2-Column Cart Grid">
+            <!-- Force the /shop/cart 2-column grid at render time (8/12 + 4/12) so the
+                 Order Summary is never pushed down on the initial load. This overrides the
+                 core conditional that drops the left column width when website_order_line
+                 is empty, and the website_sale_utils.js col-lg-7 toggle. Other checkout
+                 pages keep the standard 7/5 split. -->
+            <xpath expr="//div[contains(@t-attf-class, 'oe_cart')]" position="attributes">
+                <attribute name="t-attf-class">oe_clear_stucture oe_cart col-12 #{'col-lg-8' if show_shorter_cart_summary else ('col-lg-7' if website_sale_order and website_sale_order.website_order_line else '')}</attribute>
+            </xpath>
+            <!-- Right column (cart Order Summary): fixed 4/12 on lg+, stacks full width on mobile -->
+            <xpath expr="//div[@t-if='show_shorter_cart_summary']" position="attributes">
+                <attribute name="class">o_wsale_shorter_cart_summary col-12 col-lg-4</attribute>
+            </xpath>
+        </template>
+
+        <!-- ============================================================ -->
+        <!-- 11. Coupon Form - Redesign -->
+        <!-- ============================================================ -->
+        <template id="coupon_apply_btn_primary" inherit_id="website_sale.coupon_form" name="Coupon Apply - Redesign">
+            <xpath expr="//div[hasclass('input-group')]" position="attributes">
+                <attribute name="class">d-flex w-100 my-2 gap-3 coupon-input-group</attribute>
+            </xpath>
+            <xpath expr="//input[@name='promo']" position="attributes">
+                <attribute name="class">form-control bg-light rounded-3</attribute>
+                <attribute name="placeholder">Apply Code</attribute>
+            </xpath>
+            <xpath expr="//button[hasclass('btn-light')]" position="attributes">
+                <attribute name="class">btn btn-primary rounded-3 px-4 flex-shrink-0</attribute>
+            </xpath>
+        </template>
+
+        <!-- ============================================================ -->
+        <!-- 12. Delivery Address Header -->
+        <!-- ============================================================ -->
+        <template id="custom_delivery_address_header" inherit_id="website_sale.delivery_address_list"
+                  name="Delivery Address Header">
+            <!-- استبدال الـ DIV الحاوي للهيدر والزرار الاستاندرد بالكامل -->
+            <xpath expr="//div[@id='delivery_address_list']/div[hasclass('justify-content-between')]"
+                   position="replace">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0 fw-bold">Delivery address</h5>
+                    <a href="/shop/address?address_type=delivery" class="btn btn-sm d-flex align-items-center gap-1"
+                       style="border: 1.5px solid #084B88; color: #084B88; border-radius: 6px; font-size: 0.85rem;">
+                        <span class="fw-bold">+</span>
+                        <span>Add Address</span>
+                    </a>
+                </div>
+            </xpath>
+        </template>
+
+        <!-- ============================================================ -->
+        <!-- 13. Billing Address Header -->
+        <!-- ============================================================ -->
+        <template id="custom_billing_address_header" inherit_id="website_sale.billing_address_list"
+                  name="Billing Address Header">
+            <!-- استبدال الـ DIV الحاوي للهيدر والزرار الاستاندرد بالكامل -->
+            <xpath expr="//div[@id='billing_address_list']/div[hasclass('justify-content-between')]"
+                   position="replace">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0 fw-bold">Billing address</h5>
+                    <a t-attf-href="/shop/address?address_type=billing"
+                       class="btn btn-sm d-flex align-items-center gap-1 o_add_billing_address_btn {{'d-none' if use_delivery_as_billing and has_delivery else ''}}"
+                       style="border: 1.5px solid #084B88; color: #084B88; border-radius: 6px; font-size: 0.85rem;">
+                        <span class="fw-bold">+</span>
+                        <span>Add Billing Address</span>
+                    </a>
+                </div>
+            </xpath>
+        </template>
+        <!-- ============================================================ -->
+        <!-- 14. Address Card Style -->
+        <!-- ============================================================ -->
+        <template id="custom_address_card" inherit_id="website_sale.address_card" name="Address Card - Custom Style">
+            <xpath expr="//div[@name='address_card']" position="attributes">
+                <attribute name="t-attf-class" separator=" " add="flex-row border rounded d-flex justify-content-between align-items-center px-3 py-3 o-address-card"/>
+            </xpath>
+        </template>
+
+        <!-- ============================================================ -->
+        <!-- 15. Hide Wizard on Address Page -->
+        <!-- ============================================================ -->
+        <template id="address_hide_wizard" inherit_id="website_sale.address"
+                  name="Hide checkout wizard on address form">
+            <xpath expr="//t[@t-call='website_sale.checkout_layout']" position="inside">
+                <t t-set="show_wizard_checkout" t-value="False"/>
+            </xpath>
+
+            <xpath expr="//div[hasclass('o_customer_address_fill')]" position="attributes">
+                <attribute name="class">oe_website_sale o_customer_address_fill container py-2 pt-5</attribute>
+            </xpath>
+        </template>
+
+    </data>
+</odoo>

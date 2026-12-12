@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ===================================================================
+             Website Client Partners - Displayed on About Us page
+             Images loaded from theme_almajal_almaktabi/static/src/img/partners/
+             =================================================================== -->
+
+        <!-- Row 1 -->
+        <record id="client_cat_group" model="res.partner">
+            <field name="name">CAT Group</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">10</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 94.png</field>
+        </record>
+
+        <record id="client_elsewedy_electric" model="res.partner">
+            <field name="name">Elsewedy Electric</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">20</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 96-2.png</field>
+        </record>
+
+        <record id="client_nb_masna" model="res.partner">
+            <field name="name">NB Masna Al Kharjoum</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">30</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 95-1.png</field>
+        </record>
+
+        <record id="client_expertise" model="res.partner">
+            <field name="name">Expertise</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">40</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 95.png</field>
+        </record>
+
+        <record id="client_mutawaffy" model="res.partner">
+            <field name="name">Mutawaffy Hujjaj South Asia Est</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">50</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 100-3.png</field>
+        </record>
+
+        <record id="client_amiantit" model="res.partner">
+            <field name="name">Amiantit</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">60</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 100-2.png</field>
+        </record>
+
+        <record id="client_al_mishtah" model="res.partner">
+            <field name="name">Al Mishtah</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">70</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 98.png</field>
+        </record>
+
+        <record id="client_nice" model="res.partner">
+            <field name="name">Nice</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">80</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 97-2.png</field>
+        </record>
+
+        <!-- Row 2 -->
+        <record id="client_daco" model="res.partner">
+            <field name="name">DACO</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">90</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 100.png</field>
+        </record>
+
+        <record id="client_rawabi" model="res.partner">
+            <field name="name">Rawabi</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">100</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 102.png</field>
+        </record>
+
+        <record id="client_al_jabr" model="res.partner">
+            <field name="name">Al Jabr Rent A Car</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">110</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 99.png</field>
+        </record>
+
+        <record id="client_extra" model="res.partner">
+            <field name="name">eXtra</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">120</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 100-1.png</field>
+        </record>
+
+        <record id="client_al_mouwasat" model="res.partner">
+            <field name="name">Al Mouwasat Medical Services</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">130</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 101-1.png</field>
+        </record>
+
+        <record id="client_agh" model="res.partner">
+            <field name="name">AGH</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">140</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 101.png</field>
+        </record>
+
+        <record id="client_neft_energies" model="res.partner">
+            <field name="name">NEFT Energies</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">150</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 99-1.png</field>
+        </record>
+
+        <record id="client_al_muhaidib" model="res.partner">
+            <field name="name">Al Muhaidib</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">160</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 99-2.png</field>
+        </record>
+
+        <!-- Additional clients -->
+        <record id="client_al_jamoum" model="res.partner">
+            <field name="name">Al Jamoum Education</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">170</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 96.png</field>
+        </record>
+
+        <record id="client_jamaat_albirr" model="res.partner">
+            <field name="name">Jamaat Al Birr</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">180</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 97.png</field>
+        </record>
+
+        <record id="client_saudi_naval" model="res.partner">
+            <field name="name">Saudi Naval Forces</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">190</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 103.png</field>
+        </record>
+
+        <record id="client_al_moosa" model="res.partner">
+            <field name="name">Al Moosa Specialist Hospital</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">200</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 94-1.png</field>
+        </record>
+
+        <record id="client_ansab" model="res.partner">
+            <field name="name">Ansab</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">210</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 94-2.png</field>
+        </record>
+
+        <record id="client_madaras_awal" model="res.partner">
+            <field name="name">Madaras Awal Al Mawahed</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">220</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 95-2.png</field>
+        </record>
+
+        <record id="client_calligraphy_school" model="res.partner">
+            <field name="name">Arabic Calligraphy School</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">230</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 96-1.png</field>
+        </record>
+
+        <record id="client_al_qadisiyah" model="res.partner">
+            <field name="name">Al Qadisiyah FC</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">240</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 97-1.png</field>
+        </record>
+
+        <record id="client_almana" model="res.partner">
+            <field name="name">Almana</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">250</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 98-1.png</field>
+        </record>
+
+        <record id="client_eastern_cement" model="res.partner">
+            <field name="name">Eastern Cement</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">260</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 98-2.png</field>
+        </record>
+
+        <record id="client_pmi" model="res.partner">
+            <field name="name">PMI</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">270</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 101-2.png</field>
+        </record>
+
+        <record id="client_bin_shihon" model="res.partner">
+            <field name="name">Bin Shihon</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">280</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 101-3.png</field>
+        </record>
+
+        <record id="client_al_jamia_schools" model="res.partner">
+            <field name="name">Al Jamia Schools</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">290</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 102-1.png</field>
+        </record>
+
+        <record id="client_compass_bird" model="res.partner">
+            <field name="name">Compass Bird</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">300</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 102-2.png</field>
+        </record>
+
+        <record id="client_shade" model="res.partner">
+            <field name="name">SHADE</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="website_show_as_client" eval="True"/>
+            <field name="website_client_sequence">310</field>
+            <field name="website_client_logo_url">/theme_almajal_almaktabi/static/src/img/partners/Rectangle 102-3.png</field>
+        </record>
+
+    </data>
+</odoo>

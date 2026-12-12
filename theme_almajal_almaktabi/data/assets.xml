@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- CSS Assets -->
+        <record id="theme_almajal_almaktabi.bootstrap_icons" model="theme.ir.asset">
+            <field name="name">Bootstrap Icons</field>
+            <field name="bundle">web.assets_frontend</field>
+            <field name="path">theme_almajal_almaktabi/static/src/lib/bootstrap-icons/bootstrap-icons.min.css</field>
+        </record>
+        <!-- CSS shop -->
+        <record id="theme_almajal_almaktabi.shop_amr" model="theme.ir.asset">
+            <field name="name">Shop Amr SCSS</field>
+            <field name="bundle">web.assets_frontend</field>
+            <field name="path">theme_almajal_almaktabi/static/src/scss/shop_amr.scss</field>
+        </record>
+        <!-- JavaScript Assets -->
+        <record id="theme_almajal_almaktabi.shop_js" model="theme.ir.asset">
+            <field name="name">Shop Js</field>
+            <field name="bundle">web.assets_frontend</field>
+            <field name="path">theme_almajal_almaktabi/static/src/js/shop.js</field>
+        </record>
+        <record id="theme_almajal_almaktabi.suggested_carousel_js" model="theme.ir.asset">
+            <field name="name">Suggested Carousel JS</field>
+            <field name="bundle">web.assets_frontend</field>
+            <field name="path">theme_almajal_almaktabi/static/src/js/suggested_carousel.js</field>
+        </record>
+        <record id="theme_almajal_almaktabi.swiper_css" model="theme.ir.asset">
+            <field name="name">Swiper CSS</field>
+            <field name="bundle">web.assets_frontend</field>
+            <field name="path">theme_almajal_almaktabi/static/src/scss/swiper/swiper-bundle.min.css</field>
+        </record>
+        <record id="theme_almajal_almaktabi.swiper_js" model="theme.ir.asset">
+            <field name="name">Swiper JavaScript</field>
+            <field name="bundle">web.assets_frontend</field>
+            <field name="path">theme_almajal_almaktabi/static/src/js/swiper/swiper-bundle.min.js</field>
+        </record>
+    </data>
+</odoo>

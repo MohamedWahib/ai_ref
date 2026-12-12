@@ -1,0 +1,89 @@
+// AlMajal Category Contact
+// ============================================================================
+// The WhatsApp / phone CTA replaces a flagged product's "Add to Cart" action
+// and must behave EXACTLY like the native button. The anchor re-uses the core
+// classes in the SAME DOM slot as core:
+//
+//   card : .o_wsale_product_btn
+//            └─ .o_wsale_product_action_row            (core's own row)
+//                 ├─ button.o_wsale_product_btn_primary   (native, hidden)
+//                 └─ a.o_wsale_product_btn_primary.btn.btn-primary
+//
+//   page : #o_wsale_cta_wrapper
+//            └─ #add_to_cart_wrap.d-flex.flex-grow-1...
+//                 └─ a.btn.btn-primary.flex-grow-1
+//
+// Because the CTA carries the identical classes and sits in the identical
+// container, the native button rules do ALL the sizing: width (flex-grow /
+// aspect-ratio), height, padding, font-size, line-height and the responsive
+// scaling are inherited unchanged. There are intentionally NO width, height,
+// padding, font or flex overrides in this file — adding one would break the
+// parity the native button provides.
+//
+// This stylesheet only:
+//   (1) hides the native price / Add to Cart on a flagged card,
+//   (2) keeps the DOM nodes the stock JS needs,
+//   (3) normalises the Bootstrap-Icons glyph to Font-Awesome's 1em/1 box.
+// The Wishlist (heart) button is intentionally NOT styled here: whose fixed
+// solid-white background is owned by the theme (shop_amr.scss).
+
+
+.o_wsale_product_sub:has(.o_almajal_category_contact) {
+    .product_price,
+    .o_wish_price {
+        display: none !important;
+    }
+
+    // Native submit button only; the row and its hidden inputs stay in place.
+    .o_wsale_product_btn_primary:not(.o_almajal_category_contact) {
+        display: none !important;
+    }
+}
+
+
+.s_featured_products
+    .s_dynamic_snippet_products
+    .oe_product_cart:has(.o_almajal_category_contact)
+    .o_wsale_product_btn
+    .o_wsale_product_btn_primary:not(.o_almajal_category_contact) {
+    display: none !important;
+}
+
+
+tr:has(.o_almajal_category_contact) .product_price,
+td:has(.o_almajal_category_contact) .product_price {
+    display: none !important;
+}
+
+
+.o_wsale_product_sub:has(.o_almajal_category_contact),
+.o_wsale_product_btn:has(.o_almajal_category_contact) {
+    margin-top: auto;
+}
+
+.o_almajal_category_contact {
+    i {
+        font-size: inherit;
+        line-height: 1;
+        flex: none;
+    }
+}
+
+
+#add_to_cart_wrap:has(> .o_almajal_category_contact) > :not(.o_almajal_category_contact) {
+    display: none !important;
+}
+
+#o_wsale_cta_wrapper:has(.o_almajal_category_contact) {
+    [data-attribute-exclusions] {
+        display: none !important;
+    }
+}
+
+.o_wsale_product_details_content_section_cta:has(.o_almajal_category_contact) {
+    div#threshold_message,
+    .availability_messages,
+    .o_wsale_product_availability {
+        display: none !important;
+    }
+}

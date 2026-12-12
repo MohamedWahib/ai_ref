@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ===================================================================
+         Theme: AlMajal AlMaktabi - Homepage
+         =================================================================== -->
+    <!-- Homepage View Template -->
+    <template id="homepage_almajal" inherit_id="website.homepage" name="AlMajal AlMaktabi Homepage">
+        <xpath expr="//div[@id='wrap']" position="inside">
+            <section class="s_hero_banner o_not_editable">
+                <div class="container">
+                    <div class="swiper heroSwiper" dir="ltr">
+                        <div class="swiper-wrapper">
+                            <t t-set="sliders"
+                               t-value="request.env['home.slider'].sudo().search([('website_id', 'in', [False, request.website.id])])"/>
+                            <t t-foreach="sliders" t-as="slide">
+                                <div class="swiper-slide">
+                                    <a t-att-href="slide.url or '/shop'" class="hero-slide-link">
+                                        <t t-if="request.env.lang and 'ar' in request.env.lang and slide.image_ar">
+                                            <img t-att-src="'/web/image/home.slider/%s/image_ar' % slide.id"
+                                                 class="hero-slide-image" t-att-alt="slide.name" loading="lazy"/>
+                                        </t>
+                                        <t t-elif="slide.image_en">
+                                            <img t-att-src="'/web/image/home.slider/%s/image_en' % slide.id"
+                                                 class="hero-slide-image" t-att-alt="slide.name" loading="lazy"/>
+                                        </t>
+                                        <t t-else="">
+                                            <img t-att-src="'/web/image/home.slider/%s/image_ar' % slide.id"
+                                                 class="hero-slide-image" t-att-alt="slide.name" loading="lazy"/>
+                                        </t>
+                                    </a>
+                                </div>
+                            </t>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                </div>
+            </section>
+            <!-- Offers / Deals Section -->
+            <section class="s_offers_section py-3 py-lg-5">
+                <div class="container">
+                    <div class="row g-3">
+                        <!-- Left Column: More reasons to shop -->
+                        <div class="col-lg-4">
+                            <div class="offers-card bg-200 rounded-3 p-4 h-100">
+                                <h3 class="fw-bold fs-5 mb-3">More reasons to shop</h3>
+                                <div class="row">
+                                    <div class="col-6 p-2">
+                                        <a href="/shop"
+                                           class="offers-item d-block text-decoration-none rounded-2 overflow-hidden h-100">
+                                            <img src="/theme_almajal_almaktabi/static/src/img/offers/Best%20Sellers.webp"
+                                                 class="img-fluid w-100" alt="Best Sellers" loading="lazy"/>
+                                            <div class="p-2 offers-item-text">
+                                                <div class="offers-item-title">Best Sellers</div>
+                                                <div class="offers-item-desc">Top-selling products you can't miss.</div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="col-6 p-2">
+                                        <a href="/shop"
+                                           class="offers-item d-block text-decoration-none rounded-2 overflow-hidden h-100">
+                                            <img src="/theme_almajal_almaktabi/static/src/img/offers/New%20Arrivals.webp"
+                                                 class="img-fluid w-100" alt="New Arrivals" loading="lazy"/>
+                                            <div class="p-2 offers-item-text">
+                                                <div class="offers-item-title">New Arrivals</div>
+                                                <div class="offers-item-desc">Explore the latest additions now</div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="col-6 p-2">
+                                        <a href="/shop"
+                                           class="offers-item d-block text-decoration-none rounded-2 overflow-hidden h-100">
+                                            <img src="/theme_almajal_almaktabi/static/src/img/offers/Limited-time%20offers.webp"
+                                                 class="img-fluid w-100" alt="Limited-time offers" loading="lazy"/>
+                                            <div class="p-2 offers-item-text">
+                                                <div class="offers-item-title">Limited-time offers</div>
+                                                <div class="offers-item-desc">Don't miss out on hot deals before they're
+                                                    gone</div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="col-6 p-2">
+                                        <a href="/shop"
+                                           class="offers-item d-block text-decoration-none rounded-2 overflow-hidden h-100">
+                                            <img src="/theme_almajal_almaktabi/static/src/img/offers/Top%20Rated%20Products.webp"
+                                                 class="img-fluid w-100" alt="Top Rated Products" loading="lazy"/>
+                                            <div class="p-2 offers-item-text">
+                                                <div class="offers-item-title">Top Rated Products</div>
+                                                <div class="offers-item-desc">Discover the items people can't stop
+                                                    recommending.</div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Center Column: Banner images -->
+                        <div class="col-lg-4">
+                            <div class="d-flex flex-column gap-3 h-100">
+                                <a href="/shop" class="offers-banner flex-fill d-block">
+                                    <img src="/theme_almajal_almaktabi/static/src/img/offers/Frame%202147224741.webp"
+                                         class="img-fluid rounded-3 w-100 h-100" alt="Banner 1" loading="lazy"/>
+                                </a>
+                                <a href="/shop" class="offers-banner flex-fill d-block">
+                                    <img src="/theme_almajal_almaktabi/static/src/img/offers/Frame%202147224752.webp"
+                                         class="img-fluid rounded-3 w-100 h-100" alt="Banner 2" loading="lazy"/>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Mega deals -->
+                        <div class="col-lg-4">
+                            <div class="offers-card bg-secondary rounded-3 p-4 h-100">
+                                <h3 class="fw-bold fs-5 mb-3">Mega deals</h3>
+                                <div class="row">
+                                    <div class="col-6 p-2">
+                                        <a href="/shop"
+                                           class="offers-item d-block text-decoration-none rounded-2 overflow-hidden">
+                                            <div class="offers-item-img-wrap">
+                                                <img src="/theme_almajal_almaktabi/static/src/img/offers/cameras.webp"
+                                                     class="img-fluid w-100" alt="Surveillance Cameras" loading="lazy"/>
+                                            </div>
+                                            <div class="p-2 offers-item-text">
+                                                <div class="offers-item-title">Surveillance Cameras</div>
+                                                <div class="offers-item-desc">Up to 20% off</div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="col-6 p-2">
+                                        <a href="/shop"
+                                           class="offers-item d-block text-decoration-none rounded-2 overflow-hidden">
+                                            <div class="offers-item-img-wrap">
+                                                <img src="/theme_almajal_almaktabi/static/src/img/offers/Office%20Desktops.webp"
+                                                     class="img-fluid w-100" alt="Office Desktops" loading="lazy"/>
+                                            </div>
+                                            <div class="p-2 offers-item-text">
+                                                <div class="offers-item-title">Office Desktops</div>
+                                                <div class="offers-item-desc">Starting from 1,200 SAR</div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="col-6 p-2">
+                                        <a href="/shop"
+                                           class="offers-item d-block text-decoration-none rounded-2 overflow-hidden">
+                                            <div class="offers-item-img-wrap">
+                                                <img src="/theme_almajal_almaktabi/static/src/img/offers/Scanners.webp"
+                                                     class="img-fluid w-100" alt="Scanners" loading="lazy"/>
+                                            </div>
+                                            <div class="p-2 offers-item-text">
+                                                <div class="offers-item-title">Scanners</div>
+                                                <div class="offers-item-desc">Starting from 1,000 SAR</div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="col-6 p-2">
+                                        <a href="/shop"
+                                           class="offers-item d-block text-decoration-none rounded-2 overflow-hidden">
+                                            <div class="offers-item-img-wrap">
+                                                <img src="/theme_almajal_almaktabi/static/src/img/offers/Printers.webp"
+                                                     class="img-fluid w-100" alt="Printers" loading="lazy"/>
+                                            </div>
+                                            <div class="p-2 offers-item-text">
+                                                <div class="offers-item-title">Printers</div>
+                                                <div class="offers-item-desc">Up to 10% off</div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Shop by Category Section -->
+            <t t-set="home_categories"
+               t-value="request.env['product.public.category'].sudo().search([('is_home', '=', True)], order='sequence')"/>
+            <section class="s_shop_by_category" t-if="home_categories">
+                <div class="container">
+                    <h2 class="section-title">Shop by Category</h2>
+                    <div class="row">
+                        <t t-foreach="home_categories" t-as="categ">
+                            <div class="col-6 col-md">
+                                <a t-attf-href="/shop?category=#{categ.id}" class="category-card">
+                                    <div class="category-img-wrap">
+                                        <img t-att-src="'/web/image/product.public.category/%s/image_1920' % categ.id"
+                                             t-att-alt="categ.name" class="img-fluid" loading="lazy"/>
+                                    </div>
+                                    <p class="category-name" t-field="categ.name"/>
+                                </a>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </section>
+            <!-- New Arrivals Products Section -->
+            <section class="s_featured_products pt-4 pt-lg-5">
+                <div class="container">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bolder" style="font-size: 20px;">New Arrivals</h5>
+                        <a href="/shop" class="view-all-link">View All</a>
+                    </div>
+                    <section data-snippet="s_dynamic_snippet_products"
+                             class="s_dynamic_snippet_products s_dynamic pt32 pb32 o_colored_level s_product_product_borderless_2 o_dynamic_empty"
+                             data-name="Products" style="background-image: none;" data-product-category-id="all"
+                             data-number-of-records="16" data-filter-id="3"
+                             data-template-key="website_sale.dynamic_filter_template_product_product_products_item"
+                             data-carousel-interval="5000">
+                        <div class="container o_not_editable">
+                            <div class="css_non_editable_mode_hidden">
+                                <div class="missing_option_warning alert alert-info rounded-0 fade show d-none d-print-none o_default_snippet_text">
+                                    Your Dynamic Snippet will be displayed here... This message is displayed because you
+                                    did not provided both a filter and a template to use.
+                                    <br/>
+                                </div>
+                            </div>
+                            <div class="dynamic_snippet_template"/>
+                        </div>
+                    </section>
+                </div>
+            </section>
+            <!-- Laptops Products Section -->
+            <section class="s_featured_products pt-4 pt-lg-5">
+                <div class="container">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bolder">Laptops</h5>
+                        <a href="/shop" class="view-all-link">View All</a>
+                    </div>
+                    <section data-snippet="s_dynamic_snippet_products"
+                             class="s_dynamic_snippet_products s_dynamic pt32 pb32 o_colored_level s_product_product_borderless_2 o_dynamic_empty"
+                             data-name="Products" style="background-image: none;" data-product-category-id="all"
+                             data-number-of-records="16" data-filter-id="3"
+                             data-template-key="website_sale.dynamic_filter_template_product_product_products_item"
+                             data-carousel-interval="5000">
+                        <div class="container o_not_editable">
+                            <div class="css_non_editable_mode_hidden">
+                                <div class="missing_option_warning alert alert-info rounded-0 fade show d-none d-print-none o_default_snippet_text">
+                                    Your Dynamic Snippet will be displayed here... This message is displayed because you
+                                    did not provided both a filter and a template to use.
+                                    <br/>
+                                </div>
+                            </div>
+                            <div class="dynamic_snippet_template"/>
+                        </div>
+                    </section>
+                </div>
+            </section>
+            <!-- Printers & Imaging Products Section -->
+            <section class="s_featured_products pt-4 pt-lg-5">
+                <div class="container">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bolder">Printers &amp; Imaging</h5>
+                        <a href="/shop" class="view-all-link">View All</a>
+                    </div>
+                    <section data-snippet="s_dynamic_snippet_products"
+                             class="s_dynamic_snippet_products s_dynamic pt32 pb32 o_colored_level s_product_product_borderless_2 o_dynamic_empty"
+                             data-name="Products" style="background-image: none;" data-product-category-id="all"
+                             data-number-of-records="16" data-filter-id="3"
+                             data-template-key="website_sale.dynamic_filter_template_product_product_products_item"
+                             data-carousel-interval="5000">
+                        <div class="container o_not_editable">
+                            <div class="css_non_editable_mode_hidden">
+                                <div class="missing_option_warning alert alert-info rounded-0 fade show d-none d-print-none o_default_snippet_text">
+                                    Your Dynamic Snippet will be displayed here... This message is displayed because you
+                                    did not provided both a filter and a template to use.
+                                    <br/>
+                                </div>
+                            </div>
+                            <div class="dynamic_snippet_template"/>
+                        </div>
+                    </section>
+                </div>
+            </section>
+            <!-- Promo Banners Section -->
+            <section class="s_promo_banners py-3 py-lg-5">
+                <div class="container">
+                    <div class="row g-3">
+                        <!-- Left: Laptop banner -->
+                        <div class="col-lg-6">
+                            <a href="/shop"
+                               class="promo-banner promo-banner--laptop d-flex flex-column justify-content-center">
+                                <img src="/theme_almajal_almaktabi/static/src/img/Frame%202147224893-1.webp"
+                                     class="promo-banner-img" alt="Laptop Banner" loading="lazy"/>
+                                <h4>Choose the laptop that matches your ambitions</h4>
+                                <div>
+                                    <span class="btn btn-primary mt-3">Shop Now</span>
+                                </div>
+                            </a>
+                        </div>
+                        <!-- Right: Headphones banner -->
+                        <div class="col-lg-6">
+                            <a href="/shop"
+                               class="promo-banner promo-banner--headphones d-flex flex-column justify-content-center">
+                                <img src="/theme_almajal_almaktabi/static/src/img/Frame%202147224893.webp"
+                                     class="promo-banner-img" alt="Headphones Banner" loading="lazy"/>
+                                <h4 class="text-white">Discover our new collection of headphones</h4>
+                                <div>
+                                    <span class="btn btn-primary mt-3">Shop Now</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Supplies & Toners Products Section -->
+            <section class="s_featured_products pt-4 pt-lg-5">
+                <div class="container">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bolder">Supplies &amp; Toners</h5>
+                        <a href="/shop" class="view-all-link">View All</a>
+                    </div>
+                    <section data-snippet="s_dynamic_snippet_products"
+                             class="s_dynamic_snippet_products s_dynamic pt32 pb32 o_colored_level s_product_product_borderless_2 o_dynamic_empty"
+                             data-name="Products" style="background-image: none;" data-product-category-id="all"
+                             data-number-of-records="16" data-filter-id="3"
+                             data-template-key="website_sale.dynamic_filter_template_product_product_products_item"
+                             data-carousel-interval="5000">
+                        <div class="container o_not_editable">
+                            <div class="css_non_editable_mode_hidden">
+                                <div class="missing_option_warning alert alert-info rounded-0 fade show d-none d-print-none o_default_snippet_text">
+                                    Your Dynamic Snippet will be displayed here... This message is displayed because you
+                                    did not provided both a filter and a template to use.
+                                    <br/>
+                                </div>
+                            </div>
+                            <div class="dynamic_snippet_template"/>
+                        </div>
+                    </section>
+                </div>
+            </section>
+            <!-- Monitors & Screens Products Section -->
+            <section class="s_featured_products pt-4 pt-lg-5">
+                <div class="container">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bolder">Monitors &amp; Screens</h5>
+                        <a href="/shop" class="view-all-link">View All</a>
+                    </div>
+                    <section data-snippet="s_dynamic_snippet_products"
+                             class="s_dynamic_snippet_products s_dynamic pt32 pb32 o_colored_level s_product_product_borderless_2 o_dynamic_empty"
+                             data-name="Products" style="background-image: none;" data-product-category-id="all"
+                             data-number-of-records="16" data-filter-id="3"
+                             data-template-key="website_sale.dynamic_filter_template_product_product_products_item"
+                             data-carousel-interval="5000">
+                        <div class="container o_not_editable">
+                            <div class="css_non_editable_mode_hidden">
+                                <div class="missing_option_warning alert alert-info rounded-0 fade show d-none d-print-none o_default_snippet_text">
+                                    Your Dynamic Snippet will be displayed here... This message is displayed because you
+                                    did not provided both a filter and a template to use.
+                                    <br/>
+                                </div>
+                            </div>
+                            <div class="dynamic_snippet_template"/>
+                        </div>
+                    </section>
+                </div>
+            </section>
+            <!-- Shop by Brand Section -->
+            <t t-set="brands" t-value="request.env['product.brand'].sudo().search([
+       ('website_published', '=', True),
+       ('product_ids', '!=', False),
+       ('image', '!=', False)
+   ])"/>
+            <section class="s_shop_by_brand" t-if="brands">
+                <div class="container">
+                    <h2 class="section-title">Shop by Brand</h2>
+                    <div class="brand-grid">
+                        <t t-foreach="brands" t-as="brand">
+                            <a t-attf-href="/shop?brand=#{brand.id}" class="brand-card">
+                                <img t-att-src="'/web/image/product.brand/%s/image' % brand.id" t-att-alt="brand.name"
+                                     class="brand-logo" loading="lazy"/>
+                            </a>
+                        </t>
+                    </div>
+                </div>
+            </section>
+        </xpath>
+    </template>
+</odoo>

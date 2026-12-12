@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="brand_bar" inherit_id="website_sale.products" priority="20">
+        <xpath expr="//div[@id='o_wsale_container']" position="before">
+            <div class="">
+            </div>
+            <section class="container my-1">
+                <!-- Breadcrumbs -->
+                <nav aria-label="breadcrumb" class="d-flex">
+                    <ol class="breadcrumb mb-1">
+                        <li class="breadcrumb-item">
+                            <a href="/" class="text-muted">Home</a>
+                        </li>
+                        <li class="breadcrumb-item">
+                            <a class="text-dark" t-att-href="keep(category=0)">Shop</a>
+                        </li>
+                        <li t-if="category" class="breadcrumb-item active" aria-current="page">
+                            <span t-field="category.name"/>
+                        </li>
+                    </ol>
+                </nav>
+
+                <t t-set="website" t-value="request.website"/>
+                <t t-set="is_ar" t-value="request.env.lang and 'ar' in request.env.lang"/>
+
+                <t t-set="category_banners_ar" t-value="category and category.sudo().banner_image_ar_ids or []"/>
+                <t t-set="category_banners_en" t-value="category and category.sudo().banner_image_en_ids or []"/>
+                <t t-set="banners"
+                   t-value="category_banners_ar if (is_ar and category_banners_ar) else (category_banners_en if category_banners_en else category_banners_ar)"/>
+                <t t-set="banners_count" t-value="len(banners)"/>
+
+                <t t-set="default_banner_field"
+                   t-value="'shop_default_banner_ar' if (is_ar and website.shop_default_banner_ar) else ('shop_default_banner_en' if website.shop_default_banner_en else 'shop_default_banner_ar')"/>
+                <t t-set="has_default_banner" t-value="website[default_banner_field]"/>
+
+                <div t-if="banners_count > 0" class="o_almajal_shop_banner shopBannerSwiper swiper"
+                     t-att-dir="'rtl' if is_ar else 'ltr'">
+                    <div class="swiper-wrapper">
+                        <t t-foreach="banners" t-as="banner">
+                            <div class="swiper-slide">
+                                <img t-att-src="image_data_uri(banner.datas)"
+                                     t-att-alt="banner.name or category.name"
+                                     t-att-loading="banner_index == 0 and 'eager' or 'lazy'"/>
+                            </div>
+                        </t>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+
+                <div t-elif="has_default_banner" class="o_almajal_shop_banner">
+                    <img t-att-src="'/web/image/website/%s/%s' % (website.id, default_banner_field)"
+                         alt="Shop Banner"
+                         loading="eager"/>
+                </div>
+            </section>
+            <div t-if="all_brands" class="container o_brand_bar shadow-none bg-100 ">
+                <div class="o_brand_bar_scroll d-flex align-items-center gap-3 py-2 px-1">
+                    <!-- "All" link -->
+                    <a href="/shop"
+                       t-attf-class="o_brand_bar_item text-center text-decoration-none flex-shrink-0 #{ 'active' if not current_brand else '' }">
+                        <div class="o_brand_bar_img rounded-2 d-flex align-items-center justify-content-center  bg-white  mx-auto">
+                            <i class="fa fa-th text-muted"/>
+                        </div>
+                    </a>
+                    <t t-foreach="all_brands" t-as="brand">
+                        <a t-attf-href="/shop?brand=#{brand.id}"
+                           t-attf-class="o_brand_bar_item text-center text-decoration-none flex-shrink-0 #{ 'active' if current_brand and current_brand.id == brand.id else '' }">
+                            <div class=" d-flex align-items-center justify-content-center  bg-white  mx-auto overflow-hidden">
+                                <img t-if="brand.image" t-att-src="image_data_uri(brand.image)" t-att-alt="brand.name"
+                                     class="img-fluid bg-100" loading="lazy"/>
+                                <span t-else="" class="fw-bold text-muted" t-esc="brand.name[:2].upper()"/>
+                            </div>
+                        </a>
+                    </t>
+                </div>
+            </div>
+        </xpath>
+    </template>
+    <!-- Brand Sidebar Filter: add brand checkboxes in the left sidebar -->
+    <template id="brand_sidebar_filter" inherit_id="website_sale.products_attributes" priority="20">
+        <xpath expr="//div[@id='wsale_products_attributes_collapse']" position="before">
+            <t t-if="all_brands">
+                <div class="accordion accordion-flush o_brand_filter_accordion mb-3" id="brandFilterAccordion">
+                    <div class="accordion-item border-0">
+                        <h2 class="accordion-header" id="brandFilterHeading">
+                            <button class="accordion-button px-0 bg-transparent shadow-none fw-bold" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#brandFilterCollapse" aria-expanded="true"
+                                    aria-controls="brandFilterCollapse">
+                                Brands
+                            </button>
+                        </h2>
+                        <div id="brandFilterCollapse" class="accordion-collapse collapse show"
+                             aria-labelledby="brandFilterHeading" data-bs-parent="#brandFilterAccordion">
+                            <div class="accordion-body px-0 pt-2">
+                                <form method="get" class="o_brand_filter_form" t-att-action="keep('/shop')">
+
+                                    <!-- Preserve existing filters (search, category, attributes, etc.) -->
+                                    <t t-foreach="request.httprequest.args" t-as="key">
+                                        <t t-if="key not in ['brand', 'page']">
+                                            <input type="hidden" t-att-name="key"
+                                                   t-att-value="request.httprequest.args.get(key)"/>
+                                        </t>
+                                    </t>
+
+                                    <!-- "All Brands" option -->
+                                    <div class="form-check mb-1">
+                                        <input type="radio" name="brand" class="form-check-input" id="brand_all"
+                                               value="" t-att-checked="'checked' if not current_brand else None"
+                                               onchange="this.form.submit()"/>
+                                        <label class="form-check-label fw-normal" for="brand_all">
+                                            All Brands
+                                        </label>
+                                    </div>
+
+                                    <!-- Brand options -->
+                                    <t t-foreach="all_brands" t-as="brand">
+                                        <div class="form-check mb-1">
+                                            <input type="radio" name="brand" class="form-check-input"
+                                                   t-attf-id="brand_#{brand.id}" t-att-value="brand.id"
+                                                   t-att-checked="'checked' if current_brand and current_brand.id == brand.id else None"
+                                                   onchange="this.form.submit()"/>
+                                            <label class="form-check-label fw-normal" t-attf-for="brand_#{brand.id}">
+                                                <span t-esc="brand.name"/>
+                                                <small class="text-muted ms-1">
+                                                    (
+                                                    <t t-esc="brand.product_count"/>
+                                                    )
+                                                </small>
+                                            </label>
+                                        </div>
+                                    </t>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+    <!--wishlist-->
+</odoo>

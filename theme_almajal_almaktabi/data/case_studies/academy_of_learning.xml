@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="theme_view_academy_of_learning_description" model="theme.ir.ui.view">
+            <field name="name">Academy of Learning Description</field>
+            <field name="key">website_case_study.academy_of_learning_description</field>
+            <field name="type">qweb</field>
+            <field name="arch" type="xml"><div/></field>
+        </record>
+
+        <record id="theme_cs_academy_of_learning" model="theme.website.case.study">
+            <field name="name">Academy of learning company</field>
+            <field name="view_id" ref="theme_view_academy_of_learning_description"/>
+            <field name="logo" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/case_study_logos/Rectangle 127.png"/>
+            <field name="sequence">10</field>
+            <field name="is_published" eval="True"/>
+            <field name="description">AlMajal AlMaktabi Empowers Academy of Learning company with Cutting-Edge Technology for a Modern Learning Environment.</field>
+            <field name="overview"><![CDATA[
+                <p>Academy of Learning Company (أكاديمية التعلم) is a leading Saudi educational and training institution licensed by the Capital Market Authority. Through its Institute of Advanced Training, it offers accredited academic and educational programs aligned with Saudi Vision 2030, serving thousands of students across the Eastern Region and Riyadh.</p>
+            ]]></field>
+            <field name="challenge"><![CDATA[
+                <p>The academy sought to elevate its learning environments by integrating advanced technologies that promote interactivity and digital engagement. To achieve this vision, it aimed to enhance its classrooms and labs with modern computing and digital display solutions that align with its academic growth and commitment to innovation.</p>
+            ]]></field>
+            <field name="solution"><![CDATA[
+                <ul>
+                    <li>Supplied and installed interactive screens to enable dynamic teaching.</li>
+                    <li>Equipped labs with high-performance computers fit for academic needs.</li>
+                    <li>Delivered full installation and integration to ensure seamless setups.</li>
+                </ul>
+            ]]></field>
+            <field name="implementation"><![CDATA[
+                <p>The project was planned with seamless execution, ensuring efficient delivery and full functionality across all classrooms and labs. AlMajal AlMaktabi oversaw the installation, configuration, and system integration to guarantee optimal performance and long-term reliability.</p>
+            ]]></field>
+            <field name="results"><![CDATA[
+                <ul>
+                    <li>Enhanced classroom interaction and engagement through interactive displays.</li>
+                    <li>Enhanced the digital learning process.</li>
+                </ul>
+            ]]></field>
+        </record>
+
+        <record id="theme_hl_academy_1" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_academy_of_learning"/>
+            <field name="name">smarter</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Laptop.svg"/>
+            <field name="description">Interactive classrooms that enhance engagement and participation</field>
+            <field name="sequence">1</field>
+        </record>
+        <record id="theme_hl_academy_2" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_academy_of_learning"/>
+            <field name="name">Faster</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Arrow.svg"/>
+            <field name="description">Efficient installation and seamless system integration</field>
+            <field name="sequence">2</field>
+        </record>
+        <record id="theme_hl_academy_3" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_academy_of_learning"/>
+            <field name="name">Reliable</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Quality.svg"/>
+            <field name="description">High-quality devices built for long-term performance</field>
+            <field name="sequence">3</field>
+        </record>
+        <record id="theme_hl_academy_4" model="theme.case.study.highlight">
+            <field name="case_study_id" ref="theme_cs_academy_of_learning"/>
+            <field name="name">Empowered</field>
+            <field name="icon" type="base64"
+                   file="theme_almajal_almaktabi/static/src/img/icons/Lightbulb.svg"/>
+            <field name="description">Modern learning environment that inspires students and teachers</field>
+            <field name="sequence">4</field>
+        </record>
+
+    </data>
+</odoo>

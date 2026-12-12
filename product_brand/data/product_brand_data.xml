@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="brand_samsung" model="product.brand">
+            <field name="name">Samsung</field>
+            <field name="sequence">1</field>
+            <field name="image" type="base64" file="product_brand/static/src/img/samsung.png"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="brand_hp" model="product.brand">
+            <field name="name">HP</field>
+            <field name="sequence">2</field>
+            <field name="image" type="base64" file="product_brand/static/src/img/hp.png"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="brand_lenovo" model="product.brand">
+            <field name="name">Lenovo</field>
+            <field name="sequence">3</field>
+            <field name="image" type="base64" file="product_brand/static/src/img/lenovo.png"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="brand_lg" model="product.brand">
+            <field name="name">LG</field>
+            <field name="sequence">4</field>
+            <field name="image" type="base64" file="product_brand/static/src/img/lg.png"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="brand_microsoft" model="product.brand">
+            <field name="name">Microsoft</field>
+            <field name="sequence">5</field>
+            <field name="image" type="base64" file="product_brand/static/src/img/microsoft.png"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="brand_toshiba" model="product.brand">
+            <field name="name">Toshiba</field>
+            <field name="sequence">6</field>
+            <field name="image" type="base64" file="product_brand/static/src/img/toshiba.png"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="brand_brother" model="product.brand">
+            <field name="name">Brother</field>
+            <field name="sequence">7</field>
+            <field name="image" type="base64" file="product_brand/static/src/img/brother.png"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="brand_asus" model="product.brand">
+            <field name="name">ASUS</field>
+            <field name="sequence">8</field>
+            <field name="image" type="base64" file="product_brand/static/src/img/asus.png"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="brand_yealink" model="product.brand">
+            <field name="name">Yealink</field>
+            <field name="sequence">9</field>
+            <field name="image" type="base64" file="product_brand/static/src/img/yealink.png"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="brand_hikvision" model="product.brand">
+            <field name="name">Hikvision</field>
+            <field name="sequence">10</field>
+            <field name="image" type="base64" file="product_brand/static/src/img/hikvision.png"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="brand_tp_link" model="product.brand">
+            <field name="name">TP-Link</field>
+            <field name="sequence">11</field>
+            <field name="image" type="base64" file="product_brand/static/src/img/tp-link.png"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="brand_xerox" model="product.brand">
+            <field name="name">Xerox</field>
+            <field name="sequence">12</field>
+            <field name="image" type="base64" file="product_brand/static/src/img/xerox.png"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="brand_poly" model="product.brand">
+            <field name="name">Poly</field>
+            <field name="sequence">13</field>
+            <field name="image" type="base64" file="product_brand/static/src/img/poly.png"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="brand_absen" model="product.brand">
+            <field name="name">Absen</field>
+            <field name="sequence">14</field>
+            <field name="image" type="base64" file="product_brand/static/src/img/absen.png"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="brand_acer" model="product.brand">
+            <field name="name">Acer</field>
+            <field name="sequence">15</field>
+            <field name="image" type="base64" file="product_brand/static/src/img/acer.png"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="brand_canon" model="product.brand">
+            <field name="name">Canon</field>
+            <field name="sequence">16</field>
+            <field name="image" type="base64" file="product_brand/static/src/img/canon.png"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="brand_dahua" model="product.brand">
+            <field name="name">Dahua</field>
+            <field name="sequence">17</field>
+            <field name="image" type="base64" file="product_brand/static/src/img/dahua.png"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="brand_dell" model="product.brand">
+            <field name="name">Dell</field>
+            <field name="sequence">18</field>
+            <field name="image" type="base64" file="product_brand/static/src/img/dell.png"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="brand_epson" model="product.brand">
+            <field name="name">Epson</field>
+            <field name="sequence">19</field>
+            <field name="image" type="base64" file="product_brand/static/src/img/epson.png"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="brand_kodak" model="product.brand">
+            <field name="name">Kodak</field>
+            <field name="sequence">20</field>
+            <field name="image" type="base64" file="product_brand/static/src/img/kodak.png"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="brand_logitech" model="product.brand">
+            <field name="name">Logitech</field>
+            <field name="sequence">21</field>
+            <field name="image" type="base64" file="product_brand/static/src/img/logitech.png"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="brand_premium_line" model="product.brand">
+            <field name="name">Premium Line</field>
+            <field name="sequence">22</field>
+            <field name="image" type="base64" file="product_brand/static/src/img/premium-line.png"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="brand_specktron" model="product.brand">
+            <field name="name">Specktron</field>
+            <field name="sequence">23</field>
+            <field name="image" type="base64" file="product_brand/static/src/img/specktron.png"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+    </data>
+</odoo>
